@@ -57,15 +57,19 @@ class TalkBox extends Control:
 	var text: Label
 	var grid: GridContainer
 	var pap: PanelContainer
-	var hint: Label
+	var hint: Control
 	var vs := Vector2.ZERO
 	var closing := false
+	var last_tap := 0                     ## tempo dell'ultimo tocco: sul telefono arrivano tocco e clic insieme
 
 	func _ready() -> void:
-		set_anchors_preset(Control.PRESET_FULL_RECT)
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		process_mode = Node.PROCESS_MODE_ALWAYS
 		vs = get_viewport().get_visible_rect().size
+		# sotto un CanvasLayer le ancore non bastano: la misura restava 0x0 e nessun tocco o clic
+		# arrivava al dialogo (sul telefono non si andava più avanti né si usciva)
+		position = Vector2.ZERO
+		size = vs
 		var u: float = Fx.ui
 		pap = PanelContainer.new()
 		pap.add_theme_stylebox_override("panel", UiStyle.papyrus_box(Color(0.6, 0.46, 0.2)))
@@ -87,8 +91,11 @@ class TalkBox extends Control:
 		text = UiStyle.label("", 10, UiStyle.INK, false, w)
 		text.custom_minimum_size.y = 34.0 * u
 		col.add_child(text)
-		hint = UiStyle.label("▼", 9, UiStyle.INK_SOFT)
-		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		# "tocca per continuare": il triangolo disegnato che pulsa (il carattere ▼ non c'è nel font)
+		var mark := UiStyle.ContinueMark.new()
+		mark.color = Color(0.6, 0.45, 0.2)
+		mark.custom_minimum_size = Vector2(0, 10.0 * u)
+		hint = mark
 		col.add_child(hint)
 		grid = GridContainer.new()
 		grid.columns = 2 if vs.x < 520.0 else 3
@@ -142,17 +149,18 @@ class TalkBox extends Control:
 		elif entries.is_empty():
 			_close(done)
 
-	func _gui_input(event: InputEvent) -> void:
-		var press: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed)
-		if press:
-			accept_event()
-			_advance()
-
+	## Un tocco o un clic ovunque fa andare avanti (finché non ci sono i pulsanti del menu, che si
+	## premono normalmente). Letto in _input, prima dell'interfaccia, così niente può prenderselo.
 	func _input(event: InputEvent) -> void:
 		if closing or grid.visible:
 			return
-		if event.is_action_pressed("ui_accept") or event.is_action_pressed("interact") or event.is_action_pressed("attack"):
+		var press: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed)
+		if press or event.is_action_pressed("ui_accept") or event.is_action_pressed("interact") or event.is_action_pressed("attack"):
 			get_viewport().set_input_as_handled()
+			var now := Time.get_ticks_msec()
+			if press and now - last_tap < 150:
+				return                        # il clic finto che segue il tocco sul telefono
+			last_tap = now
 			_advance()
 
 	func _pick(cb: Callable) -> void:

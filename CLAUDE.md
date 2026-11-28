@@ -46,6 +46,10 @@ bash tools/deploy_web.sh $G                   # pubblica la versione web (ramo g
 - Prima di cambiare scena: `get_viewport().set_input_as_handled()`.
 - I nodi con z_index -1 finiscono sotto il pavimento: aggiungerli dopo il decoro.
 - I poligoni sottili (foglie) falliscono la triangolazione: disegnarli con linee.
+- Un Control figlio diretto di un CanvasLayer con solo `set_anchors_preset(FULL_RECT)` può restare 0×0: dargli
+  `size` a mano (successo all'HUD nel blocco 18 e al dialogo della Sfinge, dove nessun tocco arrivava). Per "tocca per
+  continuare" leggere tocco e clic in `_input` (con 150 ms di filtro: sul telefono arrivano tocco e clic finto insieme).
+- Il carattere ▼ non c'è nel font (si vede un riquadro "25BC"): usare `UiStyle.ContinueMark` o triangoli disegnati.
 
 ## Stato del gioco (ottobre 2026)
 **Regione 1 – Acque di Wernes** (coerenza: acqua, coccodrilli, Lago di Fuoco, Porta allagata).

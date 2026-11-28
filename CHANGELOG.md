@@ -184,6 +184,9 @@
 - correzioni: colonne e profondità, coccodrilli sotto il pavimento, mira automatica sul telefono,
   "Esci" sul web, musica dei guardiani, Scettro Was più chiaro
 
+## 28/11/2026
+- Dialogo della Sfinge: sul telefono (e col mouse) i tocchi non arrivavano e non si andava avanti; ora un tocco ovunque fa proseguire. Il segno «continua» è un triangolo disegnato (il carattere non c'era nel font).
+
 ## Blocco 27 (22/11/2026)
 - Addestramento con attacco caricato, colpo in corsa, Arte dell'arma, lapislazzuli e Lacrime di Iside.
 - Porta dell'addestramento nella Sala (accanto al cancello): da lì si torna alla Sala o si comincia la discesa; si toglie dalle Opzioni.
