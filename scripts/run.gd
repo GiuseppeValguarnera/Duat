@@ -598,6 +598,8 @@ const CHAOS_OVERLAP := 0.25
 
 
 func chaos() -> float:
+	if trial or OS.get_environment("DUAT_NOCHAOS") != "":
+		return 0.0
 	if trial:
 		return 0.0
 	if region <= 1:
@@ -606,7 +608,7 @@ func chaos() -> float:
 
 
 func chaos_on() -> bool:
-	return not trial and (region >= 2 or room >= CHAOS_FROM)
+	return OS.get_environment("DUAT_NOCHAOS") == "" and not trial and (region >= 2 or room >= CHAOS_FROM)
 
 
 func move_mult() -> float:

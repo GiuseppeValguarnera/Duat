@@ -765,6 +765,16 @@ quarto giro con tutti e dieci i doni dell'arma insieme. Bilanciamento NON misura
   Rifatto: niente Ka. Opzione «Porta dell'addestramento» in `options_menu.gd` (`tut_door`). Steli: `hub_back` = sciacallo,
   `tutorial_end` = akhet. Prova `tools/dev/tutsmoke.gd` nel controllo d'avvio.
 
+**Prova grossa coi bot (28/11/2026, nessun valore del gioco cambiato)**. Bot: `_target_weight` (dannati, velo, Divoratore,
+uova e nemici con le scaglie chiuse vengono dopo), schivano piastre, torchio e vasi di Shezmu, nei salti col `DUAT_SKIP`
+della regione 3 prendono la vita che avrebbero. `DUAT_NOCHAOS=1` spegne il caos (solo per le prove). **Attenzione**: coi
+`DUAT_SKIP` il guardiano battuto dà `result` = "cleared", non "win" (contarli entrambi: l'errore ha fatto credere Shezmu 0/12).
+Dati: Shezmu da solo 16/18 (bot nuovi); Apopi da solo 1/12 col 2-56% rimasto in 95-206 s; Banco intero con 17 doni 0/24
+(11 muoiono da Shezmu arrivando feriti). Learners 30×15 (383 discese): stanza media 6,4 (curva 5,2 → 7,5), Ka raccolto
+39 a discesa, Am-heh 22 tentativi e 0 vittorie (rimasto 0-56%, mediana ~0,3), abbandoni casual 83-100%, uccisori Serpente
+110, coccodrillo 57, mummia 51, cobra 40; morti soprattutto alle stanze 5-7; doni peggiori tutti di Anubi. Caos acceso/spento
+(72 partite): costa ~0,5 stanze, non è lui il muro.
+
 ## Regola delle regioni (vale per ogni regione futura)
 La vita dei nemici segue `Run.region_hp_curve(regione, stanza)`: Wernes parte da 1,00 e sale di 0,06 a stanza (1,54 alla
 decima); **ogni regione parte dall'ultima stanza della precedente +15% e sale con un passo doppio** di quella prima

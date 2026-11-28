@@ -335,6 +335,12 @@ func _process(delta: float) -> void:
 			g.player.max_hp = Run.max_hp
 			g.player.hp = Run.hp
 			return
+		if Run.region >= 3:
+			# al Banco si arriva dopo due regioni: fontane, cuori e cure (un giocatore vero ha ~90-100 di vita)
+			Run.max_hp += 25.0 if skip == "guardian" else 30.0
+			Run.hp = Run.max_hp
+			g.player.max_hp = Run.max_hp
+			g.player.hp = Run.hp
 		Run.room = 4 if skip == "guardian" else 10
 		g.start_room({"kind": "guardian"} if skip == "guardian" else {"kind": "none"})
 		start_room_n = Run.room
@@ -392,6 +398,10 @@ func _decide(g, p) -> void:
 		dash_now = true
 		dodges += 1
 		return
+	# pozze e pietre che cadono: anche senza scatto ci si allontana camminando (come fa chiunque)
+	if threat != Vector2.ZERO and threat_kind in ["isfet", "torchio", "piastra", "vaso", "spira"] and randf() < 0.5 + 0.5 * float(cfg["skill"]):
+		move_dir = threat
+		return
 	if cfg["panic"] > 0.0 and randf() < cfg["panic"] * cfg["reaction"] and not enemies.is_empty():
 		move_dir = Vector2.RIGHT.rotated(randf() * TAU)
 		dash_now = true
@@ -401,7 +411,7 @@ func _decide(g, p) -> void:
 		var target = enemies[0]
 		var best := 1e9
 		for e in enemies:
-			var d: float = pos.distance_to(e.global_position)
+			var d: float = pos.distance_to(e.global_position) * _target_weight(e)
 			if d < best:
 				best = d
 				target = e
@@ -634,6 +644,28 @@ func _threat(g, pos: Vector2, enemies: Array) -> Vector2:
 			threat_kind = "spira"
 			var cv: Vector2 = pos - c.global_position
 			return cv.normalized() if cv != Vector2.ZERO else Vector2.RIGHT
+	# Shezmu (blocco 28): piastre del torchio che stanno per scendere e vasi di vino in arrivo
+	for c in g.world.get_children():
+		if c.has_method("danger") and c.has_method("peril"):
+			var dv: Vector2 = c.danger(pos)
+			if dv != Vector2.ZERO:
+				threat_kind = "piastra"
+				return dv
+	for sz in get_tree().get_nodes_in_group("enemies"):
+		if not ("vases" in sz) or sz.dead:
+			continue
+		# il torchio: le pietre ti seguono una dopo l'altra, si schivano continuando a muoversi
+		for sp in sz.press_spots:
+			if float(sp[1]) > 0.0 and float(sp[1]) < 0.9 and not sp[2] and pos.distance_to(sp[0]) < 38.0:
+				threat_kind = "torchio"
+				var pv: Vector2 = pos - sp[0]
+				return pv.normalized() if pv != Vector2.ZERO else Vector2.RIGHT
+		for v in sz.vases:
+			var vp: Vector2 = v[0]
+			if pos.distance_to(vp) < 34.0:
+				threat_kind = "vaso"
+				var vv: Vector2 = pos - vp
+				return vv.normalized() if vv != Vector2.ZERO else Vector2.RIGHT
 	# sfere e dardi in arrivo
 	for c in g.world.get_children():
 		if c is Area2D and "direction" in c and "style" in c:
@@ -934,6 +966,21 @@ func _apply(p, real: float) -> void:
 ## tre nel raggio (o un boss, o sei chiuso: due addosso); quelle a distanza (lancia, arco) quando almeno due
 ## nemici o un boss stanno nel cerchio sul punto dove cadrebbe. Gli artigli anche per difendersi: per quasi
 ## un secondo sei intoccabile.
+## Banco di Apopi (blocco 28): chi va colpito prima. Portatore del velo, Divoratore di luce e uova prima
+## di tutto (tolgono la luce, chiudono le scaglie, fanno nascere serpi); chi ha le scaglie chiuse dopo
+## (fa il 10% dei danni: si aspetta il fascio di Ra).
+func _target_weight(e) -> float:
+	if e.is_in_group("grapes"):
+		return 0.3                        # i dannati del torchio: abbatterli prima che Shezmu li sprema
+	if e.is_in_group("veils") or e.is_in_group("light_eaters"):
+		return 0.45
+	if e.get_script() != null and String(e.get_script().resource_path).ends_with("apep_egg.gd"):
+		return 0.6
+	if e.has_method("scales_closed") and e.scales_closed():
+		return 2.6
+	return 1.0
+
+
 func _art_good(p, pos: Vector2, enemies: Array, target) -> bool:
 	var w: String = Run.weapon
 	var r := {"khopesh": WeaponArt.KHOPESH["r"], "flagello": WeaponArt.FLAIL["r"], "scettro": WeaponArt.SCEPTRE["r"], "artigli": WeaponArt.CLAWS["r"]}.get(w, 0.0) as float
@@ -1022,6 +1069,10 @@ func _finish(g, forced: String = "") -> void:
 		g.boss = null
 	if g.boss != null and is_instance_valid(g.boss):
 		boss_hp = snappedf(g.boss.hp / g.boss.max_hp, 0.01)
+	else:
+		for e in get_tree().get_nodes_in_group("enemies"):
+			if e.miniboss and not e.dead:
+				boss_hp = snappedf(e.hp / e.max_hp, 0.01)      # i guardiani non stanno in g.boss
 	var data := {
 		"persona": persona, "exp": OS.get_environment("DUAT_EXP"), "tester": OS.get_environment("DUAT_TESTER"), "run_n": OS.get_environment("DUAT_RUN"), "seed": OS.get_environment("DUAT_SEED"), "result": result, "room": Run.room,
 		"music_odd": music_odd, "charged": charges_used, "arts": arts_used, "dash_atk": dash_attacks, "spirit": {"dmg": Run.val("anubi_guide") if Run.has("anubi_guide") else 0.0, "kills": Run.spirit_kills, "rooms": sp_rooms, "chain_end": sp_chain_end, "chain_end_scarab": sp_chain_end_scarab}, "region": Run.region, "time": snappedf(gt, 0.1), "boss_time": snappedf(boss_time, 0.1), "boss_hp_left": boss_hp,
