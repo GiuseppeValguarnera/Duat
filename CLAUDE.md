@@ -772,6 +772,25 @@ Piuma come il resto; nel riepilogo «Ka raccolto N + M del cammino»). Learners 
 (mediana 17,5, sigilli 34), veterani con Pietra Dura+Sciame+Primo Sangue mediana 11 ma più punti; lancia la più debole
 (5-10), arco il migliore (14-24); l'Ombra di Ieri (ondata 10) e mummie/scarabei/cobra le prime cause.
 
+**Blocco 28 B (28/11/2026, carta bianca) – Shezmu, Anubi, Banco, lancia, Favore**.
+- *Shezmu* (`shezmu.gd`, `scenes/shezmu.tscn`): vita 560 (era 460), danni +~20% (mannaia 13, torchio 18, vino 12, carica 17,
+  balzo 18, vaso 12), coi dannati tira ogni 1,8 s (`SHOT_EVERY`, furia 1,3) e le piastre continuano ogni 4,5 s
+  (`PLATE_EVERY_ALOOF`), mosse legate dal 50% (`CHAIN_AT`). Bot: da solo 15/18 (con 20 doni, ~85 s); Banco intero con
+  17 doni: 5 su 12 cadono da Shezmu, 7 passano, 3 arrivano ad Apopi, **1 vittoria della regione** (la prima). Provati anche
+  600 vita (8/12 morti da lui: troppo) e 520 (10/11 lo passano: troppo poco).
+- *Anubi* (stessi id, effetti nuovi): `anubi_jackal` **Sentenza dello Sciacallo** (normali sotto il 15% muoiono al colpo,
+  élite sotto il 7,5%, mai boss e guardiani; prezzo −5% danni; in `Run.after_player_hit`), `anubi_linen` **Imbalsamazione**
+  (una volta per stanza, colpo mortale → 4 s di bende intoccabile, `player.embalm_t`; abbatti un nemico → torni col 20%,
+  `player.on_enemy_killed` chiamato da `game._on_enemy_killed`; se no `_die_now()`; `Run.embalm_used`), `anubi_tribute`
+  **Pesatura del Cuore** (stanza senza colpi: +12 Ka in `Run.room_done` e scudo 6 nella stanza dopo, `Run.weigh_shield`,
+  segnale `Run.weighed`). **Custode della Necropoli** tolto dalle offerte (`Boons.RETIRED`, resta per i salvataggi).
+- *Banco, una regola per stanza*: niente pozze di Isfet fisse in nessun tipo (pozze solo da serpi, vino e stanza «pozze»),
+  spire solo dalla stanza 5-6 e una sola; Divoratore di luce solo nella «barca», Portatore del velo solo tra i «pali»
+  (`game.UNIQUE_ROOM`). Ora chi arriva a Shezmu ci arriva sano.
+- *Lancia*: più portata, non più danni (affondi 58 px, spazzata 50 px e 240°). Bot (6 veterani, 6 casual): veterani stanze
+  3-6, casual 3-6: ancora tra le più deboli coi bot.
+- *Favore della Sfinge*: 300 sigilli (era 450).
+
 **Prova grossa coi bot (28/11/2026, nessun valore del gioco cambiato)**. Bot: `_target_weight` (dannati, velo, Divoratore,
 uova e nemici con le scaglie chiuse vengono dopo), schivano piastre, torchio e vasi di Shezmu, nei salti col `DUAT_SKIP`
 della regione 3 prendono la vita che avrebbero. `DUAT_NOCHAOS=1` spegne il caos (solo per le prove). **Attenzione**: coi

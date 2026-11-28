@@ -175,19 +175,19 @@ func _place_apep(r: int) -> void:
 		"barca":
 			# Corridoio della barca: stanza larga, il fascio fa tutto; solo qualche spira
 			n_pool = 0
-			n_coil = 0 if r < 3 else (1 + (1 if r >= 7 else 0))
+			n_coil = 1 if r >= 5 else 0             # blocco 28: una regola per stanza (era fino a 2 spire)
 		"pozze":
 			# Pozze di Isfet che cambiano posto ogni 8 s (RaLight.Shifting)
 			n_pool = 0
-			n_coil = 1 if r >= 5 else 0
+			n_coil = 0                              # blocco 28: le pozze che si spostano bastano
 			var sh := RaLight.Shifting.new()
 			sh.count = 3 + (1 if r >= 6 else 0)
 			sh.pick = func(taken: Array) -> Vector2: return _apep_spot(taken, 84.0)
 			g.world.add_child(sh)
 		"pali":
 			# Anello dei pali: tre pali di Serket attorno a un cerchio (la lezione per Apopi)
-			n_pool = 2
-			n_coil = 1 if r >= 4 else 0
+			n_pool = 0                              # blocco 28: niente pozze fisse, la regola sono i pali
+			n_coil = 1 if r >= 6 else 0
 			for i in range(3):
 				var at0 := mid + Vector2.from_angle(-PI / 2.0 + TAU * i / 3.0) * Vector2(92.0, 66.0)
 				var stake := RaLight.RingStake.new()
@@ -197,7 +197,7 @@ func _place_apep(r: int) -> void:
 			spots.append(mid)
 		"torchio":
 			# Camera del torchio: sei piastre (2×3) che si abbassano a tempo, come da Shezmu
-			n_pool = 1 + (1 if r >= 5 else 0)
+			n_pool = 0                              # blocco 28: la regola sono le piastre
 			n_coil = 0
 			var pl := ApepArena.Plates.new()
 			pl.center = mid

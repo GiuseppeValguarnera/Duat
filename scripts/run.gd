@@ -84,6 +84,10 @@ var last_kill_depth := 0              # statistiche (bot): l'ultimo abbattuto, d
 var kills := 0                        # statistiche per il riepilogo di fine run
 var damage_dealt := 0.0
 var start_msec := 0
+var weigh_shield := 0.0              ## Pesatura del Cuore: scudo per la stanza dopo una stanza senza colpi
+var embalm_used := false             ## Imbalsamazione: già usata in questa stanza
+const WEIGH_SHIELD := 6.0
+signal weighed                       ## la Pesatura è riuscita (il gioco mostra la scritta)
 var mask_used := false                ## Capitolo 151: il primo colpo della stanza è già stato attutito
 var heart_used := false               # Capitolo 30 già usato in questa discesa
 var in_hub := false                   # true nella Sala del Giudizio
@@ -202,6 +206,8 @@ func new_run() -> void:
 	heart_used = false
 	last_hit = ""
 	mask_used = false
+	weigh_shield = 0.0
+	embalm_used = false
 	amulet = Meta.amulet if Amulets.owned(Meta.amulet) else ""
 	amulet_level = Amulets.level(amulet) if amulet != "" else 1
 	if OS.get_environment("DUAT_AMULET") != "":       # per le prove: un amuleto al livello 3
@@ -442,6 +448,11 @@ func room_done() -> void:
 			Meta.amulet_rooms[a] = Amulets.rooms(a) + 1
 	if not trial and weapon != "":
 		Meta.weapon_rooms[weapon] = int(Meta.weapon_rooms.get(weapon, 0)) + 1     # le evoluzioni dell'arma
+	weigh_shield = 0.0
+	if has("anubi_tribute") and not room_hit and not trial:
+		ka += int(val("anubi_tribute"))           # Pesatura del Cuore (blocco 28): stanza senza colpi
+		weigh_shield = WEIGH_SHIELD
+		weighed.emit()
 	room_hit = false
 	room_dashed = false
 
@@ -645,8 +656,6 @@ func damage_taken_mult() -> float:
 	m *= 1.0 + 0.2 * Weights.rank("zanne")
 	m *= 1.0 - val("sobek_skin") / 100.0
 	m *= low_hp_guard()
-	if has("anubi_linen"):
-		m *= 1.0 - val("anubi_linen") / 100.0
 	m *= 1.0 - feather_guard()
 	return m
 
@@ -757,11 +766,11 @@ func attack_speed_mult() -> float:
 	return 0.8 if has("set_rage") else 1.0
 
 
-## Fiuto dello Sciacallo: più danni ai nemici feriti, meno a quelli in salute.
-func jackal_mult(hp_ratio: float) -> float:
+## Sentenza dello Sciacallo: il prezzo, -5% ai danni (la sentenza vera è in after_player_hit).
+func jackal_mult(_hp_ratio: float) -> float:
 	if not has("anubi_jackal"):
 		return 1.0
-	return 1.0 + val("anubi_jackal") / 100.0 if hp_ratio < 0.5 else 0.9
+	return 0.95                  # blocco 28: Sentenza dello Sciacallo, il prezzo (l'effetto è in after_player_hit)
 
 
 ## Shu: lo schianto di un nemico spinto contro un muro, una colonna o un altro nemico. Il Soffio di
@@ -878,6 +887,10 @@ func after_player_hit(e: Node, dir: Vector2, fx: bool = true) -> void:
 		Incisions.after_hit(e, dir, fx)
 	if e == null or not is_instance_valid(e) or e.dead:
 		return
+	if has("anubi_jackal") and not (e.is_boss or e.miniboss) and e.hp < e.max_hp * val("anubi_jackal") / 100.0 * (0.5 if e.elite else 1.0):
+		Fx.float_text(e.global_position + Vector2(0, -24), Lang.t("SENTENZA"), Boons.god_color("anubi"))
+		e.die()                    # Sentenza dello Sciacallo (blocco 28)
+		return
 	if has("thoth_judgment") and not (e.is_boss or e.miniboss or e.elite) and e.hp < e.max_hp * JUDGMENT:
 		Fx.float_text(e.global_position + Vector2(0, -24), Lang.t("GIUDIZIO"), Boons.god_color("thoth"))
 		e.die()
@@ -960,7 +973,6 @@ func ka_mult() -> float:
 		m *= APEP_KA
 	elif region >= 2:
 		m *= SOKAR_KA
-	m *= 1.0 + val("anubi_tribute") / 100.0
 	if has("anubi_scale"):
 		m *= 0.85                # Bilancia Giusta: il prezzo è nel Ka, non nella difesa
 	return m

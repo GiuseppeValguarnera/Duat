@@ -425,9 +425,9 @@ Lo scatto si ricarica il %d%% più in fretta e ti muovi il 12%% più veloce.,Lo 
 Cuore di Pietra,Cuore di Pietra,Heart of Stone
 +%d vita massima.,+%d vita massima.,+%d max health.
 Fai il 5% di danni in meno.,Fai il 5% di danni in meno.,You deal 5% less damage.
-Fiuto dello Sciacallo,Fiuto dello Sciacallo,Scent of the Jackal
-+%d%% di danni ai nemici sotto metà vita.,+%d%% di danni ai nemici sotto metà vita.,+%d%% damage to enemies below half health.
--10% di danni ai nemici sopra metà vita.,-10% di danni ai nemici sopra metà vita.,-10% damage to enemies above half health.
+Sentenza dello Sciacallo,Sentenza dello Sciacallo,Sentence of the Jackal
+I nemici sotto il %d%% di vita muoiono al tuo colpo (gli élite sotto la metà di quella soglia; boss e guardiani mai).,I nemici sotto il %d%% di vita muoiono al tuo colpo (gli élite sotto la metà di quella soglia; boss e guardiani mai).,Enemies below %d%% health die to your hit (elites below half that threshold; bosses and guardians never).
+-5% di danni.,-5% di danni.,-5% damage.
 Bilancia Giusta,Bilancia Giusta,Just Scale
 Chi ti colpisce subisce il %d%% del danno che ti ha fatto.,Chi ti colpisce subisce il %d%% del danno che ti ha fatto.,Whoever strikes you suffers %d%% of the damage they dealt.
 Raccogli il 15% di Ka in meno.,Raccogli il 15% di Ka in meno.,You gather 15% less Ka.
@@ -437,13 +437,14 @@ Ogni stanza ripulita ti cura di %d punti vita.,Ogni stanza ripulita ti cura di %
 Apertura della Bocca,Apertura della Bocca,Opening of the Mouth
 L'Occhio di Horus si ricarica il %d%% più in fretta.,L'Occhio di Horus si ricarica il %d%% più in fretta.,The Eye of Horus recharges %d%% faster.
 L'Occhio di Horus fa il 10% di danni in meno.,L'Occhio di Horus fa il 10% di danni in meno.,The Eye of Horus deals 10% less damage.
-Bende di Lino,Bende di Lino,Linen Wrappings
+Imbalsamazione,Imbalsamazione,Embalming
+"Una volta per stanza, un colpo mortale ti avvolge nelle bende: per %d secondi nessuno ti ferisce. Abbatti un nemico in tempo e torni con il 20%% della vita; altrimenti cadi.","Una volta per stanza, un colpo mortale ti avvolge nelle bende: per %d secondi nessuno ti ferisce. Abbatti un nemico in tempo e torni con il 20%% della vita; altrimenti cadi.","Once per room, a lethal blow wraps you in bandages: for %d seconds nothing can hurt you. Slay an enemy in time and you return with 20%% health; otherwise you fall."
 Ti muovi il 5% più lento.,Ti muovi il 5% più lento.,You move 5% slower.
 Custode della Necropoli,Custode della Necropoli,Guardian of the Necropolis
 Il terzo colpo della combo fa il %d%% di danni in più.,Il terzo colpo della combo fa il %d%% di danni in più.,The third strike of your combo deals %d%% more damage.
 I primi due colpi della combo fanno il 10% di danni in meno.,I primi due colpi della combo fanno il 10% di danni in meno.,The first two strikes of your combo deal 10% less damage.
-Offerte ai Defunti,Offerte ai Defunti,Offerings to the Dead
-Ottieni il %d%% di Ka in più.,Ottieni il %d%% di Ka in più.,You gain %d%% more Ka.
+Pesatura del Cuore,Pesatura del Cuore,Weighing of the Heart
+Finisci una stanza senza essere colpito: +%d Ka e uno scudo di 6 nella stanza dopo.,Finisci una stanza senza essere colpito: +%d Ka e uno scudo di 6 nella stanza dopo.,Clear a room without being hit: +%d Ka and a 6 shield in the next room.
 Guida delle Anime,Guida delle Anime,Guide of Souls
 Ogni nemico abbattuto libera uno spirito che colpisce il nemico più vicino: %d danni.,Ogni nemico abbattuto libera uno spirito che colpisce il nemico più vicino: %d danni.,Every enemy slain releases a spirit that strikes the nearest enemy: %d damage.
 I nemici hanno il 5% di vita in più.,I nemici hanno il 5% di vita in più.,Enemies have 5% more health.
@@ -652,18 +653,18 @@ Scatto -%d%% · +12%% velocità,Scatto -%d%% · +12%% velocità,Dash -%d%% · +1
 -5 vita massima,-5 vita massima,-5 max health
 +%d vita massima,+%d vita massima,+%d max health
 -5% danni,-5% danni,-5% damage
-+%d%% danni sotto metà vita,+%d%% danni sotto metà vita,+%d%% damage below half health
--10% danni sopra metà,-10% danni sopra metà,-10% damage above half
+Sotto il %d%%: muoiono al colpo,Sotto il %d%%: muoiono al colpo,Below %d%%: they die on hit
 Rifletti il %d%% dei danni,Rifletti il %d%% dei danni,Reflect %d%% of damage
 -15% Ka,-15% Ka,-15% Ka
 +%d vita a ogni stanza,+%d vita a ogni stanza,+%d health every chamber
 -10 vita massima,-10 vita massima,-10 max health
 Occhio ricarica -%d%%,Occhio ricarica -%d%%,Eye recharge -%d%%
 Occhio -10% danni,Occhio -10% danni,Eye -10% damage
+Colpo mortale: %d s di bende,Colpo mortale: %d s di bende,Lethal blow: %d s of bandages
 -5% velocità,-5% velocità,-5% speed
 3° colpo +%d%%,3° colpo +%d%%,3rd strike +%d%%
 1° e 2° colpo -10%,1° e 2° colpo -10%,1st and 2nd strike -10%
-+%d%% Ka,+%d%% Ka,+%d%% Ka
+Stanza pulita: +%d Ka e scudo,Stanza pulita: +%d Ka e scudo,Clean room: +%d Ka and shield
 Spiriti da %d danni,Spiriti da %d danni,Spirits deal %d damage
 Nemici +5% vita,Nemici +5% vita,Enemies +5% health
 "Occhio incendia, esplode","Occhio incendia, esplode","Eye burns, explodes"
@@ -1216,6 +1217,7 @@ Il Banco di Apopi,Il Banco di Apopi,The Sandbank of Apep
 "Qui il serpente beve il fiume. L'acqua è nera, e guarda","Qui il serpente beve il fiume. L'acqua è nera, e guarda","Here the serpent drinks the river. The water is black, and it watches"
 La luce di Ra,La luce di Ra,The light of Ra
 «Le scaglie del caos si aprono solo nella luce. Colpisci quando il fascio li tocca.» — Anubi,«Le scaglie del caos si aprono solo nella luce. Colpisci quando il fascio li tocca.» — Anubi,"""The scales of chaos open only in the light. Strike when the beam touches them."" — Anubis"
+Il cuore è leggero: +%d Ka,Il cuore è leggero: +%d Ka,The heart is light: +%d Ka
 Set mantiene la promessa,Set mantiene la promessa,Set keeps his promise
 Una sala tranquilla,Una sala tranquilla,A quiet hall
 Prima della prova: prendi ciò che ti aspetta,Prima della prova: prendi ciò che ti aspetta,Before the trial: take what awaits you
@@ -2125,6 +2127,8 @@ Il nodo di Iside ti protegge,Il nodo di Iside ti protegge,The knot of Isis prote
 Scudo -%d,Scudo -%d,Shield -%d
 Il cuore non testimonia,Il cuore non testimonia,The heart does not testify
 Bastet ti protegge!,Bastet ti protegge!,Bastet protects you!
+BENDE! Abbatti un nemico,BENDE! Abbatti un nemico,BANDAGES! Slay an enemy
+Anubi ti restituisce il cuore,Anubi ti restituisce il cuore,Anubi returns your heart
 LEGATO,LEGATO,BOUND
 I bracieri della Sala,I bracieri della Sala,The braziers of the Hall
 I bracieri spenti negli angoli della Sala tornano ad ardere: più luce calda nella notte blu.,I bracieri spenti negli angoli della Sala tornano ad ardere: più luce calda nella notte blu.,The cold braziers in the corners of the Hall burn again: more warm light in the blue night.
@@ -2155,6 +2159,7 @@ Esci,Esci,Exit
 Il tempo rallenta,Il tempo rallenta,Time slows down
 PRIMA PAROLA,PRIMA PAROLA,FIRST WORD
 PESO DELLA PAROLA,PESO DELLA PAROLA,WEIGHT OF THE WORD
+SENTENZA,SENTENZA,SENTENCE
 Un'offerta che il re dà: mille pani e mille brocche di birra per il Ka del signore di questa casa.,Un'offerta che il re dà: mille pani e mille brocche di birra per il Ka del signore di questa casa.,An offering that the king gives: a thousand loaves and a thousand jars of beer for the Ka of the lord of this house.
 "O tu che passi davanti a questa statua, di' «pane e birra» per il Ka del re.","O tu che passi davanti a questa statua, di' «pane e birra» per il Ka del re.","O you who pass before this statue, say «bread and beer» for the Ka of the king."
 "Il re è un falco d'oro. Il re vola verso il cielo, e il cielo lo accoglie.","Il re è un falco d'oro. Il re vola verso il cielo, e il cielo lo accoglie.","The king is a falcon of gold. The king flies toward the sky, and the sky welcomes him."
@@ -2890,6 +2895,15 @@ L'ira di Am-heh,L'ira di Am-heh,Wrath of Am-heh
 Am-heh ha due mosse in più: il doppio balzo e l'anello di fuoco.,Am-heh ha due mosse in più: il doppio balzo e l'anello di fuoco.,Am-heh has two extra moves: the double leap and the ring of fire.
 L'ira di Aker,L'ira di Aker,The Wrath of Aker
 "Ieri e Domani cominciano già infuriati, e quando uno cade la furia del sopravvissuto è doppia.","Ieri e Domani cominciano già infuriati, e quando uno cade la furia del sopravvissuto è doppia.","Yesterday and Tomorrow start out enraged, and when one falls the survivor's fury is doubled."
+Fiuto dello Sciacallo,Fiuto dello Sciacallo,Scent of the Jackal
++%d%% di danni ai nemici sotto metà vita.,+%d%% di danni ai nemici sotto metà vita.,+%d%% damage to enemies below half health.
+-10% di danni ai nemici sopra metà vita.,-10% di danni ai nemici sopra metà vita.,-10% damage to enemies above half health.
+Bende di Lino,Bende di Lino,Linen Wrappings
+Offerte ai Defunti,Offerte ai Defunti,Offerings to the Dead
+Ottieni il %d%% di Ka in più.,Ottieni il %d%% di Ka in più.,You gain %d%% more Ka.
++%d%% danni sotto metà vita,+%d%% danni sotto metà vita,+%d%% damage below half health
+-10% danni sopra metà,-10% danni sopra metà,-10% damage above half
++%d%% Ka,+%d%% Ka,+%d%% Ka
 il pulsante KHOPESH,il pulsante KHOPESH,the KHOPESH button
 Rompi i due fantocci con %s. Il terzo colpo di fila è il più forte.,Rompi i due fantocci con %s. Il terzo colpo di fila è il più forte.,Break the two dummies with %s. The third strike in a row is the strongest.
 "Rosso = sta per colpire. Quando la mummia carica premi %s: durante lo scatto nulla ti tocca. Hai due scatti, poi una breve pausa (i puntini sotto i piedi). Schivala 2 volte.","Rosso = sta per colpire. Quando la mummia carica premi %s: durante lo scatto nulla ti tocca. Hai due scatti, poi una breve pausa (i puntini sotto i piedi). Schivala 2 volte.","Red = about to strike. When the mummy charges press %s: while dashing nothing can touch you. You have two dashes, then a short pause (the dots under your feet). Dodge it 2 times."

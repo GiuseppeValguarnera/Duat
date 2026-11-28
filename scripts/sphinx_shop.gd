@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## SIGILLI: solo nella prova. 1 a ondata superata, +2 per ogni guardiano abbattuto, +1 per ogni ondata
 ## senza colpi (+1 con la Moneta della Sfinge). Una prova media (ondata 8-12) ne dà circa 15-20: i
-## piccoli oggetti costano 20-80 (2-5 prove), il Favore 450 (25-30 prove).
+## piccoli oggetti costano 20-80 (2-5 prove), il Favore 300 (blocco 28: era 450; circa 9 prove da esperto, 20 da principiante).
 
 const SEALS_WAVE := 1
 const SEALS_GUARD := 2
@@ -50,7 +50,7 @@ const ITEMS_IT := {
 	"d_ricordi": {"kind": "talk", "cost": 40, "name": "Ricordi della Sfinge", "desc": "Nel menu compare «Ascolta»: la Sfinge racconta qualcosa di sé, a modo suo."},
 	"s_harmachis": {"kind": "tale", "cost": 30, "name": "Racconto: Horemakhet", "desc": "Un racconto nuovo per la vasca della Sala: la Sfinge come Horus nell'orizzonte."},
 	"s_thutmose": {"kind": "tale", "cost": 30, "name": "Racconto: il sogno di Thutmose", "desc": "Un racconto nuovo per la vasca della Sala: la stele del sogno, tra le zampe della Sfinge."},
-	"favore": {"kind": "favor", "cost": 450, "name": "Il Favore della Sfinge", "desc": "Nelle discese normali, a volte uno dei doni della Sfinge prende l'ultimo posto tra le scelte degli dèi (circa una scelta su otto). Mai garantito, al massimo uno per discesa, mai insieme a un dono doppio, pesante o raro. È l'unica cosa del Tesoro che conta nelle discese."},
+	"favore": {"kind": "favor", "cost": 300, "name": "Il Favore della Sfinge", "desc": "Nelle discese normali, a volte uno dei doni della Sfinge prende l'ultimo posto tra le scelte degli dèi (circa una scelta su otto). Mai garantito, al massimo uno per discesa, mai insieme a un dono doppio, pesante o raro. È l'unica cosa del Tesoro che conta nelle discese."},
 }
 const ITEM_ORDER := ["m_horde", "m_first", "m_elite", "m_sting", "r_nilo", "r_stelle", "o_collare", "o_gioielli", "o_loti",
 	"o_bracieri", "o_stendardi", "t_viandante", "t_solutore", "t_amico", "t_custode", "f_lapis", "f_oro", "d_ricordi",

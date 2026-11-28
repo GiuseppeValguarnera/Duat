@@ -19,10 +19,11 @@ extends Enemy
 ## - ARENA VIVA: le piastre del torchio (`ApepArena.Plates`) si abbassano una alla volta, 0,9 s di rosso.
 ## - GRAPPOLI: all'80% e al 45% chiama tre dannati (`scenes/grape.tscn`). Finché ce n'è uno vivo Shezmu
 ##   NON fa mosse da vicino: sta a distanza e tira UNA cosa ogni 2,5 s, la mannaia in linea (0,55 s) o
-##   un vaso di vino che cade su un cerchio rosso (0,8 s). Le piastre intanto stanno ferme.
+##   un vaso di vino che cade su un cerchio rosso (0,8 s). Blocco 28: tira ogni 1,8 s e le piastre
+##   continuano, una ogni 4,5 s (prima stava quasi inerme e sembrava debole).
 ## - SPREMERE: un dannato vivo da più di 8 s (da 6,5 s diventa rosso) viene spremuto: Shezmu recupera
 ##   il 3% e per 6 s tira ogni 1,8 s (furia breve). Al massimo 3 spremiture in tutto lo scontro.
-## - Sotto il 35%: tre mosse legate, poi UN solo respiro di 0,6 s (la finestra: lì non ferisce).
+## - Sotto il 50% (blocco 28, era 35%): tre mosse legate, poi UN solo respiro di 0,6 s (la finestra: lì non ferisce).
 ## - Il Morso di Sobek non lo stordisce (`stun_immune`).
 
 @warning_ignore("unused_signal")
@@ -32,42 +33,43 @@ const CLEAVER_WARN := 0.55
 const CLEAVER_DIST := 250.0
 const CLEAVER_SPEED := 330.0
 const CLEAVER_HALF := 10.0
-const CLEAVER_DMG := 11.0
+const CLEAVER_DMG := 13.0         ## blocco 28: tutti i danni di Shezmu +~20% (era 11)
 const PRESS_WARN := 0.9
 const PRESS_R := 32.0
-const PRESS_DMG := 15.0
+const PRESS_DMG := 18.0
 const WINE_WARN := 0.6
 const WINE_RANGE := 104.0
 const WINE_CONE := 55.0            ## mezza apertura in gradi
-const WINE_DMG := 10.0
+const WINE_DMG := 12.0
 const CHARGE_WARN := 0.65
 const CHARGE_SPEED := 370.0
 const CHARGE_TIME := 0.62
 const CHARGE_HALF := 18.0
-const CHARGE_DMG := 14.0
+const CHARGE_DMG := 17.0
 const PUNISH := 0.75
 const LEAP_WARN := 0.8
 const LEAP_R := 40.0
-const LEAP_DMG := 15.0
+const LEAP_DMG := 18.0
 const RAGE_AT := 0.6
 const GRAPE_AT := [0.8, 0.45]      ## frazioni di vita a cui chiama i dannati
 const GRAPES := 3
 const GRAPE_STAGGER := 1.5         ## il secondo e il terzo «maturano» 1,5 e 3 s dopo il primo
-const SHOT_EVERY := 2.5            ## un proiettile alla volta, mentre i dannati sono vivi
-const FURY_EVERY := 1.8            ## nella furia breve dopo una spremitura
+const SHOT_EVERY := 1.8            ## un proiettile alla volta, mentre i dannati sono vivi (blocco 28: era 2,5)
+const FURY_EVERY := 1.3            ## nella furia breve dopo una spremitura
 const FURY_TIME := 6.0
 const SQUEEZE_WARN := 0.7
 const SQUEEZE_HEAL := 0.03
 const SQUEEZE_MAX := 3
 const VASE_WARN := 0.8
 const VASE_R := 26.0
-const VASE_DMG := 10.0
+const VASE_DMG := 12.0
 const ALOOF_DIST := 130.0          ## se ti avvicini di più, arretra
-const CHAIN_AT := 0.35
+const CHAIN_AT := 0.5                ## blocco 28: era 0,35
 const CHAIN_MOVES := 3
 const BREATH := 0.6
 const PLATE_EVERY := 3.0
 const PLATE_EVERY_RAGE := 2.4
+const PLATE_EVERY_ALOOF := 4.5      ## blocco 28: coi dannati vivi le piastre continuano, più rade
 
 var state := "intro"
 var st := 1.4
@@ -184,8 +186,11 @@ func _behave(delta: float, to: Vector2) -> Vector2:
 	fury_t = maxf(0.0, fury_t - delta)
 	_update_vases(delta)
 	if plates != null and is_instance_valid(plates):
-		plates.paused = state in ["intro", "call", "aloof", "squeeze"]
-		plates.every = PLATE_EVERY_RAGE if enraged else PLATE_EVERY
+		plates.paused = state in ["intro", "call", "squeeze"]
+		if state == "aloof":
+			plates.every = PLATE_EVERY_ALOOF
+		else:
+			plates.every = PLATE_EVERY_RAGE if enraged else PLATE_EVERY
 	if to == Vector2.ZERO:
 		return Vector2.ZERO
 	var d := to.length()

@@ -186,6 +186,10 @@
 
 ## Blocco 28 (28/11/2026)
 - Più Ka per chi è all'inizio: i nemici lo lasciano più spesso, la stanza col Ka ne dà 30, e a fine discesa Anubi aggiunge il «Ka del cammino» (3 per piano superato).
+- Shezmu più forte: più vita e danni, coi dannati in campo non sta più a guardare, mosse legate dal 50%.
+- Doni di Anubi rifatti: Sentenza dello Sciacallo, Imbalsamazione, Pesatura del Cuore; tolto il Custode della Necropoli.
+- Banco di Apopi: una regola per stanza (niente pozze fisse, Divoratore e Portatore del velo solo nella loro stanza).
+- Lancia con più portata; Favore della Sfinge a 300 sigilli.
 
 ## 28/11/2026
 - Dialogo della Sfinge: sul telefono (e col mouse) i tocchi non arrivavano e non si andava avanti; ora un tocco ovunque fa proseguire. Il segno «continua» è un triangolo disegnato (il carattere non c'era nel font).

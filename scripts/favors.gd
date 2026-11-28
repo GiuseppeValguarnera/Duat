@@ -28,7 +28,7 @@ const ALL_IT := {
 		"lore": "Le mummie dei re erano coperte di amuleti, a decine, tra una benda e l'altra: ognuno con il suo capitolo del Libro dei Morti e il suo posto sul corpo.",
 		"lines": ["Due sigilli d'oro sulla stessa catena. Ai miei tempi solo il faraone ne portava più d'uno, e lo pesavano ogni mattina perché non si stancasse.", "Ma tu non sei un faraone, giovane scriba. O forse sì. Portali bene: un amuleto è un pensiero, e due pensieri insieme sono già un dialogo."]},
 	# blocco 17: si compra con i sigilli nel Tesoro della Sfinge; qui compare per spiegare cosa fa
-	"favore_sfinge": {"name": "Il Favore della Sfinge", "cost": 450, "seals": true, "speaker": "sfinge", "sub": "doni della Sfinge nelle discese",
+	"favore_sfinge": {"name": "Il Favore della Sfinge", "cost": 300, "seals": true, "speaker": "sfinge", "sub": "doni della Sfinge nelle discese",
 		"desc": "Nelle discese normali, a volte uno dei doni della Sfinge prende l'ultimo posto tra le scelte degli dèi (circa una scelta su otto). Non è mai garantito, ne puoi prendere al massimo uno per discesa e non compare insieme a un dono doppio, pesante o raro. Si ottiene nel Tesoro della Sfinge, con i sigilli.",
 		"lore": "I re d'Egitto si facevano ritrarre come sfingi: corpo di leone, volto umano. Davanti alla Grande Sfinge di Giza Thutmose IV sognò che il dio gli prometteva il trono, se l'avesse liberata dalla sabbia.",
 		"lines": ["Sei tornato con abbastanza sigilli da annoiarmi. Prendi il mio favore: ogni tanto, laggiù, ti offrirò un dono anch'io. Non sempre. Mi piace farmi desiderare."]},

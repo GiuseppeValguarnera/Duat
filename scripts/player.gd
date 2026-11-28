@@ -74,9 +74,11 @@ const WAS_INSIDE := 1.15                ## dentro il Cerchio i tuoi colpi fanno 
 const SPEAR := [
 	# revisione del 12/11: affondi ×1,15 e cono 40° (erano ×1,0 e 34°). Nei test la lancia era l'arma più
 	# debole dappertutto (Wernes: oltre il Serpente 2 su 12 contro 6 del khopesh; Sfinge: ondata 5-9 contro 10)
-	{"range": 52.0, "arc": 40.0, "mult": 1.25, "cd": 0.26, "lunge": 12.0, "knock": 90.0},
-	{"range": 52.0, "arc": 40.0, "mult": 1.25, "cd": 0.26, "lunge": 12.0, "knock": 90.0},
-	{"range": 42.0, "arc": 200.0, "mult": 1.75, "cd": 0.46, "lunge": 18.0, "knock": 210.0},      # spazzata 1,6 → 1,75 (12/11 sera)
+	# blocco 28: i danni alzati due volte non sono bastati (muore tra gli sciami): più PORTATA, non più danni.
+	# Affondi 52 → 58 px, spazzata 42 → 50 px e 200° → 240°
+	{"range": 58.0, "arc": 40.0, "mult": 1.25, "cd": 0.26, "lunge": 12.0, "knock": 90.0},
+	{"range": 58.0, "arc": 40.0, "mult": 1.25, "cd": 0.26, "lunge": 12.0, "knock": 90.0},
+	{"range": 50.0, "arc": 240.0, "mult": 1.75, "cd": 0.46, "lunge": 18.0, "knock": 210.0},      # spazzata 1,6 → 1,75 (12/11 sera)
 ]
 ## Attacco in scatto (un colpo durante lo scatto o subito dopo). Lancia: affondo in corsa,
 ## lunghissimo e stretto, che trapassa la fila. Khopesh: fendente più largo e più lungo.
@@ -198,6 +200,8 @@ var terrain_t := 0.0
 var hit_age := -1.0
 const BODY_R := 6.0                      ## la sagoma del giocatore (Enemy.PLAYER_R)
 var terrain_kind := "sabbia"
+var embalm_t := 0.0                    ## Imbalsamazione (Anubi): secondi di bende rimasti dopo un colpo mortale
+const EMBALM_BACK := 0.2               ## vita con cui si torna abbattendo un nemico
 var shield := 0.0                      # Ali di Iside: scudo che si ricarica a ogni stanza
 var knock := Vector2.ZERO
 var walk := 0.0
@@ -211,7 +215,8 @@ func _ready() -> void:
 	max_hp = Run.max_hp
 	hp = Run.hp
 	Run.divine = false
-	shield = Run.val("iside_wings")
+	shield = maxf(Run.val("iside_wings"), Run.weigh_shield)   # Pesatura del Cuore: scudo dopo una stanza senza colpi
+	Run.weigh_shield = 0.0
 	add_to_group("player")
 	Fx.camera = camera
 
@@ -262,6 +267,12 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		return
 	max_hp = Run.max_hp
+	if embalm_t > 0.0:
+		embalm_t -= delta
+		invuln_t = maxf(invuln_t, 0.05)
+		if embalm_t <= 0.0:
+			_die_now()                       # le bende si sciolgono: nessun nemico abbattuto in tempo
+			return
 	_tick(delta)
 
 	var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -1594,18 +1605,45 @@ func take_damage(amount: float, from_pos: Vector2, attacker: Node = null, kind: 
 		invuln_t = 1.2
 		Fx.burst(global_position + Vector2(0, -10), Boons.color_of("sf_second"), 34, 150.0)
 		Fx.float_text(global_position + Vector2(0, -20), Lang.t("Secondo Sguardo"), Boons.color_of("sf_second"))
+	if hp <= 0.0 and Run.has("anubi_linen") and not Run.embalm_used and not Run.training:
+		Run.embalm_used = true               # Imbalsamazione (blocco 28): bende, poi o torni o cadi
+		hp = 1.0
+		embalm_t = Run.val("anubi_linen")
+		invuln_t = embalm_t
+		Sfx.play("hurt", 0.0)
+		Fx.burst(global_position + Vector2(0, -10), Color(0.9, 0.86, 0.72), 34, 120.0)
+		Fx.float_text(global_position + Vector2(0, -24), Lang.t("BENDE! Abbatti un nemico"), Boons.god_color("anubi"))
 	if hp <= 0.0:
-		hp = 0.0
-		dead = true
-		Sfx.play("death", 0.0)
-		divine_t = 0.0
-		Run.divine = false
-		Fx.burst(global_position, Color(0.9, 0.2, 0.15), 30, 160.0)
-		queue_redraw()
-		died.emit()
+		_die_now()
 	Run.hp = hp
 	health_changed.emit(hp, max_hp)
 	return true
+
+
+func _die_now() -> void:
+	hp = 0.0
+	embalm_t = 0.0
+	dead = true
+	Sfx.play("death", 0.0)
+	divine_t = 0.0
+	Run.divine = false
+	Fx.burst(global_position, Color(0.9, 0.2, 0.15), 30, 160.0)
+	queue_redraw()
+	died.emit()
+	Run.hp = hp
+	health_changed.emit(hp, max_hp)
+
+
+## Il gioco lo chiama per ogni nemico abbattuto (Imbalsamazione: è il modo di tornare).
+func on_enemy_killed() -> void:
+	if embalm_t > 0.0 and not dead:
+		embalm_t = 0.0
+		hp = maxf(hp, roundf(max_hp * EMBALM_BACK))
+		invuln_t = 0.8
+		Run.hp = hp
+		health_changed.emit(hp, max_hp)
+		Fx.burst(global_position + Vector2(0, -10), Boons.god_color("anubi"), 30, 150.0)
+		Fx.float_text(global_position + Vector2(0, -24), Lang.t("Anubi ti restituisce il cuore"), Boons.god_color("anubi"))
 
 
 # ---------------------------------------------------------------- disegno provvisorio
@@ -1845,6 +1883,14 @@ func _draw() -> void:
 		for k in [2, 1]:
 			_draw_hero(-dash_dir * 7.0 * k, 0.18 * (3 - k), bob)
 	_draw_hero(Vector2.ZERO, a, bob)
+	if embalm_t > 0.0:
+		# Imbalsamazione: bende sul corpo e l'arco del tempo che resta
+		var bc := Color(0.92, 0.88, 0.74, 0.85)
+		for k in 5:
+			var y := -20.0 + k * 4.0 + bob
+			draw_line(Vector2(-6, y), Vector2(6, y + 2.0), bc, 1.6)
+		var left := embalm_t / maxf(0.1, Run.val("anubi_linen"))
+		draw_arc(Vector2(0, -12), 17.0, -PI / 2.0, -PI / 2.0 + TAU * left, 32, Color(Boons.god_color("anubi"), 0.9), 2.0)
 	if Run.show_zones():
 		# "Mostra aree di danno": la sagoma che i colpi devono toccare
 		draw_arc(Vector2.ZERO, BODY_R, 0.0, TAU, 20, Color(0.3, 1.0, 0.5, 0.9), 1.2)

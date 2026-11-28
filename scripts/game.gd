@@ -198,6 +198,7 @@ func _ready() -> void:
 	Run.in_hub = false
 	Run.new_run()
 	Run.blessing_granted.connect(_on_blessing_granted)
+	Run.weighed.connect(_on_weighed)
 	_build_vignette()
 	_build_boss_bar()
 	Fx.scale_labels($UI)
@@ -284,6 +285,7 @@ func start_room(reward: Dictionary) -> void:
 	guardian_down = false
 	current_reward = reward
 	Run.mask_used = false
+	Run.embalm_used = false
 	Run.hourglass_used = false             # Clessidra di Thoth: una volta per stanza
 	Run.hourglass_t = 0.0
 	var lesson := ""
@@ -541,6 +543,7 @@ const APEP_KINDS := {
 	"veil": [2, ["veil"], true, 1],
 }
 const ROOM_UNIQUE := ["light_eater", "veil"]
+const UNIQUE_ROOM := {"light_eater": "barca", "veil": "pali"}   ## blocco 28: in quale tipo di stanza escono
 const SCALED_KINDS := ["sheut", "inverted"]       ## più le élite; mai più di un terzo della stanza
 var chaos_room := false                  ## stanza normale a ondate (il caos vale solo lì, mai con guardiani e boss)
 var wave_size := 0                       ## nemici dell'ultima ondata (per il caos: la prossima arriva prima)
@@ -589,7 +592,10 @@ func _make_sokar_wave(budget: int) -> Array:
 		if int(cnt.get(k, 0)) >= int(d[3]) or cost > budget + 1:
 			continue
 		if k in ROOM_UNIQUE:
-			if room_unique != "" or Run.room < 2 or (ranged and ranged_n + units.size() > melee_n):
+			# blocco 28: una regola per stanza. Il Divoratore solo dove il fascio è la regola (barca),
+			# il Portatore del velo solo tra i pali; nelle pozze e nel torchio nessuno dei due
+			if room_unique != "" or Run.room < 2 or (ranged and ranged_n + units.size() > melee_n) \
+					or UNIQUE_ROOM.get(k, "") != Run.apep_type:
 				continue                       # uno solo per stanza, e non nella prima
 			room_unique = k
 		if ranged and ranged_n + units.size() > melee_n:
@@ -792,8 +798,16 @@ func _boss_intro(e: Enemy, kind: String) -> void:
 	add_child(intro)
 
 
+## Pesatura del Cuore (Anubi, blocco 28): stanza senza colpi.
+func _on_weighed() -> void:
+	if player != null and is_instance_valid(player):
+		Fx.float_text(player.global_position + Vector2(0, -30), Lang.t("Il cuore è leggero: +%d Ka") % int(Run.val("anubi_tribute")), Boons.god_color("anubi"))
+
+
 func _on_enemy_killed(e: Enemy) -> void:
 	alive -= 1
+	if player != null and is_instance_valid(player):
+		player.on_enemy_killed()
 	Incisions.on_kill(e, get_tree())
 	if Run.room > Run.ROOMS_PER_RUN:
 		# il boss è vinto quando non ne resta nessuno (Aker diviso: Ieri E Domani)

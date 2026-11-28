@@ -176,13 +176,13 @@ const ALL_IT := {
 	"horus_mark": {"god": "horus", "name": "Sguardo del Falco", "desc": "I nemici colpiti dall'Occhio subiscono il %d%% di danni in più dal khopesh per 3 secondi.", "values": [20, 30, 40]},
 	"anubi_light": {"god": "anubi", "balanced": true, "name": "Cuore Leggero", "desc": "Lo scatto si ricarica il %d%% più in fretta e ti muovi il 12%% più veloce.", "values": [20], "cost": "-5 vita massima."},
 	"anubi_stone": {"god": "anubi", "balanced": true, "name": "Cuore di Pietra", "desc": "+%d vita massima.", "values": [12], "cost": "Fai il 5% di danni in meno."},
-	"anubi_jackal": {"god": "anubi", "balanced": true, "name": "Fiuto dello Sciacallo", "desc": "+%d%% di danni ai nemici sotto metà vita.", "values": [30], "cost": "-10% di danni ai nemici sopra metà vita."},
+	"anubi_jackal": {"god": "anubi", "balanced": true, "name": "Sentenza dello Sciacallo", "desc": "I nemici sotto il %d%% di vita muoiono al tuo colpo (gli élite sotto la metà di quella soglia; boss e guardiani mai).", "values": [15], "cost": "-5% di danni."},
 	"anubi_scale": {"god": "anubi", "balanced": true, "name": "Bilancia Giusta", "desc": "Chi ti colpisce subisce il %d%% del danno che ti ha fatto.", "values": [200], "cost": "Raccogli il 15% di Ka in meno."},
 	"anubi_canopic": {"god": "anubi", "balanced": true, "name": "Vasi Canopi", "desc": "Ogni stanza ripulita ti cura di %d punti vita.", "values": [8], "cost": "-10 vita massima."},
 	"anubi_mouth": {"god": "anubi", "balanced": true, "name": "Apertura della Bocca", "desc": "L'Occhio di Horus si ricarica il %d%% più in fretta.", "values": [35], "cost": "L'Occhio di Horus fa il 10% di danni in meno."},
-	"anubi_linen": {"god": "anubi", "balanced": true, "name": "Bende di Lino", "desc": "Subisci il %d%% di danni in meno.", "values": [15], "cost": "Ti muovi il 5% più lento."},
+	"anubi_linen": {"god": "anubi", "balanced": true, "name": "Imbalsamazione", "desc": "Una volta per stanza, un colpo mortale ti avvolge nelle bende: per %d secondi nessuno ti ferisce. Abbatti un nemico in tempo e torni con il 20%% della vita; altrimenti cadi.", "values": [4], "cost": "Ti muovi il 5% più lento."},
 	"anubi_guardian": {"god": "anubi", "balanced": true, "name": "Custode della Necropoli", "desc": "Il terzo colpo della combo fa il %d%% di danni in più.", "values": [50], "cost": "I primi due colpi della combo fanno il 10% di danni in meno."},
-	"anubi_tribute": {"god": "anubi", "balanced": true, "name": "Offerte ai Defunti", "desc": "Ottieni il %d%% di Ka in più.", "values": [40], "cost": "-5 vita massima."},
+	"anubi_tribute": {"god": "anubi", "balanced": true, "name": "Pesatura del Cuore", "desc": "Finisci una stanza senza essere colpito: +%d Ka e uno scudo di 6 nella stanza dopo.", "values": [12], "cost": "-5 vita massima."},
 	"anubi_guide": {"god": "anubi", "balanced": true, "name": "Guida delle Anime", "desc": "Ogni nemico abbattuto libera uno spirito che colpisce il nemico più vicino: %d danni.", "values": [15], "cost": "I nemici hanno il 5% di vita in più."},
 	# Doni della Sfinge (blocco 17): un solo livello, valori modesti, funzionano con ogni arma. Non sono doni
 	# di un dio: nella prova della Sfinge sostituiscono quelli degli dèi; nelle discese compaiono (al massimo
@@ -302,7 +302,13 @@ static func text(id: String, level: int) -> String:
 const NEEDS_SEKHEM := ["iside_word", "set_sekhem"]
 
 
+## Doni tolti dalle offerte (blocco 28): restano definiti perché le discese salvate li possono avere.
+const RETIRED := ["anubi_guardian"]
+
+
 static func available_now(id: String) -> bool:
+	if RETIRED.has(id):
+		return false
 	return not NEEDS_SEKHEM.has(id) or Meta.sekhem_unlocked
 
 
@@ -314,7 +320,7 @@ const REQUIRES := {
 	"duo_horus_bastet": ["bastet_eyes", "bastet_heavy"],
 	"duo_sobek_iside": ["iside_wings"],
 	# il dono di Anubi c'è quasi sempre (lo dà all'inizio): serve uno di quelli che riguardano i colpi
-	"duo_anubi_sekhmet": ["anubi_jackal", "anubi_guardian", "anubi_scale", "anubi_guide", "arco_anubi", "flagello_anubi"],
+	"duo_anubi_sekhmet": ["anubi_jackal", "anubi_scale", "anubi_guide", "arco_anubi", "flagello_anubi"],
 	# i doni di Nefti che vivono del marchio del Lutto
 	"nefti_kite": ["nefti_veil", "arco_nefti", "flagello_nefti"],
 	"nefti_lament": ["nefti_veil", "arco_nefti", "flagello_nefti"],
@@ -607,13 +613,13 @@ const SHORT_IT := {
 	"horus_mark": ["Colpiti dall'Occhio: +%d%%", ""],
 	"anubi_light": ["Scatto -%d%% · +12%% velocità", "-5 vita massima"],
 	"anubi_stone": ["+%d vita massima", "-5% danni"],
-	"anubi_jackal": ["+%d%% danni sotto metà vita", "-10% danni sopra metà"],
+	"anubi_jackal": ["Sotto il %d%%: muoiono al colpo", "-5% danni"],
 	"anubi_scale": ["Rifletti il %d%% dei danni", "-15% Ka"],
 	"anubi_canopic": ["+%d vita a ogni stanza", "-10 vita massima"],
 	"anubi_mouth": ["Occhio ricarica -%d%%", "Occhio -10% danni"],
-	"anubi_linen": ["-%d%% danni subiti", "-5% velocità"],
+	"anubi_linen": ["Colpo mortale: %d s di bende", "-5% velocità"],
 	"anubi_guardian": ["3° colpo +%d%%", "1° e 2° colpo -10%"],
-	"anubi_tribute": ["+%d%% Ka", "-5 vita massima"],
+	"anubi_tribute": ["Stanza pulita: +%d Ka e scudo", "-5 vita massima"],
 	"anubi_guide": ["Spiriti da %d danni", "Nemici +5% vita"],
 	"duo_ra_horus": ["Occhio incendia, esplode", ""],
 	"duo_ra_sekhmet": ["+25% sui nemici in fiamme", ""],
