@@ -184,6 +184,9 @@
 - correzioni: colonne e profondità, coccodrilli sotto il pavimento, mira automatica sul telefono,
   "Esci" sul web, musica dei guardiani, Scettro Was più chiaro
 
+## Blocco 28 (28/11/2026)
+- Più Ka per chi è all'inizio: i nemici lo lasciano più spesso, la stanza col Ka ne dà 30, e a fine discesa Anubi aggiunge il «Ka del cammino» (3 per piano superato).
+
 ## 28/11/2026
 - Dialogo della Sfinge: sul telefono (e col mouse) i tocchi non arrivavano e non si andava avanti; ora un tocco ovunque fa proseguire. Il segno «continua» è un triangolo disegnato (il carattere non c'era nel font).
 

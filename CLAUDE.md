@@ -765,6 +765,13 @@ quarto giro con tutti e dieci i doni dell'arma insieme. Bilanciamento NON misura
   Rifatto: niente Ka. Opzione «Porta dell'addestramento» in `options_menu.gd` (`tut_door`). Steli: `hub_back` = sciacallo,
   `tutorial_end` = akhet. Prova `tools/dev/tutsmoke.gd` nel controllo d'avvio.
 
+**Blocco 28 (28/11/2026) – Ka per chi cade presto, Sfinge coi bot**. *Ka*: `Enemy.KA_DROP_CHANCE` 0,4 (era 0,3), stanza
+col Ka `game.ROOM_KA` 30 (era 25), **Ka del cammino** a fine discesa (`game.PATH_KA` 3 per piano superato, dimezzato dalla
+Piuma come il resto; nel riepilogo «Ka raccolto N + M del cammino»). Learners 15×8: livelli del Libro alla discesa 4 1,3
+(prima 0,6), alla 7 3,2 (prima 2,1). *Sfinge coi bot* (28 prove): casual ondate 5-14 (mediana 9), veterani 9-24
+(mediana 17,5, sigilli 34), veterani con Pietra Dura+Sciame+Primo Sangue mediana 11 ma più punti; lancia la più debole
+(5-10), arco il migliore (14-24); l'Ombra di Ieri (ondata 10) e mummie/scarabei/cobra le prime cause.
+
 **Prova grossa coi bot (28/11/2026, nessun valore del gioco cambiato)**. Bot: `_target_weight` (dannati, velo, Divoratore,
 uova e nemici con le scaglie chiuse vengono dopo), schivano piastre, torchio e vasi di Shezmu, nei salti col `DUAT_SKIP`
 della regione 3 prendono la vita che avrebbero. `DUAT_NOCHAOS=1` spegne il caos (solo per le prove). **Attenzione**: coi

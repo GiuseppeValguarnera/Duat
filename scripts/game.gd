@@ -954,8 +954,8 @@ func _on_pickup_collected(p: Area2D) -> void:
 					Fx.float_text(player.global_position, Lang.t("+10 Ka"), Color(0.94, 0.72, 0.3))
 				tut.next.call_deferred()
 				return
-			Run.ka += roundi(25 * Run.treasure_mult())
-			Fx.float_text(player.global_position, Lang.t("+%d Ka") % roundi(25 * Run.treasure_mult()), Color(0.94, 0.72, 0.3))
+			Run.ka += roundi(ROOM_KA * Run.treasure_mult())
+			Fx.float_text(player.global_position, Lang.t("+%d Ka") % roundi(ROOM_KA * Run.treasure_mult()), Color(0.94, 0.72, 0.3))
 			_open_doors.call_deferred()
 		"heal":
 			player.heal(roundf(Run.max_hp * Run.nile_heal()))
@@ -3097,8 +3097,17 @@ func _build_boss_bar() -> void:
 
 
 ## Riepilogo della discesa. Salva anche il Ka raccolto, che resta tra una run e l'altra.
+const ROOM_KA := 30                ## Ka della stanza col premio di Ka (blocco 28: era 25)
+const PATH_KA := 3                 ## Ka per ogni piano superato, dato a fine discesa (blocco 28)
+
+
 func _end_run_summary() -> String:
 	var banked := roundi(Run.ka * Weights.ka_mult() * (FEATHER_KA if Meta.feather else 1.0))
+	# blocco 28: «il peso del cammino». Anubi pesa i piani fatti: anche chi cade presto torna con qualcosa
+	# (prima un principiante portava a casa ~39 Ka a discesa e i capitoli costano 60-380)
+	var floors := maxi(0, Run.depth(Run.region, mini(Run.room, Run.ROOMS_PER_RUN)) - 1)
+	var path_ka := roundi(floors * PATH_KA * (FEATHER_KA if Meta.feather else 1.0))
+	banked += path_ka
 	Meta.ka_bank += banked
 	Meta.last_killer = Run.last_hit
 	Meta.last_pacts = Run.blessings.size()
@@ -3122,9 +3131,11 @@ func _end_run_summary() -> String:
 	var secs := int((Time.get_ticks_msec() - Run.start_msec) / 1000.0)
 	# blocco 26c: righe corte e spazi che non si spezzano dentro una voce («Ka custodito 8337» andava a
 	# capo a metà); si va a capo solo tra una voce e l'altra
-	var ka_line := Lang.t("Ka raccolto %d") % banked
+	var ka_line := Lang.t("Ka raccolto %d") % (banked - path_ka)
 	if Weights.total() > 0:
 		ka_line += Lang.t(" (Peso del Cuore +%d%%)") % int(round((Weights.ka_mult() - 1.0) * 100.0))
+	if path_ka > 0:
+		ka_line += Lang.t(" + %d del cammino") % path_ka
 	var rows := [
 		[Lang.t("Tempo %d:%02d") % [floori(secs / 60.0), secs % 60], Lang.t("Nemici abbattuti %d") % Run.kills],
 		[Lang.t("Danni inflitti %d") % int(Run.damage_dealt), Lang.t("Doni raccolti %d") % (Run.boons.size() + Run.blessings.size())],

@@ -35,7 +35,7 @@ var shu_pushed_t := 0.0               ## Shu, Separatore del Cielo: spinto da po
 var spirit_depth := 0                 ## Guida delle Anime: 0 = ucciso da te, n = dall'n-esimo spirito della catena
 var elite := false                     ## versione dorata: più grossa, più resistente, lascia più Ka
 const HeartScript := preload("res://scripts/heart_drop.gd")
-const KA_DROP_CHANCE := 0.3             ## quante volte un nemico lascia il suo Ka (vedi die())
+const KA_DROP_CHANCE := 0.4             ## quante volte un nemico lascia il suo Ka (vedi die())
 var stagger_t := 0.0
 var mourn_t := 0.0                    ## il marchio del Lutto di Nefti (secondi)
 var mark_t := 0.0                     ## Sguardo del Falco: secondi in cui il khopesh fa più danni
