@@ -882,6 +882,17 @@ stanze non muoio mai, sempre a vita piena»; «il Sekhem si ricarica troppo in f
 - **Non misurato coi bot**. Di notte, se il proprietario lo chiede: armi ed evoluzioni, poi nerf dell'eroe e nemici più
   pericolosi coi numeri.
 
+**Blocco 28 E (29/11/2026, sera)**: Tesoro della Sfinge, si compra SOLO col tasto «Compra» (più grande sul telefono; la riga
+mostra e basta, col pad la riga porta il fuoco sul tasto): prima il doppio tocco sulla riga comprava, e la prima riga era già
+selezionata (bastava un tocco). Bot: `DUAT_EVO=0-3` forza l'evoluzione dell'arma.
+*Prova a metà (36 partite di veterani, dopo il blocco 28 D)*: Wernes da zero, 2 per arma a evo 0 e 2 a evo 3: tutti morti
+tra le stanze 5 e 9, nessuno ad Am-heh; stanza media evo 0 7,1, evo 3 6,5 (l'evo 3 alza i danni/s del 5-40%, la lancia di
+più, ma non la sopravvivenza); evo 0 per arma: arco 9-8, flagello 9-8, lancia 8-6, artigli 7-7, khopesh 6-6, scettro 5-6.
+Uccisori in Wernes: cobra 7, coccodrillo 6, mummia 3, Serpente 3, trappole 3. I bot curano poco (0-54 a partita): il tetto
+alle cure non li tocca. Sokar intera (12 doni): stanze 6-8, una ad Aker (52% rimasto). Banco (17 doni): 2 muoiono da
+Shezmu (3% e 38% rimasto), 2 arrivano ad Apopi (37-54%). Sala delle Due Verità (24 doni): stanze 1-5, il **Custode delle
+porte** (`arit`) è il primo uccisore in tutte e 4 (40-72 danni; i bot non conoscono la guardia). Nessun valore cambiato.
+
 ## Regola delle regioni (vale per ogni regione futura)
 La vita dei nemici segue `Run.region_hp_curve(regione, stanza)`: Wernes parte da 1,00 e sale di 0,06 a stanza (1,54 alla
 decima); **ogni regione parte dall'ultima stanza della precedente +15% e sale con un passo doppio** di quella prima
