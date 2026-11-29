@@ -17,6 +17,9 @@ const INK := Color(0.62, 0.5, 0.3)      ## colore dei geroglifici incisi
 const SAND := Color(0.78, 0.66, 0.46)
 const KA_MIN := 10                       ## il Ka del serdab, quando il premio è il Ka: sempre meno di una porta del tesoro (25), è un di più
 const KA_MAX := 15
+const BREATH_MIN := 7.0
+const BREATH_MAX := 11.0
+const NEAR_DUST := 120.0               ## da qui cade il filo di polvere (era 80)
 
 ## Iscrizioni sulla statua: formule d'offerta e maledizioni come quelle vere delle tombe.
 ## Parlano "del re" in generale: nessun indizio sulla storia.
@@ -35,6 +38,8 @@ var open := false
 var broken := false                     ## per il gruppo "breakables" (vero quando il muro è crollato)
 var t := 0.0
 var dust_t := 0.0
+var breath_t := 2.5                     ## il primo «respiro» del muro arriva presto, poi ogni 7-11 s
+var glow_k := 0.0                       ## la luce che filtra dalla crepa (sale a ogni respiro)
 var shake_t := 0.0                      ## il muro trema un poco a ogni colpo
 var inside := false
 var visited := false
@@ -84,8 +89,15 @@ func smash(delay: float = 0.0) -> void:
 		_collapse()
 
 
+## Lasciato murato: Anubi, nella Sala, ne parlerà una volta (dialogue.gd «serdab0»).
+func _exit_tree() -> void:
+	if not open and g != null:
+		Meta.serdab_missed += 1
+
+
 func _collapse() -> void:
 	open = true
+	Meta.serdab_opened += 1
 	broken = true
 	remove_from_group("breakables")
 	Sfx.play("jar_break", 0.0)
@@ -143,8 +155,19 @@ func _process(delta: float) -> void:
 	if p == null or not is_instance_valid(p):
 		return
 	if not open:
+		# blocco 28 C: il muro «respira». Ogni 7-11 s un rumore sordo che viene da LÌ (suono posizionale),
+		# uno scroscio di polvere dalla crepa e un filo di luce che pulsa. Si sente e si vede da tutta la
+		# stanza, ma non dice cosa fare: chi è curioso va a vedere e prova a colpire.
+		breath_t -= delta
+		if breath_t <= 0.0:
+			breath_t = rng.randf_range(BREATH_MIN, BREATH_MAX)
+			Sfx.play_at("amheh_land", global_position, 0.05)
+			Fx.burst(global_position + Vector2(rng.randf_range(-5, 5), -24.0), SAND, 14, 50.0)
+			shake_t = 0.12
+			glow_k = 1.0
+		glow_k = maxf(0.0, glow_k - delta * 0.6)
 		# avvicinandosi alla crepa cade un filo di polvere: l'indizio per chi guarda bene
-		if p.global_position.distance_to(global_position) < 80.0:
+		if p.global_position.distance_to(global_position) < NEAR_DUST:
 			dust_t -= delta
 			if dust_t <= 0.0:
 				dust_t = rng.randf_range(0.5, 1.1)
@@ -200,6 +223,9 @@ func _draw_crack(off: Vector2) -> void:
 	var pts := PackedVector2Array([Vector2(1, 2), Vector2(-3, -6), Vector2(2, -12), Vector2(-2, -19), Vector2(3, -27)])
 	for i in range(pts.size()):
 		pts[i] += off
+	# un filo di luce dalla stanzetta murata: tenue, cresce a ogni «respiro» del muro (blocco 28 C)
+	var leak := 0.12 + 0.1 * sin(t * 2.2) + 0.45 * glow_k
+	draw_polyline(pts, Color(1.0, 0.82, 0.45, leak), 3.2)
 	draw_polyline(pts, c, 1.6)
 	draw_line(pts[1], pts[1] + Vector2(-7, -3), c, 1.0)
 	draw_line(pts[2], pts[2] + Vector2(6, -2), c, 1.0)

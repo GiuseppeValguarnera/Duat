@@ -70,16 +70,21 @@ const SCEPTRE_DASH := {"range": 50.0, "arc": 200.0, "mult": 1.35, "cd": 0.32, "l
 const WAS_TICK_MULT := 0.42             ## una scarica del Cerchio = 42% di un fendente (8 scariche in 4 s)
 const WAS_INSIDE := 1.15                ## dentro il Cerchio i tuoi colpi fanno +15%
 
-## La lancia di Neith: due affondi lunghi e stretti, poi un'ampia spazzata.
+## La lancia di Neith (blocco 28 C, rifatta): l'arma della DISTANZA. Due affondi in linea che trapassano
+## tutta la fila (come la frustata, ma corti e larghi 12): con la PUNTA (l'ultimo 40% della portata) fanno
+## ×1,4 e respingono, col fusto ×0,8. Il terzo colpo è il TURBINE, un giro completo attorno all'eroe che
+## allontana gli sciami. La lancia lanciata si può RICHIAMARE tenendo premuto attacco (torna subito, colpendo).
+## Prima: due affondi a cono e una spazzata a 240°; coi bot e in mano al proprietario restava la più debole.
 const SPEAR := [
-	# revisione del 12/11: affondi ×1,15 e cono 40° (erano ×1,0 e 34°). Nei test la lancia era l'arma più
-	# debole dappertutto (Wernes: oltre il Serpente 2 su 12 contro 6 del khopesh; Sfinge: ondata 5-9 contro 10)
-	# blocco 28: i danni alzati due volte non sono bastati (muore tra gli sciami): più PORTATA, non più danni.
-	# Affondi 52 → 58 px, spazzata 42 → 50 px e 200° → 240°
-	{"range": 58.0, "arc": 40.0, "mult": 1.25, "cd": 0.26, "lunge": 12.0, "knock": 90.0},
-	{"range": 58.0, "arc": 40.0, "mult": 1.25, "cd": 0.26, "lunge": 12.0, "knock": 90.0},
-	{"range": 50.0, "arc": 240.0, "mult": 1.75, "cd": 0.46, "lunge": 18.0, "knock": 210.0},      # spazzata 1,6 → 1,75 (12/11 sera)
+	{"range": 66.0, "arc": 40.0, "mult": 1.15, "cd": 0.26, "lunge": 10.0, "knock": 70.0},
+	{"range": 66.0, "arc": 40.0, "mult": 1.15, "cd": 0.26, "lunge": 10.0, "knock": 70.0},
+	{"range": 54.0, "arc": 360.0, "mult": 1.6, "cd": 0.48, "lunge": 0.0, "knock": 230.0},      # il Turbine
 ]
+const THRUST_HALF := 12.0               ## mezza larghezza dell'affondo in linea
+const TIP_FROM := 0.6                   ## da qui in poi (frazione della portata) è la punta
+const TIP_MULT := 1.4
+const SHAFT_MULT := 0.8
+const TIP_KNOCK := 150.0                ## la punta respinge: tiene il nemico alla tua distanza
 ## Attacco in scatto (un colpo durante lo scatto o subito dopo). Lancia: affondo in corsa,
 ## lunghissimo e stretto, che trapassa la fila. Khopesh: fendente più largo e più lungo.
 const SPEAR_LUNGE := {"range": 78.0, "arc": 24.0, "mult": 1.5, "cd": 0.32, "lunge": 70.0, "knock": 160.0}
@@ -201,6 +206,7 @@ var hit_age := -1.0
 const BODY_R := 6.0                      ## la sagoma del giocatore (Enemy.PLAYER_R)
 var terrain_kind := "sabbia"
 var embalm_t := 0.0                    ## Imbalsamazione (Anubi): secondi di bende rimasti dopo un colpo mortale
+const DREAD_R := 70.0                  ## Terrore della Necropoli: raggio attorno al caduto
 const EMBALM_BACK := 0.2               ## vita con cui si torna abbattendo un nemico
 var shield := 0.0                      # Ali di Iside: scudo che si ricarica a ogni stanza
 var knock := Vector2.ZERO
@@ -391,6 +397,8 @@ func _attack_input(delta: float) -> void:
 		swing_queued = armed
 	if holding:
 		hold_t += delta
+	if holding and not armed and hold_t >= CHARGE_DELAY and Run.weapon == "lancia" and spear_thrown.has_method("recall"):
+		spear_thrown.recall()             # blocco 28 C: tenendo premuto la lancia lanciata torna subito
 	if holding and armed and charge_cd <= 0.0 and dash_t <= 0.0 and hold_t >= CHARGE_DELAY:
 		if not charging:
 			charging = true
@@ -749,6 +757,8 @@ func _target_ok(e, dir: Vector2, cone: float, max_dist: float) -> bool:
 func _start_dash(move: Vector2) -> void:
 	dash_dir = move.normalized() if move.length() > 0.15 else facing
 	dash_t = dash_time
+	if Run.has("anubi_shroud"):
+		invuln_t = maxf(invuln_t, dash_time + Run.val("anubi_shroud") / 100.0)   # Sudario (blocco 28 C)
 	dash_charges -= 1
 	charging = false                 # lo scatto interrompe il caricamento
 	charge_k = 0.0
@@ -1231,6 +1241,10 @@ func _swing() -> void:
 	# decidono loro
 	swing_dir = _melee_aim(_attack_base(dash_atk), swing_range, dash_atk)
 	Sfx.play("swing", 0.15)
+	if sweep:
+		# il Turbine: un anello di polvere dorata attorno all'eroe
+		for i in range(8):
+			Fx.burst(global_position + Vector2(0, -6) + Vector2.from_angle(TAU * i / 8.0) * swing_range * 0.8, Color(0.98, 0.86, 0.45), 3, 50.0)
 	if lunging:
 		# l'affondo dopo lo scatto si deve vedere: scia dorata lungo la lancia
 		for i in range(4):
@@ -1260,7 +1274,14 @@ func _swing() -> void:
 		var reach: float = swing_range + e.radius
 		if to.length() > reach:
 			continue
-		if absf(swing_dir.angle_to(to)) <= swing_arc * 0.5 or to.length() < e.radius + 6.0:
+		var thrust := spear and swing_index < 2 and not lunging
+		var tip := false
+		var in_swing: bool = absf(swing_dir.angle_to(to)) <= swing_arc * 0.5 or to.length() < e.radius + 6.0
+		if thrust:
+			var proj := to.dot(swing_dir)
+			in_swing = proj > -e.radius and proj <= swing_range + e.radius and absf(to.dot(swing_dir.orthogonal())) <= THRUST_HALF + e.radius
+			tip = proj >= swing_range * TIP_FROM
+		if in_swing:
 			var crit_chance := Run.khopesh_crit_chance()
 			if claws:
 				crit_chance += Run.val("artigli_bastet") / 100.0
@@ -1270,6 +1291,10 @@ func _swing() -> void:
 				crit_chance += Run.val("bastet_point") / 100.0
 			var crit := Run.roll_crit(crit_chance)
 			var hit_dmg := dmg * crit
+			if thrust:
+				hit_dmg *= TIP_MULT if tip else SHAFT_MULT
+				if tip:
+					Fx.float_text(e.global_position + Vector2(0, -16), Lang.t("PUNTA"), Color(0.98, 0.86, 0.45))
 			if spear and not sweep and Run.has("horus_harpoon") and to.length() > swing_range * 0.5:
 				hit_dmg *= 1.0 + Run.val("horus_harpoon") / 100.0
 			if Run.has("duo_ra_sekhmet") and e.burn_t > 0.0:
@@ -1284,6 +1309,8 @@ func _swing() -> void:
 				if Run.has("duo_sekhmet_bastet"):
 					_shockwave.call_deferred(40.0, 12.0 * Run.all_damage_mult(), 150.0, Boons.god_color("duo"))
 			var kb: float = c["knock"] * Run.knock_mult() * (2.0 if sweep and Run.has("sobek_tail") else 1.0)
+			if thrust and tip:
+				kb = TIP_KNOCK * Run.knock_mult()
 			if Run.has("nefti_veil"):
 				e.mourn_t = 4.0                  # Velo del Lutto
 			Run.nefti_on_hit()
@@ -1635,7 +1662,17 @@ func _die_now() -> void:
 
 
 ## Il gioco lo chiama per ogni nemico abbattuto (Imbalsamazione: è il modo di tornare).
-func on_enemy_killed() -> void:
+func on_enemy_killed(e: Node = null) -> void:
+	if dead:
+		return
+	if Run.has("anubi_feast") and randf() < Run.val("anubi_feast") / 100.0 and not (e != null and e.get("no_reward") == true):
+		heal(3.0)                            # Banchetto Funebre (blocco 28 C)
+		Fx.float_text(global_position + Vector2(0, -22), "+3", Boons.god_color("anubi"))
+	if Run.has("anubi_dread") and e != null:
+		for o in get_tree().get_nodes_in_group("enemies"):
+			if o != e and not o.dead and not o._big() and o.global_position.distance_to(e.global_position) < DREAD_R:
+				o.slow_t = maxf(o.slow_t, 2.0)      # Terrore della Necropoli (blocco 28 C)
+				o.slow_pct = maxf(o.slow_pct, Run.val("anubi_dread"))
 	if embalm_t > 0.0 and not dead:
 		embalm_t = 0.0
 		hp = maxf(hp, roundf(max_hp * EMBALM_BACK))

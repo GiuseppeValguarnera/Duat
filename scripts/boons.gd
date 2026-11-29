@@ -62,7 +62,7 @@ const ALL_IT := {
 	"sobek_tide": {"god": "sobek", "name": "Marea del Nilo", "desc": "Alla fine dello scatto lasci una pozza che rallenta i nemici del %d%% per 3 secondi.", "values": [30, 40, 50]},
 	"sobek_river": {"god": "sobek", "name": "Forza del Fiume", "desc": "I nemici che in quel momento sono storditi dal Morso di Sobek o rallentati subiscono il %d%% di danni in più.", "values": [20, 30, 40]},
 	# doni che esistono solo per un'arma: compaiono soltanto se la impugni
-	"sobek_tail": {"god": "sobek", "weapon": "lancia", "name": "Colpo di Coda", "desc": "La spazzata della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.", "values": [25, 35, 45]},
+	"sobek_tail": {"god": "sobek", "weapon": "lancia", "name": "Colpo di Coda", "desc": "Il turbine della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.", "values": [25, 35, 45]},
 	"sekhmet_crescent": {"god": "sekhmet", "weapon": "khopesh", "name": "Zanna Ricurva", "desc": "I primi due fendenti del khopesh fanno il %d%% di danni in più.", "values": [20, 30, 40]},
 	"bastet_point": {"god": "bastet", "weapon": "lancia", "name": "Punta Felina", "desc": "L'attacco in scatto della lancia (l'affondo in corsa) ha il %d%% di probabilità di essere un colpo critico.", "values": [35, 50, 65]},
 	"bastet_dance": {"god": "bastet", "weapon": "khopesh", "name": "Danza delle Lame", "desc": "Il khopesh colpisce il %d%% più rapidamente.", "values": [10, 15, 20]},
@@ -183,6 +183,10 @@ const ALL_IT := {
 	"anubi_linen": {"god": "anubi", "balanced": true, "name": "Imbalsamazione", "desc": "Una volta per stanza, un colpo mortale ti avvolge nelle bende: per %d secondi nessuno ti ferisce. Abbatti un nemico in tempo e torni con il 20%% della vita; altrimenti cadi.", "values": [4], "cost": "Ti muovi il 5% più lento."},
 	"anubi_guardian": {"god": "anubi", "balanced": true, "name": "Custode della Necropoli", "desc": "Il terzo colpo della combo fa il %d%% di danni in più.", "values": [50], "cost": "I primi due colpi della combo fanno il 10% di danni in meno."},
 	"anubi_tribute": {"god": "anubi", "balanced": true, "name": "Pesatura del Cuore", "desc": "Finisci una stanza senza essere colpito: +%d Ka e uno scudo di 6 nella stanza dopo.", "values": [12], "cost": "-5 vita massima."},
+	"anubi_feast": {"god": "anubi", "balanced": true, "name": "Banchetto Funebre", "desc": "Ogni nemico abbattuto ha il %d%% di probabilità di curarti di 3.", "values": [25], "cost": "Fai il 5% di danni in meno."},
+	"anubi_dread": {"god": "anubi", "balanced": true, "name": "Terrore della Necropoli", "desc": "Quando un nemico cade, chi gli sta intorno rallenta del %d%% per 2 secondi.", "values": [35], "cost": "-5 vita massima."},
+	"anubi_granite": {"god": "anubi", "balanced": true, "name": "Cuore di Granito", "desc": "+%d vita massima.", "values": [25], "cost": "Ti muovi il 10% più lento."},
+	"anubi_shroud": {"god": "anubi", "balanced": true, "name": "Sudario", "desc": "Dopo lo scatto resti intoccabile ancora %d centesimi di secondo.", "values": [25], "cost": "Lo scatto si ricarica il 20% più lentamente."},
 	"anubi_guide": {"god": "anubi", "balanced": true, "name": "Guida delle Anime", "desc": "Ogni nemico abbattuto libera uno spirito che colpisce il nemico più vicino: %d danni.", "values": [15], "cost": "I nemici hanno il 5% di vita in più."},
 	# Doni della Sfinge (blocco 17): un solo livello, valori modesti, funzionano con ogni arma. Non sono doni
 	# di un dio: nella prova della Sfinge sostituiscono quelli degli dèi; nelle discese compaiono (al massimo
@@ -441,6 +445,25 @@ static func offers(god: String, owned: Dictionary) -> Array:
 	return out
 
 
+## Le tre carte di Anubi a inizio discesa (blocco 28 C): a caso tra i suoi doni, evitando quelli che ha
+## offerto la volta prima (Meta.anubi_last), così non si comincia sempre con le stesse scelte.
+static func anubi_offers(owned: Dictionary, avoid: Array) -> Array:
+	var fresh := []
+	var seen := []
+	for id in ALL:
+		if ALL[id]["god"] != "anubi" or owned.has(id) or not available_now(id) or not fits_weapon(id):
+			continue
+		if not requirements_met(id, owned):
+			continue
+		if avoid.has(id):
+			seen.append(id)
+		else:
+			fresh.append(id)
+	fresh.shuffle()
+	seen.shuffle()
+	return (fresh + seen).slice(0, 3)
+
+
 ## Dèi (tranne Set) che hanno ancora qualcosa da offrire.
 static func gods_with_boons(owned: Dictionary, for_room: int = 99) -> Array:
 	var out := []
@@ -597,7 +620,7 @@ const SHORT_IT := {
 	"sobek_bite": ["3° colpo stordisce", ""],
 	"sobek_tide": ["Pozza: nemici -%d%% veloci", ""],
 	"sobek_river": ["+%d%% su storditi e lenti", ""],
-	"sobek_tail": ["Spazzata +%d%%, spinta ×2", ""],
+	"sobek_tail": ["Turbine +%d%%, spinta ×2", ""],
 	"sekhmet_crescent": ["1° e 2° fendente +%d%% danni", ""],
 	"bastet_point": ["Affondo: %d%% critico", ""],
 	"bastet_dance": ["Khopesh +%d%% più rapido", ""],
@@ -621,6 +644,10 @@ const SHORT_IT := {
 	"anubi_guardian": ["3° colpo +%d%%", "1° e 2° colpo -10%"],
 	"anubi_tribute": ["Stanza pulita: +%d Ka e scudo", "-5 vita massima"],
 	"anubi_guide": ["Spiriti da %d danni", "Nemici +5% vita"],
+	"anubi_feast": ["%d%%: cura 3 a uccisione", "-5% danni"],
+	"anubi_dread": ["Chi è vicino al caduto: -%d%% velocità", "-5 vita massima"],
+	"anubi_granite": ["+%d vita massima", "-10% velocità"],
+	"anubi_shroud": ["Dopo lo scatto +0,%d s intoccabile", "Scatto -20% più lento"],
 	"duo_ra_horus": ["Occhio incendia, esplode", ""],
 	"duo_ra_sekhmet": ["+25% sui nemici in fiamme", ""],
 	"duo_sekhmet_bastet": ["Critici: ruggito di 12 danni", ""],

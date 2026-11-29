@@ -184,6 +184,11 @@
 - correzioni: colonne e profondità, coccodrilli sotto il pavimento, mira automatica sul telefono,
   "Esci" sul web, musica dei guardiani, Scettro Was più chiaro
 
+## Blocco 28 C (29/11/2026)
+- Lancia rifatta: affondi in linea che trapassano la fila (la punta fa di più e respinge), turbine come terzo colpo, lancia lanciata che si richiama tenendo premuto attacco.
+- Anubi ha 13 doni e a ogni discesa ne offre tre diversi da quelli della volta prima (nuovi: Banchetto Funebre, Terrore della Necropoli, Cuore di Granito, Sudario).
+- Le stanze segrete si fanno sentire: il muro brontola, perde polvere e lascia filtrare luce; Anubi ne parla una volta.
+
 ## Blocco 28 (28/11/2026)
 - Più Ka per chi è all'inizio: i nemici lo lasciano più spesso, la stanza col Ka ne dà 30, e a fine discesa Anubi aggiunge il «Ka del cammino» (3 per piano superato).
 - Shezmu più forte: più vita e danni, coi dannati in campo non sta più a guardare, mosse legate dal 50%.

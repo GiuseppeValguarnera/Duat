@@ -791,6 +791,24 @@ Piuma come il resto; nel riepilogo «Ka raccolto N + M del cammino»). Learners 
   3-6, casual 3-6: ancora tra le più deboli coi bot.
 - *Favore della Sfinge*: 300 sigilli (era 450).
 
+**Blocco 28 C (29/11/2026) – lancia rifatta, Anubi a rotazione, serdab che respira, progetto della regione 4**.
+- *Lancia* (`player.gd` `SPEAR`, `THRUST_HALF` 12, `TIP_FROM` 0,6, `TIP_MULT` 1,4, `SHAFT_MULT` 0,8, `TIP_KNOCK` 150): due
+  **affondi in linea** da 66 px che trapassano la fila (prova a striscia nel ciclo dei colpi di `_swing`, variabile `thrust`):
+  la **punta** (ultimo 40%) fa ×1,4 e respinge, scritta PUNTA; il fusto ×0,8. Terzo colpo = **Turbine** 360°, r 54, ×1,6,
+  spinta 230 (`sweep`, anello di polvere). Lancia lanciata: **tenendo premuto attacco** si richiama (`thrown_spear.recall`,
+  ritorno ×1,35). Testi in weapons.gd, sphinx_trial.gd `_moves3`, Colpo di Coda e Khonsu ora parlano del turbine.
+  Bot (8 veterani per arma, stessi semi): lancia stanze 5-8 (media 6,4, 22 danni/s) contro khopesh 5-9 (6,6, 22,6);
+  Sfinge con la lancia ondate 10-20 (prima 5-10).
+- *Anubi*: 13 doni (9 + `anubi_feast` Banchetto Funebre, `anubi_dread` Terrore della Necropoli, `anubi_granite` Cuore di
+  Granito, `anubi_shroud` Sudario). **Rotazione**: `Boons.anubi_offers(owned, Meta.anubi_last)` sceglie 3 a caso evitando i
+  tre della discesa prima (`Meta.anubi_last`, salvato). Effetti: Banchetto e Terrore in `player.on_enemy_killed(e)`, Sudario
+  in `_start_dash` (invuln_t), Granito in `add_boon` e `move_mult`.
+- *Serdab* (`serdab.gd`): il muro «respira» ogni 7-11 s (`BREATH_MIN/MAX`): rumore sordo posizionale (`amheh_land` con
+  `Sfx.play_at`), scroscio di polvere, tremito e luce dorata che filtra dalla crepa (`glow_k`); polvere da 120 px. Se resta
+  murato `Meta.serdab_missed` +1 (`_exit_tree`), aperto `Meta.serdab_opened`; Anubi lo accenna una volta (`serdab0`).
+- *Regione 4*: solo progetto in `docs/regione4.md` (Sala delle Due Verità, Peso del Cuore e 42 leggi, Tribunale dei Tre,
+  Ammit in quattro fasi). **Da approvare col proprietario prima di scrivere codice.**
+
 **Prova grossa coi bot (28/11/2026, nessun valore del gioco cambiato)**. Bot: `_target_weight` (dannati, velo, Divoratore,
 uova e nemici con le scaglie chiuse vengono dopo), schivano piastre, torchio e vasi di Shezmu, nei salti col `DUAT_SKIP`
 della regione 3 prendono la vita che avrebbero. `DUAT_NOCHAOS=1` spegne il caos (solo per le prove). **Attenzione**: coi

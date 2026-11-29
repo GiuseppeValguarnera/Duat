@@ -1,7 +1,7 @@
 extends Node2D
 ## La lancia di Neith lanciata (attacco caricato): vola dritta, trapassa tutti i nemici che incontra,
 ## poi torna nella mano dell'eroe colpendo di nuovo chi trova sulla via del ritorno. Finché non
-## torna l'eroe è disarmato (player.gd, `spear_thrown`).
+## torna l'eroe è disarmato (player.gd, `spear_thrown`); tenendo premuto attacco la si richiama (`recall`).
 
 var dir := Vector2.RIGHT
 var player: Node2D = null
@@ -47,6 +47,15 @@ func _physics_process(delta: float) -> void:
 	if trail.size() > 6:
 		trail.pop_back()
 	queue_redraw()
+
+
+## Richiamo (blocco 28 C): tenendo premuto attacco la lancia smette di andare e torna subito, più veloce.
+func recall() -> void:
+	if back:
+		return
+	back = true
+	speed *= 1.35
+	Sfx.play("swing", 0.1)
 
 
 func _hit(done: Dictionary, dmg: float) -> void:

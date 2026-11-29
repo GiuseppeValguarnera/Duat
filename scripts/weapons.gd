@@ -21,14 +21,14 @@ const ALL_IT := {
 	},
 	"lancia": {
 		"name": "Lancia di Neith", "short": "LANCIA", "the": "la lancia",
-		"desc": "Affondi lunghi e stretti per colpire da lontano; il terzo colpo è un'ampia spazzata. Attaccando durante lo scatto affondi in corsa e trapassi la fila; tenendo premuto la lanci: trapassa tutti e torna, ma finché non torna sei disarmato.",
+		"desc": "L'arma della distanza: affondi in linea che trapassano tutta la fila, e con la punta fanno di più e respingono; il terzo colpo è un turbine attorno a te. Attaccando durante lo scatto affondi in corsa; tenendo premuto la lanci: trapassa tutti e torna, e tenendo premuto attacco la richiami subito.",
 		"lore": "Neith di Sais è tra le dee più antiche: il suo segno, uno scudo con due frecce incrociate, compare già prima dei faraoni. I Greci la confusero con Atena.",
 		"aspects": {
 			"neith": {"name": "Aspetto di Neith", "desc": "La lancia della dea guerriera, come la forgiò. +{v}% di danni.", "values": [5, 10, 15], "cost": [0, 1, 2],
 				"lore": "A Sais si diceva che Neith avesse tessuto il mondo come una tela, e che continuasse a tesserlo ogni giorno."},
 			"onuris": {"name": "Aspetto di Onuris", "desc": "Gli affondi arrivano il {v}% più lontano.", "values": [20, 30, 40], "cost": [1, 1, 2],
 				"lore": "Onuris, il cacciatore, andò fino ai confini del mondo a riprendere la dea lontana, l'Occhio di Ra fuggito nel deserto. Il suo nome vuol dire 'colui che riporta la lontana'."},
-			"khonsu": {"name": "Aspetto di Khonsu", "desc": "La spazzata stordisce i nemici per {v} secondi.", "values": [0.6, 0.9, 1.2], "cost": [2, 1, 2],
+			"khonsu": {"name": "Aspetto di Khonsu", "desc": "Il turbine stordisce i nemici per {v} secondi.", "values": [0.6, 0.9, 1.2], "cost": [2, 1, 2],
 				"lore": "Khonsu, la luna, 'colui che viaggia' attraverso la notte. Una sua statua, si raccontava, fu mandata fino in Asia a guarire una principessa posseduta."},
 		},
 	},

@@ -61,6 +61,9 @@ var favors: Array = []                ## le grazie degli dèi comprate con i lap
 var amulet_rooms := {}                ## amuleto -> stanze portate al collo (i livelli)
 var weapon_rooms := {}                ## arma -> stanze ripulite impugnandola (le evoluzioni, blocco 23)
 var weapon_evo := {}                  ## arma -> evoluzione comprata (0-3, vedi Weapons.evo)
+var serdab_missed := 0                 ## serdab comparsi e lasciati murati (Anubi ne parla una volta)
+var serdab_opened := 0                 ## serdab aperti
+var anubi_last: Array = []             ## i doni che Anubi ha offerto a inizio dell'ultima discesa (blocco 28 C)
 var alloys_found: Array = []           ## leghe di Ptah scoperte (incisions.gd), nel Registro della bottega
 var alloys_done := false               ## registro completo: premio già dato
 var challenges := {}                  ## sfida -> 1 compiuta, 2 premio riscosso (challenges.gd)
@@ -135,6 +138,9 @@ func _ready() -> void:
 		weapon_rooms = cfg.get_value("armi", "stanze", {})
 		weapon_evo = cfg.get_value("armi", "evoluzioni", {})
 		alloys_found = cfg.get_value("armi", "leghe", [])
+		anubi_last = cfg.get_value("progressi", "anubi_last", [])
+		serdab_missed = cfg.get_value("progressi", "serdab_missed", 0)
+		serdab_opened = cfg.get_value("progressi", "serdab_opened", 0)
 		alloys_done = cfg.get_value("armi", "leghe_complete", false)
 		challenges = cfg.get_value("casa", "sfide", {})
 		stats = cfg.get_value("casa", "contatori", {})
@@ -216,6 +222,9 @@ func save() -> void:
 	cfg.set_value("armi", "stanze", weapon_rooms)
 	cfg.set_value("armi", "evoluzioni", weapon_evo)
 	cfg.set_value("armi", "leghe", alloys_found)
+	cfg.set_value("progressi", "anubi_last", anubi_last)
+	cfg.set_value("progressi", "serdab_missed", serdab_missed)
+	cfg.set_value("progressi", "serdab_opened", serdab_opened)
 	cfg.set_value("armi", "leghe_complete", alloys_done)
 	cfg.set_value("casa", "sfide", challenges)
 	cfg.set_value("casa", "contatori", stats)

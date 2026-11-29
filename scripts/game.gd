@@ -807,7 +807,7 @@ func _on_weighed() -> void:
 func _on_enemy_killed(e: Enemy) -> void:
 	alive -= 1
 	if player != null and is_instance_valid(player):
-		player.on_enemy_killed()
+		player.on_enemy_killed(e)
 	Incisions.on_kill(e, get_tree())
 	if Run.room > Run.ROOMS_PER_RUN:
 		# il boss è vinto quando non ne resta nessuno (Aker diviso: Ieri E Domani)
@@ -1589,7 +1589,10 @@ func _show_boon_menu(god: String, then_doors: bool = true) -> void:
 ## All'inizio di ogni run Anubi offre uno dei suoi doni.
 func _show_anubi_menu() -> void:
 	var cards := []
-	for id in Boons.offers("anubi", Run.boons):
+	var offered := Boons.anubi_offers(Run.boons, Meta.anubi_last)
+	Meta.anubi_last = offered.duplicate()
+	Meta.save()
+	for id in offered:
 		var sh := Boons.short(id, 1)
 		cards.append({
 			"tag": Lang.t("Dono di Anubi"), "name": Boons.ALL[id]["name"], "body": Boons.text(id, 1),

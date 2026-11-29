@@ -398,6 +398,9 @@ static func story() -> Array:
 			Lang.t("Sei disceso oltre l'orizzonte. Ora sei nella settima ora: il banco di sabbia di Apopi."),
 			Lang.t("Là il serpente beve il fiume, e la barca di Ra resta in secca. Accade ogni notte, da prima che esistessero le notti."),
 			Lang.t("Apopi non ha padre e non ha fine. Non cerca te, Scriba. Cerca qualcosa, e crede che tu sappia dov'è. Vorrei saperlo anch'io.")]},
+		{"id": "serdab0", "if": Meta.serdab_missed >= 1 and Meta.serdab_opened == 0, "lines": [
+			Lang.t("Le pareti del Duat sono vecchie, Scriba. Alcune respirano: le senti brontolare, e la polvere cade loro dalla bocca."),
+			Lang.t("I vivi muravano ciò che amavano: una statua del Ka, un piccolo tesoro. Un muro che respira è un muro che nasconde. E un muro, si sa, cede a chi bussa abbastanza forte.")]},
 		{"id": "arte0", "if": Meta.runs >= 1, "lines": [
 			Lang.t("Una cosa ancora, prima che tu scenda. Ogni arma degli dèi custodisce un'Arte: un colpo che non si ripete a ogni respiro, ma che risponde quando la notte ti si stringe attorno."),
 			Lang.t("Il khopesh apre una mezzaluna attorno a te, la lancia chiama la pioggia di Neith, l'arco svuota il cielo di Satet. Ogni arma la sua. Impara la tua."),

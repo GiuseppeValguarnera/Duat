@@ -218,7 +218,7 @@ Alla fine dello scatto lasci una pozza che rallenta i nemici del %d%% per 3 seco
 Forza del Fiume,Forza del Fiume,Might of the River
 I nemici che in quel momento sono storditi dal Morso di Sobek o rallentati subiscono il %d%% di danni in più.,I nemici che in quel momento sono storditi dal Morso di Sobek o rallentati subiscono il %d%% di danni in più.,Enemies that are currently stunned by Sobek's Bite or slowed take %d%% more damage.
 Colpo di Coda,Colpo di Coda,Tail Strike
-La spazzata della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.,La spazzata della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.,The spear's sweep deals %d%% more damage and hurls enemies twice as far.
+Il turbine della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.,Il turbine della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.,The spear's whirl deals %d%% more damage and hurls enemies twice as far.
 Zanna Ricurva,Zanna Ricurva,Curved Fang
 I primi due fendenti del khopesh fanno il %d%% di danni in più.,I primi due fendenti del khopesh fanno il %d%% di danni in più.,The first two slashes of the khopesh deal %d%% more damage.
 Punta Felina,Punta Felina,Feline Point
@@ -445,6 +445,15 @@ Il terzo colpo della combo fa il %d%% di danni in più.,Il terzo colpo della com
 I primi due colpi della combo fanno il 10% di danni in meno.,I primi due colpi della combo fanno il 10% di danni in meno.,The first two strikes of your combo deal 10% less damage.
 Pesatura del Cuore,Pesatura del Cuore,Weighing of the Heart
 Finisci una stanza senza essere colpito: +%d Ka e uno scudo di 6 nella stanza dopo.,Finisci una stanza senza essere colpito: +%d Ka e uno scudo di 6 nella stanza dopo.,Clear a room without being hit: +%d Ka and a 6 shield in the next room.
+Banchetto Funebre,Banchetto Funebre,Funeral Feast
+Ogni nemico abbattuto ha il %d%% di probabilità di curarti di 3.,Ogni nemico abbattuto ha il %d%% di probabilità di curarti di 3.,Every slain enemy has a %d%% chance to heal you for 3.
+Terrore della Necropoli,Terrore della Necropoli,Terror of the Necropolis
+"Quando un nemico cade, chi gli sta intorno rallenta del %d%% per 2 secondi.","Quando un nemico cade, chi gli sta intorno rallenta del %d%% per 2 secondi.","When an enemy falls, those around it are slowed by %d%% for 2 seconds."
+Cuore di Granito,Cuore di Granito,Granite Heart
+Ti muovi il 10% più lento.,Ti muovi il 10% più lento.,You move 10% slower.
+Sudario,Sudario,Shroud
+Dopo lo scatto resti intoccabile ancora %d centesimi di secondo.,Dopo lo scatto resti intoccabile ancora %d centesimi di secondo.,After a dash you stay untouchable for another %d hundredths of a second.
+Lo scatto si ricarica il 20% più lentamente.,Lo scatto si ricarica il 20% più lentamente.,Dash recharges 20% slower.
 Guida delle Anime,Guida delle Anime,Guide of Souls
 Ogni nemico abbattuto libera uno spirito che colpisce il nemico più vicino: %d danni.,Ogni nemico abbattuto libera uno spirito che colpisce il nemico più vicino: %d danni.,Every enemy slain releases a spirit that strikes the nearest enemy: %d damage.
 I nemici hanno il 5% di vita in più.,I nemici hanno il 5% di vita in più.,Enemies have 5% more health.
@@ -635,7 +644,7 @@ Ti rialzi con il %d%%,Ti rialzi con il %d%%,You rise again with %d%%
 3° colpo stordisce,3° colpo stordisce,3rd strike stuns
 Pozza: nemici -%d%% veloci,Pozza: nemici -%d%% veloci,Pool: enemies -%d%% speed
 +%d%% su storditi e lenti,+%d%% su storditi e lenti,+%d%% on stunned and slowed
-"Spazzata +%d%%, spinta ×2","Spazzata +%d%%, spinta ×2","Sweep +%d%%, knockback ×2"
+"Turbine +%d%%, spinta ×2","Turbine +%d%%, spinta ×2","Whirl +%d%%, knockback ×2"
 1° e 2° fendente +%d%% danni,1° e 2° fendente +%d%% danni,1st and 2nd slash +%d%% damage
 Affondo: %d%% critico,Affondo: %d%% critico,Thrust: %d%% critical
 Khopesh +%d%% più rapido,Khopesh +%d%% più rapido,Khopesh +%d%% faster
@@ -667,6 +676,11 @@ Colpo mortale: %d s di bende,Colpo mortale: %d s di bende,Lethal blow: %d s of b
 Stanza pulita: +%d Ka e scudo,Stanza pulita: +%d Ka e scudo,Clean room: +%d Ka and shield
 Spiriti da %d danni,Spiriti da %d danni,Spirits deal %d damage
 Nemici +5% vita,Nemici +5% vita,Enemies +5% health
+%d%%: cura 3 a uccisione,%d%%: cura 3 a uccisione,%d%%: heal 3 on kill
+Chi è vicino al caduto: -%d%% velocità,Chi è vicino al caduto: -%d%% velocità,Near the fallen: -%d%% speed
+-10% velocità,-10% velocità,-10% speed
+"Dopo lo scatto +0,%d s intoccabile","Dopo lo scatto +0,%d s intoccabile",After dash +0.%d s untouchable
+Scatto -20% più lento,Scatto -20% più lento,Dash 20% slower
 "Occhio incendia, esplode","Occhio incendia, esplode","Eye burns, explodes"
 +25% sui nemici in fiamme,+25% sui nemici in fiamme,+25% on burning enemies
 Critici: ruggito di 12 danni,Critici: ruggito di 12 danni,Crits: 12 damage roar
@@ -1026,6 +1040,8 @@ Un secondo segno è riaffiorato nel cartiglio del tuo re: un cerchio solcato da 
 Sei disceso oltre l'orizzonte. Ora sei nella settima ora: il banco di sabbia di Apopi.,Sei disceso oltre l'orizzonte. Ora sei nella settima ora: il banco di sabbia di Apopi.,You have descended beyond the horizon. Now you are in the seventh hour: the sandbank of Apep.
 "Là il serpente beve il fiume, e la barca di Ra resta in secca. Accade ogni notte, da prima che esistessero le notti.","Là il serpente beve il fiume, e la barca di Ra resta in secca. Accade ogni notte, da prima che esistessero le notti.","There the serpent drinks the river, and the barque of Ra lies aground. It happens every night, since before there were nights."
 "Apopi non ha padre e non ha fine. Non cerca te, Scriba. Cerca qualcosa, e crede che tu sappia dov'è. Vorrei saperlo anch'io.","Apopi non ha padre e non ha fine. Non cerca te, Scriba. Cerca qualcosa, e crede che tu sappia dov'è. Vorrei saperlo anch'io.","Apep has no father and no end. He is not looking for you, Scribe. He is looking for something, and believes you know where it is. I wish I knew too."
+"Le pareti del Duat sono vecchie, Scriba. Alcune respirano: le senti brontolare, e la polvere cade loro dalla bocca.","Le pareti del Duat sono vecchie, Scriba. Alcune respirano: le senti brontolare, e la polvere cade loro dalla bocca.","The walls of the Duat are old, Scribe. Some of them breathe: you hear them grumble, and dust falls from their mouths."
+"I vivi muravano ciò che amavano: una statua del Ka, un piccolo tesoro. Un muro che respira è un muro che nasconde. E un muro, si sa, cede a chi bussa abbastanza forte.","I vivi muravano ciò che amavano: una statua del Ka, un piccolo tesoro. Un muro che respira è un muro che nasconde. E un muro, si sa, cede a chi bussa abbastanza forte.","The living walled up what they loved: a Ka statue, a small treasure. A wall that breathes is a wall that hides. And a wall, as everyone knows, gives way to whoever knocks hard enough."
 "Una cosa ancora, prima che tu scenda. Ogni arma degli dèi custodisce un'Arte: un colpo che non si ripete a ogni respiro, ma che risponde quando la notte ti si stringe attorno.","Una cosa ancora, prima che tu scenda. Ogni arma degli dèi custodisce un'Arte: un colpo che non si ripete a ogni respiro, ma che risponde quando la notte ti si stringe attorno.","One more thing, before you descend. Every weapon of the gods keeps an Art: a blow that does not repeat with every breath, but answers when the night closes in around you."
 "Il khopesh apre una mezzaluna attorno a te, la lancia chiama la pioggia di Neith, l'arco svuota il cielo di Satet. Ogni arma la sua. Impara la tua.","Il khopesh apre una mezzaluna attorno a te, la lancia chiama la pioggia di Neith, l'arco svuota il cielo di Satet. Ogni arma la sua. Impara la tua.","The khopesh opens a crescent around you, the spear calls Neith's rain, the bow empties Satet's sky. Each weapon its own. Learn yours."
 "L'Arte ha bisogno di tempo per tornare. Non sprecarla su un solo nemico, se presto ne arriveranno dieci.","L'Arte ha bisogno di tempo per tornare. Non sprecarla su un solo nemico, se presto ne arriveranno dieci.","The Art needs time to return. Do not waste it on a single enemy, if ten more will soon arrive."
@@ -2123,6 +2139,7 @@ prima volta con quest'arma,prima volta con quest'arma,first time with this weapo
 "«Ricorda: io guardo sempre indietro. Tu guarda avanti. Così, in due, non perderemo la strada.»","«Ricorda: io guardo sempre indietro. Tu guarda avanti. Così, in due, non perderemo la strada.»","«Remember: I always look back. You look ahead. That way, the two of us will not lose the road.»"
 Incudine di Ptah,Incudine di Ptah,Ptah's Anvil
 Occhio di Horus,Occhio di Horus,Eye of Horus
+PUNTA,PUNTA,TIP
 Il nodo di Iside ti protegge,Il nodo di Iside ti protegge,The knot of Isis protects you
 Scudo -%d,Scudo -%d,Shield -%d
 Il cuore non testimonia,Il cuore non testimonia,The heart does not testify
@@ -2528,8 +2545,8 @@ Clic sinistro,Clic sinistro,Left click
 Tieni premuto il clic,Tieni premuto il clic,Hold the click
 "Spazio, poi clic","Spazio, poi clic","Space, then click"
 C o rotella,C o rotella,C or wheel
-Affondi lunghi e stretti; il terzo è un'ampia spazzata.,Affondi lunghi e stretti; il terzo è un'ampia spazzata.,"Long, narrow thrusts; the third is a wide sweep."
-La lanci: trapassa tutti e torna. Finché non torna sei disarmato.,La lanci: trapassa tutti e torna. Finché non torna sei disarmato.,"You throw it: it pierces everyone and comes back. Until it does, you're unarmed."
+Affondi in linea che trapassano la fila: la punta fa di più. Il terzo è un turbine.,Affondi in linea che trapassano la fila: la punta fa di più. Il terzo è un turbine.,Line thrusts that pierce the whole row: the tip hits harder. The third is a whirl.
+La lanci: trapassa tutti e torna. Tieni premuto attacco per richiamarla subito.,La lanci: trapassa tutti e torna. Tieni premuto attacco per richiamarla subito.,You throw it: it pierces everyone and returns. Hold attack to recall it at once.
 Affondo in corsa che trapassa la fila.,Affondo in corsa che trapassa la fila.,A running thrust that pierces the line.
 Frecce rapide dove punti: si fermano sul primo nemico.,Frecce rapide dove punti: si fermano sul primo nemico.,Quick arrows where you aim: they stop on the first enemy.
 Tiro carico: una freccia che trapassa tutto (ricarica 4 s).,Tiro carico: una freccia che trapassa tutto (ricarica 4 s).,Charged shot: one arrow that pierces everything (4 s recharge).
@@ -2795,7 +2812,7 @@ L'attacco in scatto diventa un fendente circolare e fa il {v}% di danni in più.
 "Wepwawet, lo sciacallo 'che apre le vie'. Il suo stendardo apriva le processioni del re e la strada dei morti verso l'Occidente.","Wepwawet, lo sciacallo 'che apre le vie'. Il suo stendardo apriva le processioni del re e la strada dei morti verso l'Occidente.","Wepwawet, the jackal 'who opens the ways'. His standard led the king's processions and the road of the dead toward the West."
 LANCIA,LANCIA,SPEAR
 la lancia,la lancia,the spear
-"Affondi lunghi e stretti per colpire da lontano; il terzo colpo è un'ampia spazzata. Attaccando durante lo scatto affondi in corsa e trapassi la fila; tenendo premuto la lanci: trapassa tutti e torna, ma finché non torna sei disarmato.","Affondi lunghi e stretti per colpire da lontano; il terzo colpo è un'ampia spazzata. Attaccando durante lo scatto affondi in corsa e trapassi la fila; tenendo premuto la lanci: trapassa tutti e torna, ma finché non torna sei disarmato.","Long, narrow thrusts to strike from afar; the third blow is a wide sweep. Attack during the dash to lunge on the run through the whole line; hold the button to throw it: it pierces everything and returns, but until it does you are unarmed."
+"L'arma della distanza: affondi in linea che trapassano tutta la fila, e con la punta fanno di più e respingono; il terzo colpo è un turbine attorno a te. Attaccando durante lo scatto affondi in corsa; tenendo premuto la lanci: trapassa tutti e torna, e tenendo premuto attacco la richiami subito.","L'arma della distanza: affondi in linea che trapassano tutta la fila, e con la punta fanno di più e respingono; il terzo colpo è un turbine attorno a te. Attaccando durante lo scatto affondi in corsa; tenendo premuto la lanci: trapassa tutti e torna, e tenendo premuto attacco la richiami subito.","The weapon of distance: line thrusts that pierce the whole row, and with the tip they hit harder and push back; the third blow is a whirl around you. Attacking during a dash you lunge on the run; hold to throw it: it pierces everyone and returns, and holding attack recalls it at once."
 "Neith di Sais è tra le dee più antiche: il suo segno, uno scudo con due frecce incrociate, compare già prima dei faraoni. I Greci la confusero con Atena.","Neith di Sais è tra le dee più antiche: il suo segno, uno scudo con due frecce incrociate, compare già prima dei faraoni. I Greci la confusero con Atena.","Neith of Sais is among the most ancient goddesses: her sign, a shield with two crossed arrows, appears even before the pharaohs. The Greeks confused her with Athena."
 Aspetto di Neith,Aspetto di Neith,Aspect of Neith
 "La lancia della dea guerriera, come la forgiò. +{v}% di danni.","La lancia della dea guerriera, come la forgiò. +{v}% di danni.","The spear of the warrior goddess, as she forged it. +{v}% damage."
@@ -2804,7 +2821,7 @@ Aspetto di Onuris,Aspetto di Onuris,Aspect of Onuris
 Gli affondi arrivano il {v}% più lontano.,Gli affondi arrivano il {v}% più lontano.,Thrusts reach {v}% farther.
 "Onuris, il cacciatore, andò fino ai confini del mondo a riprendere la dea lontana, l'Occhio di Ra fuggito nel deserto. Il suo nome vuol dire 'colui che riporta la lontana'.","Onuris, il cacciatore, andò fino ai confini del mondo a riprendere la dea lontana, l'Occhio di Ra fuggito nel deserto. Il suo nome vuol dire 'colui che riporta la lontana'.","Onuris, the hunter, went to the ends of the world to bring back the distant goddess, the Eye of Ra who had fled into the desert. His name means 'he who brings back the distant one'."
 Aspetto di Khonsu,Aspetto di Khonsu,Aspect of Khonsu
-La spazzata stordisce i nemici per {v} secondi.,La spazzata stordisce i nemici per {v} secondi.,The sweep stuns enemies for {v} seconds.
+Il turbine stordisce i nemici per {v} secondi.,Il turbine stordisce i nemici per {v} secondi.,The whirl stuns enemies for {v} seconds.
 "Khonsu, la luna, 'colui che viaggia' attraverso la notte. Una sua statua, si raccontava, fu mandata fino in Asia a guarire una principessa posseduta.","Khonsu, la luna, 'colui che viaggia' attraverso la notte. Una sua statua, si raccontava, fu mandata fino in Asia a guarire una principessa posseduta.","Khonsu, the moon, 'he who travels' through the night. One of his statues, it was told, was sent as far as Asia to heal a possessed princess."
 Arco di Satet,Arco di Satet,Bow of Satet
 ARCO,ARCO,BOW
@@ -2895,6 +2912,12 @@ L'ira di Am-heh,L'ira di Am-heh,Wrath of Am-heh
 Am-heh ha due mosse in più: il doppio balzo e l'anello di fuoco.,Am-heh ha due mosse in più: il doppio balzo e l'anello di fuoco.,Am-heh has two extra moves: the double leap and the ring of fire.
 L'ira di Aker,L'ira di Aker,The Wrath of Aker
 "Ieri e Domani cominciano già infuriati, e quando uno cade la furia del sopravvissuto è doppia.","Ieri e Domani cominciano già infuriati, e quando uno cade la furia del sopravvissuto è doppia.","Yesterday and Tomorrow start out enraged, and when one falls the survivor's fury is doubled."
+La spazzata della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.,La spazzata della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.,The spear's sweep deals %d%% more damage and hurls enemies twice as far.
+"Spazzata +%d%%, spinta ×2","Spazzata +%d%%, spinta ×2","Sweep +%d%%, knockback ×2"
+Affondi lunghi e stretti; il terzo è un'ampia spazzata.,Affondi lunghi e stretti; il terzo è un'ampia spazzata.,"Long, narrow thrusts; the third is a wide sweep."
+La lanci: trapassa tutti e torna. Finché non torna sei disarmato.,La lanci: trapassa tutti e torna. Finché non torna sei disarmato.,"You throw it: it pierces everyone and comes back. Until it does, you're unarmed."
+"Affondi lunghi e stretti per colpire da lontano; il terzo colpo è un'ampia spazzata. Attaccando durante lo scatto affondi in corsa e trapassi la fila; tenendo premuto la lanci: trapassa tutti e torna, ma finché non torna sei disarmato.","Affondi lunghi e stretti per colpire da lontano; il terzo colpo è un'ampia spazzata. Attaccando durante lo scatto affondi in corsa e trapassi la fila; tenendo premuto la lanci: trapassa tutti e torna, ma finché non torna sei disarmato.","Long, narrow thrusts to strike from afar; the third blow is a wide sweep. Attack during the dash to lunge on the run through the whole line; hold the button to throw it: it pierces everything and returns, but until it does you are unarmed."
+La spazzata stordisce i nemici per {v} secondi.,La spazzata stordisce i nemici per {v} secondi.,The sweep stuns enemies for {v} seconds.
 Fiuto dello Sciacallo,Fiuto dello Sciacallo,Scent of the Jackal
 +%d%% di danni ai nemici sotto metà vita.,+%d%% di danni ai nemici sotto metà vita.,+%d%% damage to enemies below half health.
 -10% di danni ai nemici sopra metà vita.,-10% di danni ai nemici sopra metà vita.,-10% damage to enemies above half health.

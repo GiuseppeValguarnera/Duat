@@ -320,8 +320,8 @@ func _moves() -> Array:
 func _moves3() -> Array:
 	match weapon:
 		"lancia":
-			return [Lang.t("Affondi lunghi e stretti; il terzo è un'ampia spazzata."),
-				Lang.t("La lanci: trapassa tutti e torna. Finché non torna sei disarmato."),
+			return [Lang.t("Affondi in linea che trapassano la fila: la punta fa di più. Il terzo è un turbine."),
+				Lang.t("La lanci: trapassa tutti e torna. Tieni premuto attacco per richiamarla subito."),
 				Lang.t("Affondo in corsa che trapassa la fila.")]
 		"arco":
 			return [Lang.t("Frecce rapide dove punti: si fermano sul primo nemico."),

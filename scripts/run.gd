@@ -403,6 +403,12 @@ func add_boon(id: String) -> void:
 	if id == "anubi_tribute":
 		max_hp -= 5.0
 		hp = minf(hp, max_hp)
+	if id == "anubi_dread":
+		max_hp -= 5.0
+		hp = minf(hp, max_hp)
+	if id == "anubi_granite":
+		max_hp += val(id)
+		hp += val(id)
 	if id == "anubi_light":
 		max_hp -= 5.0
 		hp = minf(hp, max_hp)
@@ -510,6 +516,8 @@ func all_damage_mult() -> float:
 		m *= 1.0 + was_stacks * Amulets.val_of("was") / 100.0     # Scettro Was: le stanze pulite
 	if has("anubi_stone"):
 		m *= 0.95                # Cuore di Pietra: più vita, colpi un po' più deboli
+	if has("anubi_feast"):
+		m *= 0.95                # Banchetto Funebre: il prezzo
 	if has("thoth_stolen"):
 		m *= 0.8                 # Tempo Rubato: il prezzo
 	if has("shu_heavy"):
@@ -630,6 +638,8 @@ func move_mult() -> float:
 		m *= 0.85
 	if has("anubi_linen"):
 		m *= 0.95
+	if has("anubi_granite"):
+		m *= 0.9
 	return m * Incisions.speed_mult()
 
 
@@ -637,6 +647,8 @@ func dash_cooldown_mult() -> float:
 	var m := 1.0
 	if has("anubi_light"):
 		m *= 1.0 - val("anubi_light") / 100.0
+	if has("anubi_shroud"):
+		m *= 1.2                 # Sudario: il prezzo
 	m *= 1.0 - val("bastet_step") / 100.0
 	if has("ra_dawn"):
 		m *= 1.4
