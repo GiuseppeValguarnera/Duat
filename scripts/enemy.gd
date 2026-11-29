@@ -35,7 +35,8 @@ var shu_pushed_t := 0.0               ## Shu, Separatore del Cielo: spinto da po
 var spirit_depth := 0                 ## Guida delle Anime: 0 = ucciso da te, n = dall'n-esimo spirito della catena
 var elite := false                     ## versione dorata: più grossa, più resistente, lascia più Ka
 const HeartScript := preload("res://scripts/heart_drop.gd")
-const KA_DROP_CHANCE := 0.4             ## quante volte un nemico lascia il suo Ka (vedi die())
+const SEKHEM_FROM_HIT := 0.08          ## Sekhem dai danni che fai (blocco 28 D: era 0,15, si riempiva di continuo)
+const KA_DROP_CHANCE := 0.3             ## quante volte un nemico lascia il suo Ka (vedi die())
 var stagger_t := 0.0
 var mourn_t := 0.0                    ## il marchio del Lutto di Nefti (secondi)
 var mark_t := 0.0                     ## Sguardo del Falco: secondi in cui il khopesh fa più danni
@@ -488,7 +489,7 @@ func take_hit(dmg: float, dir: Vector2, kb: float, can_burn: bool = false) -> vo
 	if can_burn:
 		burn_t = 2.0
 	_on_hit(dmg)
-	Run.add_sekhem(dmg * 0.15)
+	Run.add_sekhem(dmg * SEKHEM_FROM_HIT)
 	Fx.damage_number(global_position, dmg, Color(1, 0.95, 0.8), 11 if dmg < 25.0 else 14)
 	Fx.burst(global_position + Vector2(0, -radius), Color(1, 0.9, 0.6), 5, 70.0)
 	Sfx.play("hit", 0.15)

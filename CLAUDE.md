@@ -867,6 +867,21 @@ Dati: Shezmu da solo 16/18 (bot nuovi); Apopi da solo 1/12 col 2-56% rimasto in 
 110, coccodrillo 57, mummia 51, cobra 40; morti soprattutto alle stanze 5-7; doni peggiori tutti di Anubi. Caos acceso/spento
 (72 partite): costa ~0,5 stanze, non è lui il muro.
 
+**Blocco 28 D (29/11/2026) – HUD, tetto alle cure, Sekhem, economia del Ka** (dopo una partita del proprietario: «nelle
+stanze non muoio mai, sempre a vita piena»; «il Sekhem si ricarica troppo in fretta»; «la merce costa troppo poco»).
+- *HUD*: la barra di boss e guardiani non va più sopra il riquadro e le sue icone (`hud_bars.left_edge`: se al centro non
+  c'è posto si sposta a destra e si stringe; nome centrato sulla barra). Nomi delle porte di lato (`door.gd`) allineati verso
+  la stanza (a ovest «Martello di Ptah» finiva oltre il muro).
+- *Tetto alle cure* (`player.heal(amount, capped := true)`, `Run.HEAL_BUDGET` 0,22 della vita massima per stanza,
+  `Run.HEAL_OVER` 0,25, `Run.heal_room` azzerato in `start_room`): oltre il tetto le cure dei doni/effetti rendono un quarto e
+  il numero è grigio. Cure piene (`false`): stanza della cura, Traghettatore, fonte delle soste, serdab. Niente tetto nella
+  Sfinge. Scelta mia: **visibile** (numero grigio), non nascosto.
+- *Sekhem*: `Enemy.SEKHEM_FROM_HIT` 0,08 (era 0,15) dai danni fatti; dai danni subiti invariato.
+- *Ka*: `Enemy.KA_DROP_CHANCE` 0,3 (torna come prima del blocco 28; il Ka del cammino resta per la meta). Traghettatore
+  35/70/55 (Hathor 70) × `game.SHOP_REGION` [1; 1,4; 1,8; 2,2]. Battuta di Mahaf sui prezzi aggiornata.
+- **Non misurato coi bot**. Di notte, se il proprietario lo chiede: armi ed evoluzioni, poi nerf dell'eroe e nemici più
+  pericolosi coi numeri.
+
 ## Regola delle regioni (vale per ogni regione futura)
 La vita dei nemici segue `Run.region_hp_curve(regione, stanza)`: Wernes parte da 1,00 e sale di 0,06 a stanza (1,54 alla
 decima); **ogni regione parte dall'ultima stanza della precedente +15% e sale con un passo doppio** di quella prima

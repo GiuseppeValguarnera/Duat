@@ -184,6 +184,12 @@
 - correzioni: colonne e profondità, coccodrilli sotto il pavimento, mira automatica sul telefono,
   "Esci" sul web, musica dei guardiani, Scettro Was più chiaro
 
+## Blocco 28 D (29/11/2026)
+- Barra del boss che non copre più le icone dell'eroe; nomi delle porte laterali non più tagliati.
+- Tetto alle cure per stanza (22% della vita massima a piena resa, poi un quarto; numero grigio). Cure di premio piene.
+- Sekhem dai colpi dati quasi dimezzato (0,15 → 0,08).
+- Meno Ka dai nemici (40% → 30%); prezzi del Traghettatore 35/70/55, che crescono con la regione fino a ×2,2.
+
 ## Blocco 29 (29/11/2026) – La Sala delle Due Verità
 - La quarta regione, il finale: dopo Apopi si va al Lago dei Giusti (Ma'at e l'addio di Mahaf) e poi nella Sala.
 - In ogni stanza un giudice pronuncia una legge; infrangerla appesantisce il cuore (bilancia nell'HUD) e i nemici colpiscono più forte.

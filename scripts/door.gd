@@ -212,5 +212,15 @@ func _draw() -> void:
 		DoorEmblem.draw_stele(self, String(reward.get("kind", "")), String(reward.get("god", "")), off + Vector2(0, bob), 1.0, t)
 		# il nome: sotto la stele per la porta nord (sopra c'è l'architrave), sopra per le altre
 		var ly := bob + (26.0 if side == "n" else -19.0)
-		draw_string_outline(UiStyle.body_font(), off + Vector2(-50, ly), reward_label(), HORIZONTAL_ALIGNMENT_CENTER, 100, 10, 3, Color(0.08, 0.05, 0.03, 0.9))
-		draw_string(UiStyle.body_font(), off + Vector2(-50, ly), reward_label(), HORIZONTAL_ALIGNMENT_CENTER, 100, 10, Color(1, 0.95, 0.85))
+		# blocco 28 D: sulle porte di lato il nome non va centrato (finiva oltre il muro, «artello di Ptah»):
+		# a ovest parte dalla stele verso la stanza, a est finisce sulla stele
+		var lx := -50.0
+		var al := HORIZONTAL_ALIGNMENT_CENTER
+		if side == "w":
+			lx = -12.0
+			al = HORIZONTAL_ALIGNMENT_LEFT
+		elif side == "e":
+			lx = -88.0
+			al = HORIZONTAL_ALIGNMENT_RIGHT
+		draw_string_outline(UiStyle.body_font(), off + Vector2(lx, ly), reward_label(), al, 100, 10, 3, Color(0.08, 0.05, 0.03, 0.9))
+		draw_string(UiStyle.body_font(), off + Vector2(lx, ly), reward_label(), al, 100, 10, Color(1, 0.95, 0.85))

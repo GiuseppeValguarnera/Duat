@@ -15,6 +15,8 @@ const GOLD := Color(0.94, 0.72, 0.3)
 const GOLD_DARK := Color(0.55, 0.38, 0.14)
 const LAPIS := Color(0.2, 0.36, 0.78)
 
+var left_edge := 0.0                     ## dove finiscono riquadro e icone a sinistra (la barra del boss sta dopo)
+
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -177,8 +179,10 @@ func _draw() -> void:
 		slot += 1
 	# le incisioni di Ptah (blocco 26): una placca di bronzo con i tre posti; un tratto d'oro unisce
 	# due segni che formano una lega
+	left_edge = o.x + pw + (5.0 + 22.0 * slot) * u
 	if not Run.trial and not Run.training and not Run.in_hub and Run.incisions.any(func(x: String) -> bool: return x != ""):
 		_incision_plate(o + Vector2(pw + (5.0 + 22.0 * slot) * u, 4.0 * u), u)
+		left_edge += 48.0 * u
 	if not (Run.training or game.tut.step >= 0):
 		# una fascia scura dietro tacche e gemme: sopra i fregi delle stanze non si leggevano
 		var sbk := StyleBoxFlat.new()
@@ -429,12 +433,19 @@ func _boss_bar(u: float, _font: Font, title: Font) -> void:
 	var w := minf(_vs().x * (0.44 if Fx.mobile else 0.34), 260.0 * u)
 	var h := 8.0 * u
 	var x := (_vs().x - w) / 2.0
+	# blocco 28 D: la barra non deve finire sopra il riquadro dell'eroe e le sue icone (Arte, amuleti,
+	# incisioni). Se al centro non c'è posto si sposta a destra e, se serve, si stringe.
+	var lo := left_edge + 10.0 * u
+	if x < lo:
+		x = lo
+		w = minf(w, _vs().x - 12.0 * u - x)
 	var y := lerpf(-20.0, 20.0 if Fx.mobile else 22.0, ease(boss_in, 0.4)) * u
 	var nm: String = game.boss_name.text
 	var fs := _fs(10)
 	var tw := title.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	draw_string_outline(title, Vector2((_vs().x - tw) / 2.0, y - 4.0 * u), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0, 0, 0, 0.95))
-	draw_string(title, Vector2((_vs().x - tw) / 2.0, y - 4.0 * u), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col.lightened(0.45))
+	var tx := x + (w - tw) / 2.0                # il nome centrato sulla barra (non sullo schermo)
+	draw_string_outline(title, Vector2(tx, y - 4.0 * u), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0, 0, 0, 0.95))
+	draw_string(title, Vector2(tx, y - 4.0 * u), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col.lightened(0.45))
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.08, 0.03, 0.04, 0.92)
 	sb.set_corner_radius_all(int(4 * u))

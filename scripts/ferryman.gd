@@ -58,7 +58,7 @@ const LINES_HALL := [
 const LINES_WORRIED := [
 	"«Il tuo re aveva paura di questa barca. Anche da vivo, nelle feste del Fiume, saliva sempre per ultimo.»",
 	"«Non guardarmi così. Io vedo solo il passato. E il tuo è... affollato.»",
-	"«Più scendi, meno ti costa la mia merce. Non è generosità. È fretta.»",
+	"«Più scendi, più ti costa la mia merce. Laggiù la paura fa salire i prezzi, e io non sono un sacerdote.»",
 	"«Ho fatto una promessa, molto tempo fa. La sto ancora pagando. Prendi, e va'.»",
 	"«Una regina mi pagò il doppio, una notte, perché non guardassi indietro. È l'unica volta che ho obbedito.»",
 	"«Quando arriverai all'ultima porta, non chiedermi di aspettarti. Non posso. Ma lo farei.»",

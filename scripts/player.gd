@@ -257,15 +257,26 @@ func _dash_ready_fx() -> void:
 	dash_ready_t = 0.25
 
 
-func heal(amount: float) -> void:
+## `capped` (blocco 28 D): le cure dei doni e degli effetti hanno un TETTO PER STANZA (Run.HEAL_BUDGET della vita
+## massima); oltre il tetto rendono solo un quarto (HEAL_OVER) e il numero si vede grigio. Le cure "di premio"
+## (stanza della cura, acqua del Traghettatore, fonte delle soste, serdab, Sfinge) passano `false` e restano piene.
+func heal(amount: float, capped: bool = true) -> void:
 	if dead or amount <= 0.0:
 		return
 	if Run.trial and Run.trial_noheal:
 		return                                # modificatore della Sfinge «Digiuno»: nessuna cura
 	amount *= Run.heal_mult()
+	var dim := false
+	if capped and not Run.trial:
+		var left := maxf(0.0, max_hp * Run.HEAL_BUDGET - Run.heal_room)
+		Run.heal_room += amount
+		if amount > left:
+			amount = left + (amount - left) * Run.HEAL_OVER
+			dim = true
 	hp = minf(max_hp, hp + amount)
 	Run.hp = hp
-	Fx.float_text(global_position, "+%d" % int(amount), Color(0.5, 1, 0.55))
+	if amount >= 0.5:
+		Fx.float_text(global_position, "+%d" % maxi(1, roundi(amount)), Color(0.62, 0.66, 0.6) if dim else Color(0.5, 1, 0.55))
 	health_changed.emit(hp, max_hp)
 
 

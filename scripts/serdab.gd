@@ -195,7 +195,7 @@ func _process(delta: float) -> void:
 		elif loot[0] == "lapis":
 			Restorations.gain(int(loot[2]), loot[1])
 		else:
-			p.heal(float(loot[2]))
+			p.heal(float(loot[2]), false)
 			Sfx.play("pickup", 0.1)
 			Fx.burst(loot[1] + Vector2(0, -4), Color(0.95, 0.3, 0.3), 10, 60.0)
 	queue_redraw()

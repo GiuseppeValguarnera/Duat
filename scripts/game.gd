@@ -60,11 +60,13 @@ const ENEMIES := {
 const FerrymanScript := preload("res://scripts/ferryman.gd")
 const FEATHER_KA := 0.4               ## con la Piuma di Ma'at si custodisce solo il 40% del Ka
 const KILLER_NAMES := {"mummy": "una mummia", "scarab": "gli scarabei", "priest": "un sacerdote", "scorpion": "uno scorpione di Serket", "crocodile": "un coccodrillo", "jackal": "gli sciacalli", "vulture": "un avvoltoio", "sokar_guard": "un guardiano di Sokar", "damned_ba": "un Ba dannato", "cobra": "un cobra", "serpent": "il Serpente della Porta", "serket": "Serket, la dea scorpione", "aker": "Aker, il leone dell'orizzonte", "aker_lion": "un leone di Aker", "aker_pietra": "le pietre di Aker", "aker_raggio": "il raggio dell'alba", "ammit": "Ammit", "amheh": "Am-heh, il Divoratore di Milioni", "amheh_fuoco": "il fuoco di Am-heh", "amheh_marea": "la marea di fuoco di Am-heh", "amheh_anello": "l'anello di fuoco di Am-heh", "aker_shade": "un'Ombra di Sabbia", "aker_spark": "una Scintilla dell'Alba", "aker_scintilla": "la fiammata di una Scintilla dell'Alba", "aker_fuoco": "il fuoco delle Scintille", "aker_crepa": "una crepa di fuoco", "grata": "una grata di fuoco", "olio": "l'olio in fiamme", "trappola": "una trappola", "ureo": "le statue del cobra", "fiume": "il fiume di sabbia nera", "buca": "una buca delle sabbie che crollano", "falco": "una statua-falco", "javelin": "un lanciatore di giavellotti", "sokar_priest": "un sacerdote di Sokar", "khepri": "uno scarabeo di Khepri", "khepri_ball": "la sfera di Khepri", "mirage": "il miraggio", "serket_nube": "la nube di veleno", "serket_aura": "l'aura di veleno di Serket", "scorpion_veleno": "il veleno dello scorpione", "serpent_veleno": "il veleno del Serpente", "serket_veleno": "il veleno di Serket", "sekhmet_heavy": "la sete di Sekhmet", "salasso": "il salasso del Peso del Cuore", "apep_spawn": "un Figlio di Apopi", "sheut": "un'ombra senza padrone", "knifer": "un portatore di coltelli", "shetyu": "la tartaruga del caos", "inverted": "un Capovolto", "apep_egg": "un uovo di Apopi", "shezmu": "Shezmu, il Signore del Torchio", "apep": "Apopi", "isfet": "l'Isfet, il caos che ribolle", "spira": "una spira di Apopi", "corda": "la corda di Serket che schiocca", "grape": "un dannato del torchio", "vaso": "un vaso di vino di Shezmu", "mannaia": "la mannaia di Shezmu", "piastra": "una piastra del torchio", "light_eater": "un Divoratore di luce", "assessor": "la sentenza di un giudice", "ammit_pup": "un cucciolo di Ammit", "scribe": "un babbuino scriba", "scriba": "un geroglifo del babbuino", "arit": "un custode delle porte", "judge": "un giudice del Tribunale", "giudice_fiamme": "le fiamme di Abbraccia-Fiamma", "giudice_balzo": "il balzo di Spezza-Ossa", "giudice_onda": "l'onda di Spezza-Ossa", "giudice_ombra": "il Divoratore d'Ombre alle tue spalle", "giudice_raggio": "il raggio di Abbraccia-Fiamma", "trono": "un trono vuoto", "ammit_balzo": "il balzo di Ammit", "ammit_morso": "il morso di Ammit", "ammit_carica": "la carica di Ammit", "ammit_onda": "la pestata di Ammit", "ammit_spazzata": "la zampata di Ammit", "ammit_eruzione": "Ammit dall'acqua nera", "ammit_cuori": "i cuori che piovono"}
+## Prezzi del Traghettatore (blocco 28 D: erano 20/40/30 e il negozio era regalato). Crescono con la regione.
 const SHOP_ITEMS := [
-	{"kind": "heal", "title": "Acqua del Nilo", "desc": "Recuperi il %d%% della vita", "price": 20},
-	{"kind": "boon", "title": "Offerta agli dèi", "desc": "Un dio a caso ti offre un dono", "price": 40},
-	{"kind": "upgrade", "title": "Inchiostro di Thoth", "desc": "Un tuo dono a caso sale di livello", "price": 30},
+	{"kind": "heal", "title": "Acqua del Nilo", "desc": "Recuperi il %d%% della vita", "price": 35},
+	{"kind": "boon", "title": "Offerta agli dèi", "desc": "Un dio a caso ti offre un dono", "price": 70},
+	{"kind": "upgrade", "title": "Inchiostro di Thoth", "desc": "Un tuo dono a caso sale di livello", "price": 55},
 ]
+const SHOP_REGION := [1.0, 1.4, 1.8, 2.2]
 const PickupScript := preload("res://scripts/pickup.gd")
 const RoomBuilder := preload("res://scripts/room_builder.gd")
 const Tutorial := preload("res://scripts/tutorial.gd")
@@ -308,6 +310,7 @@ func start_room(reward: Dictionary) -> void:
 	current_reward = reward
 	Run.mask_used = false
 	Run.embalm_used = false
+	Run.heal_room = 0.0                 # il tetto delle cure riparte a ogni stanza (blocco 28 D)
 	Run.hourglass_used = false             # Clessidra di Thoth: una volta per stanza
 	Run.hourglass_t = 0.0
 	var lesson := ""
@@ -1069,7 +1072,7 @@ func _on_pickup_collected(p: Area2D) -> void:
 			Fx.float_text(player.global_position, Lang.t("+%d Ka") % roundi(ROOM_KA * Run.treasure_mult()), Color(0.94, 0.72, 0.3))
 			_open_doors.call_deferred()
 		"heal":
-			player.heal(roundf(Run.max_hp * Run.nile_heal()))
+			player.heal(roundf(Run.max_hp * Run.nile_heal()), false)
 			_open_doors.call_deferred()
 		"lapis":
 			if tut.step >= 0:
@@ -2578,7 +2581,7 @@ func _start_shop(oasis := false) -> void:
 		items = items.filter(func(it: Dictionary) -> bool: return it["kind"] != "upgrade")
 	# Collana di Hathor: un'offerta agli dèi in più, scontata con il livello
 	if Run.wears("hathor"):
-		items.append({"kind": "boon", "title": "Dono di Hathor", "desc": "Un dio a caso ti offre un dono", "price": 40, "hathor": true})
+		items.append({"kind": "boon", "title": "Dono di Hathor", "desc": "Un dio a caso ti offre un dono", "price": 70, "hathor": true})
 	for i in range(items.size()):
 		var it: Dictionary = items[i]
 		var node := FerrymanScript.ShopItem.new()
@@ -2590,7 +2593,7 @@ func _start_shop(oasis := false) -> void:
 		var off := Chapters.value("c94") / 100.0
 		if it.get("hathor", false):
 			off = maxf(off, Amulets.val_of("hathor") / 100.0)     # lo sconto di Hathor non si somma a Calamaio e tavolozza: vale il più alto
-		node.price = roundi(it["price"] * (1.0 - off) * FerrymanScript.trust_discount())
+		node.price = roundi(it["price"] * SHOP_REGION[clampi(Run.region - 1, 0, 3)] * (1.0 - off) * FerrymanScript.trust_discount())
 		node.position = Vector2(cx + (i - (items.size() - 1) / 2.0) * (80.0 if oasis else 90.0), mid_y + 50.0)
 		world.add_child(node)
 		shop_items.append(node)
@@ -2656,7 +2659,7 @@ func _use_oasis(o: Node2D) -> void:
 	Sfx.play("ui", 0.0)
 	if o is Oasis.Spring:
 		o.used = true
-		player.heal(roundf(Run.max_hp * 0.25))
+		player.heal(roundf(Run.max_hp * 0.25), false)
 		Fx.burst(o.global_position + Vector2(0, -10), Color(0.6, 0.9, 1.0), 40, 140.0)
 		Sfx.play("pickup", 0.0)
 		if Run.region >= 4:
@@ -3047,7 +3050,7 @@ func _buy(item) -> void:
 	Fx.burst(item.global_position + Vector2(0, -20), item.color(), 24, 110.0)
 	match item.kind:
 		"heal":
-			player.heal(roundf(Run.max_hp * Run.ferry_heal()))
+			player.heal(roundf(Run.max_hp * Run.ferry_heal()), false)
 		"boon":
 			var gods := Boons.gods_with_boons(Run.boons, Run.room + 1)
 			if not gods.is_empty():
