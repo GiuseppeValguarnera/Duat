@@ -314,8 +314,12 @@ static func open_shop(parent: Node, statue: SphinxStatue, on_close: Callable) ->
 	detail.add_child(dd)
 	var ds := UiStyle.label("", 8, UiStyle.INK_GREEN, false, w * (1.0 if narrow else 0.46))
 	detail.add_child(ds)
-	var act := button(" ", SEAL_COL, 9)
+	# blocco 28 E: si compra SOLO con questo tasto (sul telefono il doppio tocco sulla riga comprava senza leggere;
+	# la prima riga era già selezionata, quindi bastava UN tocco). Più grande sul telefono.
+	var touch := Fx.device == "touch"
+	var act := button(" ", SEAL_COL, 12 if touch else 9)
 	act.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	act.custom_minimum_size = Vector2(140.0 if touch else 90.0, 30.0 if touch else 0.0) * u
 	detail.add_child(act)
 	var sel := [""]
 	var labels := {}
@@ -350,8 +354,6 @@ static func open_shop(parent: Node, statue: SphinxStatue, on_close: Callable) ->
 			ds.text = Lang.t("È tuo.")
 			act.text = Lang.t("Preso")
 			act.disabled = true
-		if Fx.device == "touch" and not act.disabled:
-			ds.text += "  " + Lang.t("(tocca di nuovo per confermare)")
 	var do_act := func() -> void:
 		var id: String = sel[0]
 		if id == "":
@@ -390,11 +392,11 @@ static func open_shop(parent: Node, statue: SphinxStatue, on_close: Callable) ->
 		b.focus_entered.connect(show_item.bind(id))
 		b.mouse_entered.connect(show_item.bind(id))
 		b.pressed.connect(func() -> void:
-			# tocco: la prima volta mostra, la seconda conferma (come nelle altre finestre del gioco)
-			if sel[0] == id:
-				do_act.call()
-			else:
-				show_item.call(id))
+			# la riga mostra e basta: si compra col tasto sotto la descrizione. Col pad/tastiera
+			# premere la riga porta il fuoco sul tasto (secondo A = compra, dopo aver letto)
+			show_item.call(id)
+			if not touch and not act.disabled and b.has_focus():
+				act.grab_focus())
 		list.add_child(b)
 		if first == null:
 			first = b

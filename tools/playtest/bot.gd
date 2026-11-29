@@ -123,6 +123,8 @@ func _ready() -> void:
 		if not Meta.weapons_unlocked.has(wpn):
 			Meta.weapons_unlocked.append(wpn)
 		Meta.weapon = wpn
+		if OS.get_environment("DUAT_EVO") != "":
+			Meta.weapon_evo[wpn] = int(OS.get_environment("DUAT_EVO"))   # evoluzione dell'arma (0-3)
 		var asp := OS.get_environment("DUAT_ASPECT")
 		if asp != "":
 			Meta.aspect_levels["%s:%s" % [wpn, asp]] = 1
