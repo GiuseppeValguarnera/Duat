@@ -31,6 +31,53 @@ func next_apep_type() -> String:
 
 
 const APEP_READY := true
+## La quarta regione, la Sala delle Due Verità (blocco 29): la dodicesima ora, il giudizio. Ci si arriva solo
+## dopo Apopi. Regole tutte sue: in ogni stanza un giudice pronuncia una LEGGE; chi la infrange appesantisce
+## il cuore (Run.heart), e ogni punto di peso dà ai nemici il 4% di danni in più (solo qui). Il cuore leggero
+## aiuta contro Ammit (scripts/ammit.gd). Leggi e pericoli in scripts/maat.gd.
+const HALL_READY := true
+const HALL_DAMAGE := 1.75             ## danni subiti nella Sala (il Banco ×1,5)
+const HALL_KA := 1.25
+const HALL_HP := 0.62                 ## la curva delle regioni qui arriverebbe a 10 volte Wernes: la vita si ridimensiona
+const HEART_DMG := 0.04               ## ogni punto di peso del cuore: +4% di danni ai nemici della Sala
+const HEART_MAX := 10
+const LAWS := ["debole", "pianto", "attesa", "fuga", "fiamma", "soglia"]
+var heart := 0                        ## il peso del cuore (Sala delle Due Verità): 0 = leggero
+var heart_clean := 0                  ## stanze di fila senza leggi infrante (due tolgono un peso)
+var law := ""                         ## la legge della stanza di adesso ("" fuori dalla Sala)
+var law_order: Array = []
+
+
+## La legge della stanza: le sei a rotazione, in ordine mescolato a ogni discesa (come i tipi del Banco).
+func next_law() -> String:
+	if law_order.size() != LAWS.size() or room <= 1:
+		law_order = LAWS.duplicate()
+		law_order.shuffle()
+	if OS.get_environment("DUAT_LAW") != "":
+		return OS.get_environment("DUAT_LAW")
+	return law_order[(room - 1) % law_order.size()]
+
+
+## Nella Sala delle Due Verità (non nella Sfinge).
+func in_hall() -> bool:
+	return region >= 4 and not trial
+
+
+## Nel Banco di Apopi (non nella Sfinge).
+func in_apep() -> bool:
+	return region == 3 and not trial
+
+
+## Il cuore si appesantisce (una legge infranta) o si alleggerisce; il segnale lo dice all'HUD e al gioco.
+signal heart_changed(delta: int, why: String)
+
+func add_heart(delta: int, why: String = "") -> void:
+	var before := heart
+	heart = clampi(heart + delta, 0, HEART_MAX)
+	if heart != before:
+		heart_changed.emit(heart - before, why)
+
+
 const APEP_DAMAGE := 1.5              ## danni subiti nel Banco (Sokar ×1,25)
 const APEP_KA := 1.2                         ## blocco 26c: era 1,5 (troppo Ka a fine gioco)
 var apep_order: Array = []            ## Banco di Apopi: l'ordine dei quattro tipi di stanza di questa discesa
@@ -49,6 +96,8 @@ func depth(reg: int = -1, rm: int = -1) -> int:
 
 
 func max_region() -> int:
+	if HALL_READY and APEP_READY and SOKAR_READY:
+		return 4
 	if APEP_READY and (SOKAR_READY or OS.get_environment("DUAT_REGION2") != ""):
 		return 3
 	return 2 if SOKAR_READY or OS.get_environment("DUAT_REGION2") != "" else 1
@@ -56,6 +105,8 @@ func max_region() -> int:
 
 ## Il nome della tappa, per l'HUD e i banner.
 func region_name() -> String:
+	if region >= 4:
+		return Lang.t("Due Verità")
 	if region >= 3:
 		return Lang.t("Apopi")
 	return Lang.t("Wernes") if region == 1 else Lang.t("Sokar")
@@ -193,6 +244,10 @@ func new_run() -> void:
 	ptah_doors = {}
 	ptah_last_room = -99
 	ptah_misses = 0
+	heart = 0
+	heart_clean = 0
+	law = ""
+	law_order = []
 	nefti_room_heal = 0.0
 	nefti_hits = 0
 	hourglass_t = 0.0
@@ -271,6 +326,7 @@ func save_descent(reward: Dictionary, extra: Dictionary) -> void:
 		"ka_spent": ka_spent, "was": was_stacks, "kheper": kheper_left, "region": region,
 		"amulet": amulet, "amulet2": amulet2, "voices": voices_left, "lesson": lesson_regions.duplicate(),
 		"incisions": incisions.duplicate(), "ptah": ptah_doors.duplicate(), "ptah_last": ptah_last_room,
+		"heart": heart, "heart_clean": heart_clean,
 	}
 	d.merge(extra)
 	var cfg := ConfigFile.new()
@@ -321,6 +377,8 @@ func apply_descent(d: Dictionary) -> void:
 	alloys = Incisions.alloys_of(incisions)
 	ptah_doors = (d.get("ptah", {}) as Dictionary).duplicate()
 	ptah_last_room = int(d.get("ptah_last", -99))
+	heart = int(d.get("heart", 0))
+	heart_clean = int(d.get("heart_clean", 0))
 	if d.has("amulet"):
 		amulet = d["amulet"]
 		amulet_level = Amulets.level(amulet) if amulet != "" else 1
@@ -661,7 +719,9 @@ func damage_taken_mult() -> float:
 	var m := 1.3 if cursed("fragile") else 1.0
 	if trial:
 		m *= trial_dmg
-	if region >= 3:
+	if region >= 4:
+		m *= HALL_DAMAGE * (1.0 + HEART_DMG * heart)   # il cuore pesante: i nemici della Sala colpiscono più forte
+	elif region >= 3:
 		m *= APEP_DAMAGE
 	elif region >= 2:
 		m *= SOKAR_DAMAGE
@@ -765,6 +825,8 @@ func enemy_hp_mult() -> float:
 	if trial:
 		return trial_hp
 	var m := region_hp_curve(region, room)
+	if region >= 4:
+		m *= HALL_HP
 	if has("anubi_guide"):
 		m *= 1.05
 	if cursed("tough"):
@@ -839,6 +901,8 @@ func thoth_time() -> float:
 ## Clessidra di Thoth: la prima volta nella stanza che il giocatore viene colpito (player.gd).
 func on_player_hurt() -> void:
 	streak = 0                            # la serie di colpi finisce quando ti colpiscono
+	if in_hall():
+		Maat.on_player_hurt(get_tree())   # «Non ho lasciato che il mio sangue bagnasse la Sala»
 	if has("thoth_hourglass") and not hourglass_used:
 		hourglass_used = true
 		hourglass_t = val("thoth_hourglass")
@@ -920,7 +984,7 @@ func _glyph() -> void:
 		return
 	var list: Array = []
 	for e in get_tree().get_nodes_in_group("enemies"):
-		if not e.dead:
+		if not e.dead and e.get("innocent") != true:
 			list.append(e)
 	list.sort_custom(func(a: Node2D, b: Node2D) -> bool:
 		return a.global_position.distance_squared_to(p.global_position) < b.global_position.distance_squared_to(p.global_position))
@@ -981,7 +1045,9 @@ func nile_heal() -> float:
 
 func ka_mult() -> float:
 	var m := 1.5 if has("set_greed") else 1.0
-	if region >= 3:
+	if region >= 4:
+		m *= HALL_KA
+	elif region >= 3:
 		m *= APEP_KA
 	elif region >= 2:
 		m *= SOKAR_KA

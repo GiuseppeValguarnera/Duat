@@ -47,12 +47,19 @@ const ENEMIES := {
 	"shetyu": preload("res://scenes/shetyu.tscn"),              # tartaruga del caos (trottola)
 	"shezmu": preload("res://scenes/shezmu.tscn"),              # guardiano: il Signore del Torchio
 	"apep": preload("res://scenes/apep.tscn"),                  # boss: Apopi
+	# la Sala delle Due Verità (blocco 29)
+	"assessor": preload("res://scenes/assessor.tscn"),          # uno dei 42 giudici: la sentenza ad anello
+	"ammit_pup": preload("res://scenes/ammit_pup.tscn"),        # cucciolo della Divoratrice: balzo
+	"scribe": preload("res://scenes/scribe.tscn"),              # babbuino scriba di Thoth: geroglifi che esplodono in ordine
+	"arit": preload("res://scenes/arit.tscn"),                  # custode delle porte: para e contrattacca
+	"innocent": preload("res://scenes/innocent.tscn"),          # anima innocente (legge «debole»)
+	"judge": preload("res://scenes/judge.tscn"),                # i tre giudici del Tribunale (guardiano)
 	"apep_egg": preload("res://scenes/apep_egg.tscn"),          # uovo: fa nascere serpi
 	"inverted": preload("res://scenes/inverted.tscn"),          # il Capovolto: specchiato sul centro
 }
 const FerrymanScript := preload("res://scripts/ferryman.gd")
 const FEATHER_KA := 0.4               ## con la Piuma di Ma'at si custodisce solo il 40% del Ka
-const KILLER_NAMES := {"mummy": "una mummia", "scarab": "gli scarabei", "priest": "un sacerdote", "scorpion": "uno scorpione di Serket", "crocodile": "un coccodrillo", "jackal": "gli sciacalli", "vulture": "un avvoltoio", "sokar_guard": "un guardiano di Sokar", "damned_ba": "un Ba dannato", "cobra": "un cobra", "serpent": "il Serpente della Porta", "serket": "Serket, la dea scorpione", "aker": "Aker, il leone dell'orizzonte", "aker_lion": "un leone di Aker", "aker_pietra": "le pietre di Aker", "aker_raggio": "il raggio dell'alba", "ammit": "Ammit", "amheh": "Am-heh, il Divoratore di Milioni", "amheh_fuoco": "il fuoco di Am-heh", "amheh_marea": "la marea di fuoco di Am-heh", "amheh_anello": "l'anello di fuoco di Am-heh", "aker_shade": "un'Ombra di Sabbia", "aker_spark": "una Scintilla dell'Alba", "aker_scintilla": "la fiammata di una Scintilla dell'Alba", "aker_fuoco": "il fuoco delle Scintille", "aker_crepa": "una crepa di fuoco", "grata": "una grata di fuoco", "olio": "l'olio in fiamme", "trappola": "una trappola", "ureo": "le statue del cobra", "fiume": "il fiume di sabbia nera", "buca": "una buca delle sabbie che crollano", "falco": "una statua-falco", "javelin": "un lanciatore di giavellotti", "sokar_priest": "un sacerdote di Sokar", "khepri": "uno scarabeo di Khepri", "khepri_ball": "la sfera di Khepri", "mirage": "il miraggio", "serket_nube": "la nube di veleno", "serket_aura": "l'aura di veleno di Serket", "scorpion_veleno": "il veleno dello scorpione", "serpent_veleno": "il veleno del Serpente", "serket_veleno": "il veleno di Serket", "sekhmet_heavy": "la sete di Sekhmet", "salasso": "il salasso del Peso del Cuore", "apep_spawn": "un Figlio di Apopi", "sheut": "un'ombra senza padrone", "knifer": "un portatore di coltelli", "shetyu": "la tartaruga del caos", "inverted": "un Capovolto", "apep_egg": "un uovo di Apopi", "shezmu": "Shezmu, il Signore del Torchio", "apep": "Apopi", "isfet": "l'Isfet, il caos che ribolle", "spira": "una spira di Apopi", "corda": "la corda di Serket che schiocca", "grape": "un dannato del torchio", "vaso": "un vaso di vino di Shezmu", "mannaia": "la mannaia di Shezmu", "piastra": "una piastra del torchio", "light_eater": "un Divoratore di luce"}
+const KILLER_NAMES := {"mummy": "una mummia", "scarab": "gli scarabei", "priest": "un sacerdote", "scorpion": "uno scorpione di Serket", "crocodile": "un coccodrillo", "jackal": "gli sciacalli", "vulture": "un avvoltoio", "sokar_guard": "un guardiano di Sokar", "damned_ba": "un Ba dannato", "cobra": "un cobra", "serpent": "il Serpente della Porta", "serket": "Serket, la dea scorpione", "aker": "Aker, il leone dell'orizzonte", "aker_lion": "un leone di Aker", "aker_pietra": "le pietre di Aker", "aker_raggio": "il raggio dell'alba", "ammit": "Ammit", "amheh": "Am-heh, il Divoratore di Milioni", "amheh_fuoco": "il fuoco di Am-heh", "amheh_marea": "la marea di fuoco di Am-heh", "amheh_anello": "l'anello di fuoco di Am-heh", "aker_shade": "un'Ombra di Sabbia", "aker_spark": "una Scintilla dell'Alba", "aker_scintilla": "la fiammata di una Scintilla dell'Alba", "aker_fuoco": "il fuoco delle Scintille", "aker_crepa": "una crepa di fuoco", "grata": "una grata di fuoco", "olio": "l'olio in fiamme", "trappola": "una trappola", "ureo": "le statue del cobra", "fiume": "il fiume di sabbia nera", "buca": "una buca delle sabbie che crollano", "falco": "una statua-falco", "javelin": "un lanciatore di giavellotti", "sokar_priest": "un sacerdote di Sokar", "khepri": "uno scarabeo di Khepri", "khepri_ball": "la sfera di Khepri", "mirage": "il miraggio", "serket_nube": "la nube di veleno", "serket_aura": "l'aura di veleno di Serket", "scorpion_veleno": "il veleno dello scorpione", "serpent_veleno": "il veleno del Serpente", "serket_veleno": "il veleno di Serket", "sekhmet_heavy": "la sete di Sekhmet", "salasso": "il salasso del Peso del Cuore", "apep_spawn": "un Figlio di Apopi", "sheut": "un'ombra senza padrone", "knifer": "un portatore di coltelli", "shetyu": "la tartaruga del caos", "inverted": "un Capovolto", "apep_egg": "un uovo di Apopi", "shezmu": "Shezmu, il Signore del Torchio", "apep": "Apopi", "isfet": "l'Isfet, il caos che ribolle", "spira": "una spira di Apopi", "corda": "la corda di Serket che schiocca", "grape": "un dannato del torchio", "vaso": "un vaso di vino di Shezmu", "mannaia": "la mannaia di Shezmu", "piastra": "una piastra del torchio", "light_eater": "un Divoratore di luce", "assessor": "la sentenza di un giudice", "ammit_pup": "un cucciolo di Ammit", "scribe": "un babbuino scriba", "scriba": "un geroglifo del babbuino", "arit": "un custode delle porte", "judge": "un giudice del Tribunale", "giudice_fiamme": "le fiamme di Abbraccia-Fiamma", "giudice_balzo": "il balzo di Spezza-Ossa", "giudice_onda": "l'onda di Spezza-Ossa", "giudice_ombra": "il Divoratore d'Ombre alle tue spalle", "giudice_raggio": "il raggio di Abbraccia-Fiamma", "trono": "un trono vuoto", "ammit_balzo": "il balzo di Ammit", "ammit_morso": "il morso di Ammit", "ammit_carica": "la carica di Ammit", "ammit_onda": "la pestata di Ammit", "ammit_spazzata": "la zampata di Ammit", "ammit_eruzione": "Ammit dall'acqua nera", "ammit_cuori": "i cuori che piovono"}
 const SHOP_ITEMS := [
 	{"kind": "heal", "title": "Acqua del Nilo", "desc": "Recuperi il %d%% della vita", "price": 20},
 	{"kind": "boon", "title": "Offerta agli dèi", "desc": "Un dio a caso ti offre un dono", "price": 40},
@@ -74,10 +81,11 @@ const BossIntro := preload("res://scripts/ui/boss_intro.gd")
 ## Nome, titolo e consiglio di ogni boss, per la presentazione; e la musica che parte con lei.
 const BOSS_INTROS := {
 	"amheh": ["AM-HEH", "Il guardiano del Lago di Fuoco", "Per il giusto il lago è acqua, per il dannato è fuoco. Resta nell'acqua", "boss_amheh", Color(1, 0.55, 0.2)],
-	"ammit": ["AMMIT", "La Divoratrice", "Divora i cuori che non superano il giudizio", "boss", Color(0.9, 0.35, 0.25)],
 	"serpent": ["IL SERPENTE DELLA PORTA", "Guardiano della quinta porta", "Ogni porta del Duat ha il suo guardiano. Attento alle statue del cobra", "boss", Color(0.5, 0.95, 0.45)],
 	"aker": ["AKER", "Il leone dell'orizzonte", "Non ha un dietro: colpiscilo sui fianchi. Dietro le pietre il raggio non passa", "boss_aker", Color(1.0, 0.7, 0.3)],
 	"shezmu": ["SHEZMU", "Il Signore del Torchio", "La mannaia torna indietro: non darle le spalle. Dopo la carica contro il muro è stordito", "guard_r3", Color(0.9, 0.25, 0.25)],
+	"tribunal": ["IL TRIBUNALE DEI TRE", "Fuoco, ossa e ombra", "Solo chi tiene la piuma di Ma'at si ferisce. Guarda la piuma, non la spada", "guard_r4", Color(0.98, 0.85, 0.45)],
+	"ammit": ["AMMIT", "La Divoratrice", "Finché la bilancia non pende dalla tua parte non la ferisci. Schiva all'ultimo, spezza i cuori", "boss_r4", Color(0.85, 0.2, 0.15)],
 	"apep": ["APOPI", "Il serpente del caos", "Le scaglie non si aprono. Fallo affondare contro un palo di Serket: legato, è tuo", "boss_r3", Color(0.7, 0.4, 1.0)],
 	"serket": ["SERKET", "Colei che fa respirare la gola", "Segui il solco nella sabbia: dove finisce, esce la coda. Sulla pietra non può scavare", "boss_serket", Color(0.4, 0.9, 0.82)],
 }
@@ -112,6 +120,8 @@ const BOSS_KIND := "amheh"            ## il boss della Prima Ora (Ammit resta pe
 
 ## Il boss della regione: Am-heh nelle acque di Wernes, Aker nel deserto di Sokar.
 func _boss_kind() -> String:
+	if Run.region >= 4:
+		return "ammit"
 	return "apep" if Run.region >= 3 else ("aker" if Run.region == 2 else BOSS_KIND)
 ## Arena di Am-heh: quattro pozze d'acqua (posizione nel pavimento, raggi dell'ellisse).
 const AMHEH_POOLS := [[Vector2(0.25, 0.36), Vector2(54, 30)], [Vector2(0.75, 0.36), Vector2(54, 30)], [Vector2(0.36, 0.8), Vector2(48, 27)], [Vector2(0.64, 0.8), Vector2(48, 27)]]
@@ -199,6 +209,7 @@ func _ready() -> void:
 	Run.new_run()
 	Run.blessing_granted.connect(_on_blessing_granted)
 	Run.weighed.connect(_on_weighed)
+	Run.heart_changed.connect(_on_heart_changed)
 	_build_vignette()
 	_build_boss_bar()
 	Fx.scale_labels($UI)
@@ -241,6 +252,8 @@ func _ready() -> void:
 		Run.region = 2
 	if OS.get_environment("DUAT_START_REGION") == "3" and Run.max_region() > 2:
 		Run.region = 3
+	if OS.get_environment("DUAT_START_REGION") == "4" and Run.max_region() > 3:
+		Run.region = 4                     # per le prove: subito la Sala delle Due Verità
 	if OS.get_environment("DUAT_START_ROOM") != "":
 		Run.room = int(OS.get_environment("DUAT_START_ROOM")) - 1     # per il controllo d'avvio
 	# la prima stanza non ha ricompensa: il primo dono è quello di Anubi
@@ -265,7 +278,16 @@ func start_room(reward: Dictionary) -> void:
 	# l'altare di Set è una deviazione: la discesa non avanza
 	if reward.get("kind", "") not in ["set", "oasis"]:
 		Run.room += 1
-		if Run.region >= 3 and Run.room == 1 and not Run.trial:
+		if Run.region >= 4 and Run.room == 1 and not Run.trial:
+			get_tree().create_timer(0.9, false).timeout.connect(func() -> void:
+				_banner(Lang.t("La Sala delle Due Verità"), Lang.t("Quarantadue giudici ti guardano. Ognuno ha una legge, e la bilancia ricorda"), Color(0.98, 0.88, 0.55), 4.5))
+			if not Meta.intros_seen.has("leggi"):
+				Meta.intros_seen.append("leggi")
+				Meta.save()
+				get_tree().create_timer(6.0, false).timeout.connect(func() -> void:
+					if Run.region >= 4 and Run.room == 1 and not finished:
+						_banner(Lang.t("Le leggi dei giudici"), Lang.t("«In ogni sala un giudice dice la sua legge. Infrangila e il tuo cuore peserà: i nemici colpiranno più forte, e Ammit ti aspetta.» — Anubi"), Color(0.98, 0.88, 0.55), 8.0))
+		elif Run.region == 3 and Run.room == 1 and not Run.trial:
 			get_tree().create_timer(0.9, false).timeout.connect(func() -> void:
 				_banner(Lang.t("Il Banco di Apopi"), Lang.t("Qui il serpente beve il fiume. L'acqua è nera, e guarda"), Color(0.7, 0.45, 1.0), 4.5))
 			if not Meta.intros_seen.has("luce_ra"):
@@ -273,7 +295,7 @@ func start_room(reward: Dictionary) -> void:
 				Meta.intros_seen.append("luce_ra")
 				Meta.save()
 				get_tree().create_timer(6.5, false).timeout.connect(func() -> void:
-					if Run.region >= 3 and Run.room == 1 and not finished:
+					if Run.region == 3 and Run.room == 1 and not finished:
 						_banner(Lang.t("La luce di Ra"), Lang.t("«Le scaglie del caos si aprono solo nella luce. Colpisci quando il fascio li tocca.» — Anubi"), Color(1.0, 0.86, 0.45), 7.0))
 	Run.nefti_room_heal = 0.0              # il tetto delle cure di Nefti vale per stanza
 	room_gen += 1
@@ -313,8 +335,11 @@ func start_room(reward: Dictionary) -> void:
 	chaos_room = false
 	room_spawned = 0
 	room_scaled = 0
-	if Run.region >= 3 and not Run.trial and not boss_room and kind not in ["guardian", "shop", "tutorial", "set", "oasis", "sphinx"] and not reward.get("calm", false):
+	Run.law = ""
+	if Run.region == 3 and not Run.trial and not boss_room and kind not in ["guardian", "shop", "tutorial", "set", "oasis", "sphinx"] and not reward.get("calm", false):
 		Run.apep_type = Run.next_apep_type()           # blocco 21: quattro tipi di stanza, ognuno con la sua regola
+	if Run.in_hall() and not boss_room and kind not in ["guardian", "shop", "tutorial", "set", "oasis", "sphinx"] and not reward.get("calm", false):
+		Run.law = Run.next_law()                       # blocco 29: la legge del giudice di questa stanza
 	ROOM = ROOM_BIG if boss_room or kind == "guardian" or kind == "sphinx" or Run.apep_type == "barca" or OS.get_environment("DUAT_BIGROOMS") != "" else ROOM_SMALL
 	var quiet: bool = reward.get("calm", false)    # blocco 14: sala tranquilla prima di boss e mini boss
 	var calm := kind == "guardian" or kind == "shop" or kind == "tutorial" or kind == "set" or kind == "oasis" or quiet or kind == "sphinx"
@@ -325,7 +350,7 @@ func start_room(reward: Dictionary) -> void:
 		Music.play("hub" if kind == "shop" or kind == "oasis" or quiet else Music.room_track())
 	var layout: Array = LAYOUTS.pick_random() if Run.room > 1 else LAYOUTS[0]
 	if boss_room:
-		layout = BOSS_LAYOUT if _boss_kind() == "ammit" else []
+		layout = []                       # (le colonne che crollavano erano dell'Ammit di prova: la Divoratrice finale combatte in una sala aperta)
 	elif kind == "shop" or kind == "tutorial" or kind == "oasis" or quiet:
 		layout = []
 	elif kind == "guardian":
@@ -348,10 +373,14 @@ func start_room(reward: Dictionary) -> void:
 		arena = "horizon"                # Sokar: la porta dell'orizzonte
 	if arena == "gate" and Run.region == 2:
 		arena = "temple"                 # Sokar: il tempio di Serket
-	if arena == "gate" and Run.region >= 3:
+	if arena == "gate" and Run.region == 3:
 		arena = "press"                  # Banco di Apopi: il torchio di Shezmu
+	if arena == "gate" and Run.region >= 4:
+		arena = "tribunal"               # Sala delle Due Verità: l'aula del Tribunale dei Tre
 	if boss_room and _boss_kind() == "apep":
 		arena = "bank"                   # il banco di sabbia dove la barca di Ra è arenata
+	if boss_room and _boss_kind() == "ammit":
+		arena = "judgment"               # l'aula del giudizio, dove aspetta Ammit
 	if kind == "oasis":
 		arena = "oasis"                  # la sosta tra le due regioni
 	if arena == "lake":
@@ -362,7 +391,9 @@ func start_room(reward: Dictionary) -> void:
 		decor.under = func(ci: CanvasItem) -> void: Arenas.paint_temple(ci, ROOM, TOP, WALL)
 	elif arena == "horizon":
 		decor.under = func(ci: CanvasItem) -> void: Arenas.paint_horizon(ci, ROOM, TOP, WALL)
-	elif arena == "oasis" and Run.region >= 3:
+	elif arena == "oasis" and Run.region >= 4:
+		decor.under = func(ci: CanvasItem) -> void: Maat.paint_rest(ci, ROOM, TOP, WALL)
+	elif arena == "oasis" and Run.region == 3:
 		decor.under = func(ci: CanvasItem) -> void: Oasis.paint_mehen(ci, ROOM, TOP, WALL)
 	elif arena == "oasis":
 		decor.under = func(ci: CanvasItem) -> void: Oasis.paint(ci, ROOM, TOP, WALL)
@@ -370,14 +401,20 @@ func start_room(reward: Dictionary) -> void:
 		decor.under = func(ci: CanvasItem) -> void: ApepArena.paint_press(ci, ROOM, TOP, WALL)
 	elif arena == "bank":
 		decor.under = func(ci: CanvasItem) -> void: ApepArena.paint_bank(ci, ROOM, TOP, WALL)
+	elif arena == "tribunal":
+		decor.under = func(ci: CanvasItem) -> void: Maat.paint_tribunal(ci, ROOM, TOP, WALL)
+	elif arena == "judgment":
+		decor.under = func(ci: CanvasItem) -> void: Maat.paint_judgment(ci, ROOM, TOP, WALL)
 	decor.arena = arena
-	decor.cave = Run.region >= 3 and not Run.trial and arena != "oasis"
+	decor.cave = Run.region == 3 and not Run.trial and arena != "oasis"
 	if decor.cave:
 		decor.cold_braziers = true
 	Run.deep_center = Arenas.deep_center(ROOM, TOP, WALL) if arena == "gate" else Vector2.ZERO
 	Run.deep_radii = Arenas.DEEP_RADII if arena == "gate" else Vector2.ZERO
 	if arena != "":
 		decor.SHADE = 0.18
+	elif Run.region >= 4 and not Run.trial:
+		decor.SHADE = 0.36                 # la Sala: calcare chiaro, ombre lunghe dai bracieri
 	elif Run.region >= 3 and not Run.trial:
 		decor.SHADE = 0.3                  # la caverna è già scura di suo: poca ombra sopra, o non si legge niente
 	elif Run.region == 2 and not Run.trial:
@@ -403,7 +440,9 @@ func start_room(reward: Dictionary) -> void:
 		_build_arena(arena, pool_spots)
 	if arena == "" and Run.region == 2 and not Run.trial:
 		decor.ambient.color = Color(1.0, 0.94, 0.82)      # luce calda di sabbia
-	if Run.region >= 3 and not Run.trial and arena != "oasis":
+	if Run.in_hall() and arena != "oasis":
+		decor.ambient.color = Color(1.0, 0.95, 0.86)      # la luce d'oro della Sala del giudizio
+	if Run.region == 3 and not Run.trial and arena != "oasis":
 		decor.ambient.color = Color(0.9, 0.86, 1.0)       # luce fredda, viola: il cuore della notte
 		# ogni tipo di stanza ha la sua luce (blocco 21)
 		decor.ambient.color = {"barca": Color(1.0, 0.92, 0.8), "pozze": Color(0.84, 0.9, 1.0), "pali": Color(0.82, 0.98, 0.94), "torchio": Color(1.0, 0.84, 0.86)}.get(Run.apep_type, decor.ambient.color)
@@ -412,8 +451,10 @@ func start_room(reward: Dictionary) -> void:
 	if kind == "sphinx":
 		trial.build_arena()
 	pillar_art = DecorScript.Pillars.new()
-	if Run.region >= 3 and not Run.trial:
-		pillar_art.modulate = Color(0.42, 0.36, 0.6)       # nel Banco le colonne sono basalto viola, non arenaria dipinta
+	if Run.region == 3 and not Run.trial:
+		pillar_art.modulate = Color(0.42, 0.36, 0.6)
+	elif Run.in_hall():
+		pillar_art.modulate = Color(1.0, 0.97, 0.9)        # le colonne della Sala: calcare bianco       # nel Banco le colonne sono basalto viola, non arenaria dipinta
 	pillar_art.list = pillars
 	pillar_art.in_water = arena == "gate"
 	pillar_art.z_index = 1                 # sopra chi passa dietro, sotto chi sta davanti (_pillar_depth)
@@ -425,6 +466,11 @@ func start_room(reward: Dictionary) -> void:
 	grates_here = 0
 	if not boss_room and not calm:
 		rooms.place_elements()
+	if Run.law != "":
+		var lw := Run.law
+		get_tree().create_timer(0.5, false).timeout.connect(func() -> void:
+			if not finished and Run.law == lw:
+				_banner(Maat.law_line(lw, 0), Maat.law_line(lw, 1) + " · " + Maat.law_line(lw, 2), Maat.LAW_COL, 4.0))
 	# in Sokar le trappole fanno parte della disposizione del deserto (room_builder.gd, _place_sokar)
 	if not boss_room and not calm and Run.region == 1 and Run.trap_depth() >= TRAPS_FROM_ROOM - Weights.rank("sabbie"):
 		rooms.place_traps()
@@ -542,6 +588,14 @@ const APEP_KINDS := {
 	"light_eater": [4, ["light_eater"], false, 1],
 	"veil": [2, ["veil"], true, 1],
 }
+## La Sala delle Due Verità (blocco 29): solo nemici suoi. Giudici (sentenza ad anello, da lontano), cuccioli
+## di Ammit (balzo), babbuini scribi (geroglifi in sequenza), custodi delle porte (parano e contrattaccano).
+const HALL_KINDS := {
+	"ammit_pup": [3, ["ammit_pup", "ammit_pup"], false, 2],
+	"arit": [4, ["arit"], false, 2],
+	"assessor": [3, ["assessor"], true, 1],
+	"scribe": [3, ["scribe"], true, 1],
+}
 const ROOM_UNIQUE := ["light_eater", "veil"]
 const UNIQUE_ROOM := {"light_eater": "barca", "veil": "pali"}   ## blocco 28: in quale tipo di stanza escono
 const SCALED_KINDS := ["sheut", "inverted"]       ## più le élite; mai più di un terzo della stanza
@@ -554,6 +608,8 @@ var room_scaled := 0
 
 ## La tabella dei nemici della regione in corso (Sokar o il Banco di Apopi).
 func _region_kinds() -> Dictionary:
+	if Run.region >= 4:
+		return HALL_KINDS
 	return APEP_KINDS if Run.region >= 3 else SOKAR_KINDS
 
 
@@ -608,8 +664,8 @@ func _make_sokar_wave(budget: int) -> Array:
 		else:
 			melee_n += units.size()
 	if out.is_empty():
-		out = ["apep_spawn", "apep_spawn"] if Run.region >= 3 else ["scorpion", "scorpion"]
-	if Run.region >= 3 and out.has("apep_spawn"):
+		out = ["apep_spawn", "apep_spawn"] if Run.region == 3 else (["ammit_pup", "ammit_pup"] if Run.region >= 4 else ["scorpion", "scorpion"])
+	if Run.region == 3 and out.has("apep_spawn"):
 		# lo sciame: sempre 5-7 serpi (poca vita, veloci)
 		var want := randi_range(5, 7)
 		var have := out.count("apep_spawn")
@@ -734,10 +790,12 @@ func _do_spawn(kind: String, pos: Vector2, marker, gen: int) -> void:
 	# dalla terza stanza alcune mummie e alcuni sacerdoti sono élite
 	var elite_w := Weights.rank("elite")
 	# Sokar: élite già dalla prima stanza e più spesso (anche guardiani, avvoltoi, sciacalli e lanciatori)
-	var elite_kinds := ["mummy", "priest"] if Run.region == 1 else ["mummy", "sokar_guard", "vulture", "jackal", "javelin", "sheut", "knifer", "apep_spawn"]
+	var elite_kinds := ["mummy", "priest"] if Run.region == 1 else ["mummy", "sokar_guard", "vulture", "jackal", "javelin", "sheut", "knifer", "apep_spawn", "ammit_pup", "arit", "assessor", "scribe"]
 	var elite_from := 3 if Run.region == 1 else 1
 	var elite_chance := minf(0.2, 0.06 + 0.02 * Run.room) if Run.region == 1 else minf(0.32, 0.14 + 0.02 * Run.room)
-	if Run.region >= 3:
+	if Run.region >= 4:
+		elite_chance = minf(0.35, 0.2 + 0.02 * Run.room)    # la Sala: élite dal 20%, fino al 35%
+	elif Run.region >= 3:
 		elite_chance = minf(0.3, 0.16 + 0.02 * Run.room)
 	if trial != null:
 		trial.adjust(e, kind, tag)
@@ -745,7 +803,7 @@ func _do_spawn(kind: String, pos: Vector2, marker, gen: int) -> void:
 		e.elite = true
 		# niente più cambio di musica per le élite: "Frozen Desert" era calmo quasi come la Sala e
 		# in battaglia sembrava la musica dell'hub. Le élite si riconoscono dal bordo d'oro.
-	if Run.region >= 3 and trial == null and not e.is_boss and not e.miniboss:
+	if Run.region == 3 and trial == null and not e.is_boss and not e.miniboss:
 		e.max_hp *= Run.APEP_HP                # più nemici, meno vita ciascuno
 		# le scaglie del caos: ombre, Capovolti ed élite, ma mai più di un terzo della stanza
 		room_spawned += 1
@@ -798,6 +856,24 @@ func _boss_intro(e: Enemy, kind: String) -> void:
 	add_child(intro)
 
 
+## Il cuore pesa o si alleggerisce (Sala delle Due Verità, blocco 29): lo si deve sentire e vedere.
+func _on_heart_changed(delta: int, why: String) -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	if delta > 0:
+		Sfx.play("hurt", 0.0, -2.0)
+		Fx.shake(3.0)
+		Fx.float_text(player.global_position + Vector2(0, -34), Lang.t("Il cuore pesa (%d)") % Run.heart, Maat.SIN)
+		Fx.burst(player.global_position + Vector2(0, -12), Maat.SIN, 16, 70.0)
+	else:
+		Sfx.play("pickup", 0.0)
+		var txt := Lang.t("Il cuore si alleggerisce (%d)") % Run.heart
+		if why == "attesa":
+			txt = Lang.t("Non hai fatto attendere: il cuore si alleggerisce (%d)") % Run.heart
+		Fx.float_text(player.global_position + Vector2(0, -34), txt, Maat.LAW_COL)
+		Fx.burst(player.global_position + Vector2(0, -12), Maat.LAW_COL, 16, 70.0)
+
+
 ## Pesatura del Cuore (Anubi, blocco 28): stanza senza colpi.
 func _on_weighed() -> void:
 	if player != null and is_instance_valid(player):
@@ -814,6 +890,16 @@ func _on_enemy_killed(e: Enemy) -> void:
 		if e.is_boss and _bosses_alive() == 0:
 			_boss_defeated.call_deferred()
 		return
+	if e.is_in_group("judges"):
+		# il Tribunale: cade quando cadono tutti e tre (la barra è unica)
+		var left := 0
+		for b in boss_group:
+			if is_instance_valid(b) and not b.dead:
+				left += 1
+				boss = b
+		if left > 0:
+			return
+		e = boss if boss != null else e
 	if e == boss and e.miniboss:
 		guardian_down = true              # i rinforzi ancora in arrivo non compaiono più
 		boss_bar.visible = false
@@ -896,6 +982,11 @@ func _room_cleared() -> void:
 	if cleared:
 		return
 	cleared = true
+	var hall_law := Maat.laws_of(get_tree())
+	if hall_law != null:
+		hall_law.finish()                  # la legge della stanza: il conto del cuore (blocco 29)
+		for soul in get_tree().get_nodes_in_group("innocents"):
+			soul.call("depart")             # le anime innocenti se ne vanno in pace
 	Run.room_done()                     # sfide "di fila", Scettro Was, livelli dell'amuleto
 	Run.room_cleared()                  # le maledizioni di Set contano le stanze ripulite
 	_maybe_serdab()
@@ -915,7 +1006,13 @@ func _room_cleared() -> void:
 		var tear_txt := ""
 		var fallen := ""
 		var fallen_col := Color(0.6, 1, 0.5)
-		if Run.region >= 3:
+		if Run.region >= 4:
+			Meta.tribunal_wins += 1
+			Restorations.gain(randi_range(8, 9), player.global_position)
+			tear_txt = Lang.t("I troni sono vuoti. Oltre, la bilancia")
+			fallen = Lang.t("Il Tribunale è sciolto")
+			fallen_col = Maat.LAW_COL
+		elif Run.region >= 3:
 			Meta.shezmu_wins += 1
 			Restorations.gain(randi_range(6, 7), player.global_position)
 			tear_txt = Lang.t("Il torchio è fermo. Il banco di sabbia è vicino")
@@ -1192,7 +1289,14 @@ func _next_region() -> void:
 	var p := Rebirth.RegionPassage.new()
 	p.title = Lang.t("La quarta ora")
 	p.sub = Lang.t("La terra di Sokar")
-	if Run.region >= 3:
+	if Run.region >= 4:
+		# l'ultima sosta: il Lago dei Giusti, poi Mahaf ti lascia alla soglia della Sala (l'ultima volta)
+		if not Meta.hall_seen:
+			Meta.hall_seen = true
+			Meta.save()
+		p.title = Lang.t("La dodicesima ora")
+		p.sub = Lang.t("Il Lago dei Giusti")
+	elif Run.region >= 3:
 		# come tra Wernes e Sokar: prima una sosta (la Grotta di Mehen, sesta ora), poi Mahaf ti porta al Banco
 		if not Meta.apep_seen:
 			Meta.apep_seen = true
@@ -2141,9 +2245,9 @@ func _on_player_died() -> void:
 	finished = true
 	can_leave = false
 	Run.clear_descent()
-	var where := (Lang.t("Apopi, il serpente del caos") if Run.region >= 3 else (Lang.t("Aker, il leone dell'orizzonte") if Run.region == 2 else Lang.t("Am-heh, il Divoratore di Milioni"))) if Run.room > Run.ROOMS_PER_RUN else Lang.t("stanza %d di %d, piano %d") % [Run.room, Run.ROOMS_PER_RUN, Run.depth()]
+	var where := (Lang.t("Ammit, la Divoratrice") if Run.region >= 4 else (Lang.t("Apopi, il serpente del caos") if Run.region >= 3 else (Lang.t("Aker, il leone dell'orizzonte") if Run.region == 2 else Lang.t("Am-heh, il Divoratore di Milioni")))) if Run.room > Run.ROOMS_PER_RUN else Lang.t("stanza %d di %d, piano %d") % [Run.room, Run.ROOMS_PER_RUN, Run.depth()]
 	if current_reward.get("kind", "") == "guardian":
-		where = Lang.t("il Serpente della Porta") if Run.region == 1 else (Lang.t("Serket, la dea scorpione") if Run.region == 2 else Lang.t("Shezmu, il Signore del Torchio"))
+		where = Lang.t("il Serpente della Porta") if Run.region == 1 else (Lang.t("Serket, la dea scorpione") if Run.region == 2 else (Lang.t("Shezmu, il Signore del Torchio") if Run.region == 3 else Lang.t("il Tribunale dei Tre")))
 		if Run.region == 1:
 			Meta.serpent_streak += 1         # dopo 3 di fila Anubi offre la Piuma di Ma'at
 	Meta.last_end = "ammit" if Run.room > Run.ROOMS_PER_RUN else "room"   # "ammit" = morto contro il boss della regione (nome storico nel salvataggio)
@@ -2271,7 +2375,10 @@ func _start_boss() -> void:
 	# silenzio finché il boss non si presenta: la musica parte con lui (_boss_intro)
 	Music.stop()
 	boss_fill.color = Color(0.85, 0.2, 0.15)
-	if _boss_kind() == "apep":
+	if _boss_kind() == "ammit":
+		boss_name.text = Lang.t("AMMIT, LA DIVORATRICE")
+		boss_fill.color = Color(0.75, 0.15, 0.12)
+	elif _boss_kind() == "apep":
 		boss_name.text = Lang.t("APOPI, IL SERPENTE DEL CAOS")
 		boss_fill.color = Color(0.62, 0.3, 0.9)
 	elif _boss_kind() == "aker":
@@ -2290,6 +2397,8 @@ func _start_boss() -> void:
 		at = Vector2(ROOM.size.x / 2.0, (TOP + ROOM.size.y - WALL) / 2.0 - 30.0)   # sulla strada del sole
 	if _boss_kind() == "apep":
 		at = Vector2(ROOM.size.x / 2.0, TOP + 70.0)
+	if _boss_kind() == "ammit":
+		at = Vector2(ROOM.size.x / 2.0, (TOP + ROOM.size.y - WALL) / 2.0 - 40.0)    # sorge dal pozzo al centro
 	_spawn_after(_boss_kind(), at, 1.6)
 
 
@@ -2353,10 +2462,52 @@ func _build_arena(arena: String, pool_spots: Array) -> void:
 		world.add_child(bars)
 
 
+## Il Tribunale dei Tre (blocco 29): tre giudici sui loro troni, una sola barra, la piuma di Ma'at
+## (scripts/tribunal.gd). Compaiono dopo un attimo, come gli altri guardiani.
+func _start_tribunal() -> void:
+	spawning += 1
+	var gen := room_gen
+	get_tree().create_timer(1.4, false).timeout.connect(func() -> void:
+		spawning -= 1
+		if gen != room_gen or finished:
+			return
+		var court := Tribunal.new()
+		world.add_child(court)
+		var list: Array = []
+		var seats: Array = []
+		boss_group = []
+		boss_full = 0.0
+		for i in range(3):
+			var seat := Maat.tribunal_seat(ROOM, TOP, WALL, i)
+			seats.append(seat)
+			var j: Enemy = ENEMIES["judge"].instantiate()
+			j.who = i
+			j.position = seat + Vector2(0, 46)
+			world.add_child(j)
+			Fx.burst(j.position + Vector2(0, -16), Maat.LAW_COL, 20, 90.0)
+			alive += 1
+			j.killed.connect(_on_enemy_killed)
+			j.summon.connect(_on_boss_summon)
+			list.append(j)
+			boss_group.append(j)
+			boss_full += j.max_hp
+		boss = list[0]
+		court.setup(list, seats)
+		_boss_intro(list[1], "tribunal"))
+
+
 ## Stanza 5: il Serpente della Porta.
 func _start_guardian() -> void:
 	Diag.record("guardiano")
 	Music.stop()
+	if Run.region >= 4:
+		# Sala delle Due Verità: il Tribunale dei Tre (tre giudici, una sola barra)
+		boss_name.text = Lang.t("IL TRIBUNALE DEI TRE")
+		boss_fill.color = Color(0.95, 0.8, 0.4)
+		boss_bar.visible = true
+		boss_fill.size.x = boss_bar.size.x
+		_start_tribunal()
+		return
 	if Run.region >= 3:
 		# Banco di Apopi: Shezmu nel suo torchio
 		boss_name.text = Lang.t("SHEZMU, IL SIGNORE DEL TORCHIO")
@@ -2454,8 +2605,9 @@ func _start_oasis() -> void:
 	rooms.solid(Rect2(pc - Vector2(Oasis.POOL_RADII.x, Oasis.POOL_RADII.y * 0.8), Vector2(Oasis.POOL_RADII.x * 2.0, Oasis.POOL_RADII.y * 1.6)))
 	var spring := Oasis.Spring.new()
 	spring.position = pc
-	var grotto := Run.region >= 3
-	spring.title = Lang.t("L'acqua di Nun") if grotto else Lang.t("La fonte della quarta ora")
+	var grotto := Run.region == 3
+	var lake := Run.region >= 4
+	spring.title = Lang.t("L'acqua di Nun") if grotto else (Lang.t("L'acqua dei Giusti") if lake else Lang.t("La fonte della quarta ora"))
 	spring.desc = Lang.t("recuperi il 25% della vita (una volta sola)")
 	world.add_child(spring)
 	oasis_nodes.append(spring)
@@ -2475,7 +2627,8 @@ func _start_oasis() -> void:
 	var statue := Oasis.Statue.new()
 	statue.position = Vector2(ROOM.size.x * 0.5 + 118.0, TOP + 66.0)
 	statue.mehen = grotto
-	statue.title = Lang.t("Mehen, l'Avvolgente") if grotto else Lang.t("La statua di Sokar")
+	statue.maat = lake
+	statue.title = Lang.t("Mehen, l'Avvolgente") if grotto else (Lang.t("Ma'at, la Giusta") if lake else Lang.t("La statua di Sokar"))
 	statue.desc = Lang.t("ascolta")
 	world.add_child(statue)
 	rooms.solid(Rect2(statue.position + Vector2(-17, -4), Vector2(34, 14)))
@@ -2490,7 +2643,10 @@ func _start_oasis() -> void:
 		oasis_nodes.append(barque)
 	_start_shop(true)
 	oasis_mahaf_talked = false
-	if grotto:
+	if lake:
+		Music.play("rest_r4")
+		_banner(Lang.t("Il Lago dei Giusti"), Lang.t("L'acqua arde, ma brucia solo i colpevoli. Riposa: oltre c'è la bilancia"), Color(0.98, 0.8, 0.45), 3.5)
+	elif grotto:
 		_banner(Lang.t("La Grotta di Mehen"), Lang.t("Il serpente buono veglia. Riposa: oltre c'è quello che non lo è"), Color(0.95, 0.8, 0.45), 3.5)
 	else:
 		_banner(Lang.t("L'Oasi della quarta ora"), Lang.t("Qui la notte è breve. Riposa, poi Mahaf ti porterà nella sabbia"), Color(0.7, 0.85, 1.0), 3.0)
@@ -2503,7 +2659,9 @@ func _use_oasis(o: Node2D) -> void:
 		player.heal(roundf(Run.max_hp * 0.25))
 		Fx.burst(o.global_position + Vector2(0, -10), Color(0.6, 0.9, 1.0), 40, 140.0)
 		Sfx.play("pickup", 0.0)
-		if Run.region >= 3:
+		if Run.region >= 4:
+			_banner(Lang.t("L'acqua dei Giusti"), Lang.t("Arde senza bruciarti. Forse il tuo cuore non è così pesante"), Color(1.0, 0.75, 0.4))
+		elif Run.region >= 3:
 			_banner(Lang.t("L'acqua di Nun"), Lang.t("L'acqua di prima del mondo: non ha sapore, ma ti rimette in piedi"), Color(0.6, 0.85, 0.95))
 		else:
 			_banner(Lang.t("La fonte della quarta ora"), Lang.t("L'acqua ricorda il Nilo: ti rende un poco di ciò che hai perduto"), Color(0.6, 0.85, 0.95))
@@ -2511,6 +2669,19 @@ func _use_oasis(o: Node2D) -> void:
 		_show_amulet_altar(o)
 	elif o is Oasis.Barque:
 		_open_swap(o)
+	elif Run.region >= 4:
+		# Ma'at spiega le leggi e Ammit: in ordine, poi a caso
+		var said4 := false
+		for i in range(Oasis.MAAT_LINES.size()):
+			var mid4 := "maat_%d" % i
+			if not Meta.dialogue_seen.has(mid4):
+				Meta.dialogue_seen.append(mid4)
+				Meta.save()
+				_banner(Lang.t("Ma'at"), Lang.t(Oasis.MAAT_LINES[i]), Color(0.98, 0.88, 0.55), 6.5)
+				said4 = true
+				break
+		if not said4:
+			_banner(Lang.t("Ma'at"), Lang.t(Oasis.MAAT_LINES.pick_random()), Color(0.98, 0.88, 0.55), 6.5)
 	elif Run.region >= 3:
 		# Mehen spiega Apopi: i suoi consigli in ordine, uno per visita, poi a caso
 		var said := false
@@ -2530,6 +2701,14 @@ func _use_oasis(o: Node2D) -> void:
 
 ## Mahaf nell'Oasi: la prima battuta sul viaggio che non hai ancora sentito, poi a caso.
 func _oasis_mahaf_line() -> String:
+	if Run.region >= 4:
+		for i in range(Oasis.MAHAF_LINES_3.size()):
+			var id3 := "mahaf_giusti_%d" % i
+			if not Meta.dialogue_seen.has(id3):
+				Meta.dialogue_seen.append(id3)
+				Meta.save()
+				return Lang.t(Oasis.MAHAF_LINES_3[i])
+		return Lang.t(Oasis.MAHAF_LINES_3.pick_random())
 	if Run.region >= 3:
 		for i in range(Oasis.MAHAF_LINES_2.size()):
 			var id2 := "mahaf_mehen_%d" % i
@@ -2957,6 +3136,9 @@ func _boss_defeated() -> void:
 	if _boss_kind() == "apep":
 		await _apep_defeated()
 		return
+	if _boss_kind() == "ammit":
+		await _ammit_defeated()
+		return
 	Meta.ammit_wins += 1
 	Challenges.on_amheh_beaten()
 	var lesson := Run.scribe_lesson()      # Lezione dello Scriba: dopo un boss
@@ -3059,6 +3241,42 @@ func _apep_defeated() -> void:
 	Fx.shake(14.0)
 	_banner(Lang.t("Apopi è legato"), Lang.t("Non muore: nessuno può ucciderlo. Ma stanotte la barca passa"), Color(0.75, 0.5, 1.0), 3.4)
 	await get_tree().create_timer(4.0).timeout
+	if Run.region < Run.max_region():
+		# blocco 29: resta una porta, la Sala delle Due Verità
+		cleared = true
+		_add_door("n", {"kind": "region"})
+		return
+	_victory()
+
+
+## Ammit è caduta (blocco 29): il finale. La bilancia si ferma in pari, il cuore è più leggero della piuma,
+## e per la prima volta il sole sorge all'orizzonte (akhet).
+func _ammit_defeated() -> void:
+	Meta.devourer_wins += 1
+	Restorations.gain(randi_range(16, 18), player.global_position)
+	var win_secs := int((Time.get_ticks_msec() - Run.start_msec) / 1000.0)
+	if Meta.best_time < 0 or win_secs < Meta.best_time:
+		Meta.best_time = win_secs
+	ammit_tears = Meta.claim_boss("ammit", 4)
+	if Weights.unlocked() and not Meta.feather and Weights.total() > Meta.best_weight:
+		Meta.best_weight = Weights.total()
+	Meta.save()
+	Fx.shake(16.0)
+	_banner(Lang.t("Ammit è caduta"), Lang.t("La bilancia si ferma in pari. Il cuore è più leggero della piuma"), Maat.LAW_COL, 3.6)
+	await get_tree().create_timer(3.8).timeout
+	var sunrise := ColorRect.new()
+	sunrise.color = Color(1.0, 0.78, 0.4, 0.0)
+	sunrise.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sunrise.size = get_viewport().get_visible_rect().size
+	sunrise.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$UI.add_child(sunrise)
+	var tw := create_tween()
+	tw.tween_property(sunrise, "color:a", 0.55, 2.4)
+	_banner(Lang.t("Il sole sorge"), Lang.t("Per la prima volta dalla morte del re, la barca di Ra esce dalla notte"), Color(1.0, 0.85, 0.45), 4.5)
+	await get_tree().create_timer(4.6).timeout
+	tw = create_tween()
+	tw.tween_property(sunrise, "color:a", 0.0, 1.2)
+	tw.tween_callback(sunrise.queue_free)
 	_victory()
 
 
@@ -3178,7 +3396,9 @@ func _victory() -> void:
 	# i nuovi poteri arrivano con la prima vittoria su Am-heh: dopo Aker non si ripetono
 	var extra := Lang.t("\nNuovi poteri: il Sekhem e la Forma Divina (Q / LT), e un posto in più nel Libro dei Morti") if Meta.ammit_wins == 1 and Run.region == 1 else ""
 	var ric := Lore.ricordo_for(Meta.aker_wins, "aker") if Run.region == 2 else Lore.ricordo_for(Meta.ammit_wins)
-	if Run.region >= 3:
+	if Run.region >= 4:
+		ric = Lore.ricordo_for(Meta.devourer_wins, "ammit")
+	elif Run.region >= 3:
 		ric = Lore.ricordo_for(Meta.apep_wins, "apep")
 	if ric != "":
 		extra += Lang.t("\nUn ricordo è riaffiorato: «%s». Lo trovi nei Papiri di Thoth") % ric
@@ -3195,7 +3415,9 @@ func _victory() -> void:
 	var head := Lang.t("Hai sconfitto Am-heh!\nLa Prima Ora è superata. Le altre ore della notte ti attendono.")
 	if Run.region == 2:
 		head = Lang.t("Hai sconfitto Aker!\nIeri e Domani sono caduti, ma il sole non è sorto. La notte continua.")
-	if Run.region >= 3:
+	if Run.region >= 4:
+		head = Lang.t("Hai vinto il giudizio!") + "\n" + Lang.t("Ammit è caduta e il sole è sorto. Il tuo nome è tornato: sei Akhet, e la notte è finita.")
+	elif Run.region >= 3:
 		head = Lang.t("Hai respinto Apopi!") + "\n" + Lang.t("Il serpente è legato fino alla prossima notte. Resta una sola porta: la Sala delle Due Verità.")
 	message.text = Lang.t("%s%s\n\n%s\n\nPremi R (o Start, o tocca lo schermo) per tornare alla Sala del Giudizio") % [head, extra, _end_run_summary()]
 	# blocco 26c: un velo scuro dietro la scritta (l'HUD si spegne in hud_bars.gd): prima le gemme dei
@@ -3211,6 +3433,8 @@ func _victory() -> void:
 
 ## Il boss della regione appena vinta (per le Lacrime).
 func _victory_boss() -> String:
+	if Run.region >= 4:
+		return "ammit"
 	if Run.region >= 3:
 		return "apep"
 	return "aker" if Run.region == 2 else BOSS_KIND
@@ -3276,7 +3500,7 @@ func _process(_delta: float) -> void:
 	var sek := Lang.t("PRONTO (Q / LT)") if Run.sekhem_ready() else "%d%%" % int(Run.sekhem)
 	if player.divine_t > 0.0:
 		sek = Lang.t("FORMA DIVINA %.1fs") % player.divine_t
-	var room_txt := (Lang.t("Ammit · colonne: %d") % pillars.size() if _boss_kind() == "ammit" else (Lang.t("Aker") if _boss_kind() == "aker" else (Lang.t("Apopi") if _boss_kind() == "apep" else Lang.t("Am-heh")))) if Run.room > Run.ROOMS_PER_RUN else Lang.t("Stanza %d/%d") % [Run.room, Run.ROOMS_PER_RUN]
+	var room_txt := (Lang.t("Ammit") if _boss_kind() == "ammit" else (Lang.t("Aker") if _boss_kind() == "aker" else (Lang.t("Apopi") if _boss_kind() == "apep" else Lang.t("Am-heh")))) if Run.room > Run.ROOMS_PER_RUN else Lang.t("Stanza %d/%d") % [Run.room, Run.ROOMS_PER_RUN]
 	if Run.max_region() > 1 and Run.room <= Run.ROOMS_PER_RUN:
 		room_txt = Run.region_name() + " · " + room_txt
 	if trial != null:
@@ -3291,7 +3515,7 @@ func _process(_delta: float) -> void:
 	hud_sek = sek
 	if Meta.feather:
 		hud.text = Lang.t("Piuma di Ma'at: -%d%% danni") % int(round(Run.feather_guard() * 100.0))
-	if boss_group.size() > 1 or (boss != null and is_instance_valid(boss) and boss.is_boss and boss_full > 0.0):
+	if boss_group.size() > 1 or (boss != null and is_instance_valid(boss) and (boss.is_boss or boss.miniboss) and boss_full > 0.0):
 		# una barra sola per tutto lo scontro (Aker: le due fasi, poi Ieri + Domani insieme)
 		var sum := 0.0
 		for b in boss_group:
@@ -3459,7 +3683,8 @@ func paint_floor(ci: CanvasItem) -> void:
 	var sokar := Run.region == 2 and not set_altar and not Run.trial
 	# Sokar ha la sua faccia (revisione del 12/11): non più le lastre di Wernes con un po' di sabbia sopra,
 	# ma un deserto chiaro che ha invaso la tomba, con isole di lastre che affiorano e le onde del vento
-	var apep := Run.region >= 3 and not set_altar and not Run.trial
+	var apep := Run.region == 3 and not set_altar and not Run.trial
+	var hall := Run.region >= 4 and not set_altar and not Run.trial
 	ci.draw_rect(floor_r, Color(0.74, 0.6, 0.38) if sokar else Color(0.22, 0.15, 0.09))
 	var base := Color(0.55, 0.24, 0.15) if set_altar else (Color(0.6, 0.48, 0.3) if sokar else Color(0.53, 0.4, 0.25))
 	var y := TOP
@@ -3467,7 +3692,9 @@ func paint_floor(ci: CanvasItem) -> void:
 	if apep:
 		ApepArena.paint_cave_floor(ci, floor_r, Run.room)       # la caverna: niente lastre
 		ApepArena.paint_room_type(ci, floor_r, Run.apep_type)   # e il segno del suo tipo di stanza
-	while y < r.end.y - WALL and not apep:
+	if hall:
+		Maat.paint_hall_floor(ci, floor_r, Run.room)            # la Sala: calcare, basalto e la corsia delle due verità
+	while y < r.end.y - WALL and not apep and not hall:
 		var x := r.position.x + WALL - (16.0 if row % 2 == 1 else 0.0)        # lastre sfalsate, come i muri veri
 		while x < r.end.x - WALL:
 			var x0 := maxf(x, WALL)
@@ -3531,16 +3758,23 @@ func paint_floor(ci: CanvasItem) -> void:
 			wy += rng.randf_range(15.0, 24.0)
 			wrow += 1
 	var dark := Color(0.27, 0.19, 0.11) if sokar else Color(0.19, 0.13, 0.08)
-	if Run.region >= 3 and not Run.trial:
+	if Run.region == 3 and not Run.trial:
 		dark = Color(0.08, 0.06, 0.11)
+	elif Run.in_hall():
+		dark = Color(0.17, 0.14, 0.12)
+	var band := Color(0.62, 0.47, 0.28) if sokar else (Color(0.24, 0.18, 0.3) if Run.region == 3 and not Run.trial else Color(0.46, 0.33, 0.2))
+	if Run.in_hall():
+		band = Color(0.7, 0.64, 0.52)               # la Sala: pareti di calcare
 	ci.draw_rect(Rect2(r.position.x, r.position.y, r.size.x, WALL), dark)
-	ci.draw_rect(Rect2(r.position.x, r.position.y + WALL, r.size.x, WALL), Color(0.62, 0.47, 0.28) if sokar else (Color(0.24, 0.18, 0.3) if Run.region >= 3 and not Run.trial else Color(0.46, 0.33, 0.2)))
+	ci.draw_rect(Rect2(r.position.x, r.position.y + WALL, r.size.x, WALL), band)
 	var i := 0
 	var fx := r.position.x
 	while fx < r.end.x:
 		var fa := Color(0.25, 0.66, 0.6)
 		if sokar:
 			fa = Color(0.72, 0.26, 0.16)              # il fregio di Sokar: ocra rossa e oro, non il turchese dell'acqua
+		elif Run.in_hall():
+			fa = Color(0.78, 0.18, 0.14)              # il fregio della Sala: il rosso del cuore e l'oro della piuma
 		elif Run.region >= 3 and not Run.trial:
 			fa = Color(0.5, 0.2, 0.7)                 # il fregio del Banco: viola del caos e oro
 		ci.draw_rect(Rect2(fx, r.position.y + WALL + 12, 16, 6), fa if i % 2 == 0 else Color(0.91, 0.69, 0.29))

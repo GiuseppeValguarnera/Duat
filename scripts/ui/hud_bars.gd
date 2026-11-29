@@ -190,6 +190,7 @@ func _draw() -> void:
 	_room_pips(Vector2(o.x + 8.0 * u, o.y + ph + 6.0 * u), pw - 16.0 * u, u)
 	_boon_row(o + Vector2(2.0 * u, ph + 13.0 * u), u)
 	_ra_light(o + Vector2(7.0 * u, ph + (32.0 if Run.boons.size() + Run.blessings.size() > 0 else 19.0) * u), u, font)
+	Maat.draw_hud(self, o + Vector2(7.0 * u, ph + (32.0 if Run.boons.size() + Run.blessings.size() > 0 else 19.0) * u), u, font, get_tree())   # la bilancia del cuore (Sala, blocco 29)
 	_boss_bar(u, font, title)
 	_streak(o + Vector2(pw + 10.0 * u, 50.0 * u), u, title)
 	# Occhio di Horus

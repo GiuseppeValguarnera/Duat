@@ -67,7 +67,7 @@ func _ricochet() -> bool:
 	var best = null
 	var best_d := reach
 	for e in get_tree().get_nodes_in_group("enemies"):
-		if e.dead or hit.has(e):
+		if e.dead or hit.has(e) or e.get("innocent") == true:
 			continue
 		var d := global_position.distance_to(e.global_position + Vector2(0, -6))
 		if d >= best_d:

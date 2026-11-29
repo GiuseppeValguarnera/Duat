@@ -184,6 +184,15 @@
 - correzioni: colonne e profondità, coccodrilli sotto il pavimento, mira automatica sul telefono,
   "Esci" sul web, musica dei guardiani, Scettro Was più chiaro
 
+## Blocco 29 (29/11/2026) – La Sala delle Due Verità
+- La quarta regione, il finale: dopo Apopi si va al Lago dei Giusti (Ma'at e l'addio di Mahaf) e poi nella Sala.
+- In ogni stanza un giudice pronuncia una legge; infrangerla appesantisce il cuore (bilancia nell'HUD) e i nemici colpiscono più forte.
+- Nemici nuovi: Assessore, Cucciolo di Ammit, Babbuino scriba, Custode delle porte, e le anime innocenti da non toccare.
+- Guardiano: il Tribunale dei Tre, si ferisce solo chi tiene la piuma di Ma'at.
+- Boss finale: Ammit in quattro fasi (la Pesatura, la Fame, le Due Verità, il Nome). Se vinci, il sole sorge.
+- L'ultimo ricordo e le parole di Anubi: chi sei davvero.
+- Cinque brani nuovi di Kevin MacLeod (CC BY 4.0).
+
 ## Blocco 28 C (29/11/2026)
 - Lancia rifatta: affondi in linea che trapassano la fila (la punta fa di più e respinge), turbine come terzo colpo, lancia lanciata che si richiama tenendo premuto attacco.
 - Anubi ha 13 doni e a ogni discesa ne offre tre diversi da quelli della volta prima (nuovi: Banchetto Funebre, Terrore della Necropoli, Cuore di Granito, Sudario).

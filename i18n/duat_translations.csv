@@ -17,8 +17,22 @@ Marea di fuoco,Marea di fuoco,Tide of fire
 ESAUSTO,ESAUSTO,EXHAUSTED
 ANELLO DI FUOCO,ANELLO DI FUOCO,RING OF FIRE
 L'acqua evapora,L'acqua evapora,The water evaporates
-Ruggito del Giudizio,Ruggito del Giudizio,Roar of Judgement
-STORDITA,STORDITA,STUNNED
+SI RIALZA,SI RIALZA,SHE RISES
+SCHIVATA PERFETTA,SCHIVATA PERFETTA,PERFECT DODGE
+La bilancia pende,La bilancia pende,The scale tips
+Per un attimo il suo cuore pesa più del tuo: colpisci!,Per un attimo il suo cuore pesa più del tuo: colpisci!,For a moment her heart weighs more than yours: strike!
+DIVORA,DIVORA,DEVOURS
+La Fame,La Fame,The Hunger
+L'acqua nera sale. Non lasciarle i suoi cuccioli,L'acqua nera sale. Non lasciarle i suoi cuccioli,The black water rises. Don't leave her cubs to her
+Le Due Verità,Le Due Verità,The Two Truths
+Una è vera e una è menzogna. La menzogna non ha ombra,Una è vera e una è menzogna. La menzogna non ha ombra,One is true and one is a lie. The lie casts no shadow
+Il Nome,Il Nome,The Name
+Vuole il tuo cuore. Resisti finché la piuma non si riempie,Vuole il tuo cuore. Resisti finché la piuma non si riempie,She wants your heart. Endure until the feather is full
+In ginocchio,In ginocchio,On her knees
+La piuma è piena. Ora!,La piuma è piena. Ora!,The feather is full. Now!
+MENZOGNA,MENZOGNA,LIE
+RIPRENDE UN CUORE,RIPRENDE UN CUORE,TAKES BACK A HEART
+CUORE SPEZZATO,CUORE SPEZZATO,HEART BROKEN
 Nodo di Iside,Nodo di Iside,Knot of Isis
 "Le trappole (spuntoni, grate di fuoco, olio in fiamme, statue dell'ureo) ti fanno il %d%% di danni in meno.","Le trappole (spuntoni, grate di fuoco, olio in fiamme, statue dell'ureo) ti fanno il %d%% di danni in meno.","Traps (spikes, fire grates, burning oil, uraeus statues) deal %d%% less damage to you."
 "Il tyet, il nodo della veste di Iside, era fatto di diaspro rosso: si legava al collo della mummia perché «il sangue di Iside» la proteggesse.","Il tyet, il nodo della veste di Iside, era fatto di diaspro rosso: si legava al collo della mummia perché «il sangue di Iside» la proteggesse.","The tyet, the knot of Isis's robe, was carved from red jasper and tied around the mummy's neck so that ""the blood of Isis"" would protect it."
@@ -57,6 +71,8 @@ INCANTATO,INCANTATO,CHARMED
 SOLO LA CORDA LO FERISCE,SOLO LA CORDA LO FERISCE,ONLY THE ROPE HURTS HIM
 SCAGLIE,SCAGLIE,SCALES
 PALO SPEZZATO,PALO SPEZZATO,STAKE BROKEN
+GUARDIA SPEZZATA,GUARDIA SPEZZATA,GUARD BROKEN
+PARATO,PARATO,BLOCKED
 Sciame di scarabei,Sciame di scarabei,Swarm of scarabs
 Due mummie,Due mummie,Two mummies
 Un sacerdote,Un sacerdote,A priest
@@ -152,7 +168,6 @@ Via tutti i nemici,Via tutti i nemici,Remove all enemies
 colpo,colpo,hit
 combo,combo,combo
 al sec.,al sec.,per sec.
-PARATO,PARATO,BLOCKED
 CRITICO,CRITICO,CRITICAL
 GIUDIZIO,GIUDIZIO,JUDGEMENT
 Ra,Ra,Ra
@@ -920,6 +935,30 @@ Shezmu spreme i dannati che lasci vivere. Abbattili prima che diventino il suo v
 "Le piastre del torchio diventano rosse prima di scendere. Il rosso, laggiù, è una cortesia.","Le piastre del torchio diventano rosse prima di scendere. Il rosso, laggiù, è una cortesia.","The plates of the press turn red before they come down. Down there, red is a courtesy."
 "Apopi è legato, e la barca di Ra è tornata a galla. Per una notte, Scriba, l'ordine ha vinto.","Apopi è legato, e la barca di Ra è tornata a galla. Per una notte, Scriba, l'ordine ha vinto.","Apep is bound, and the barque of Ra floats again. For one night, Scribe, order has won."
 Hai attraversato il cuore della notte. Resta una porta sola. La conosci: ci passi davanti ogni volta che torni.,Hai attraversato il cuore della notte. Resta una porta sola. La conosci: ci passi davanti ogni volta che torni.,You crossed the heart of the night. Only one door remains. You know it: you walk past it every time you return.
+"La Sala ti ha guardato entrare, e ti ha visto cadere. Quarantadue giudici, e nessuno ha distolto lo sguardo.","La Sala ti ha guardato entrare, e ti ha visto cadere. Quarantadue giudici, e nessuno ha distolto lo sguardo.","The Hall watched you enter, and saw you fall. Forty-two judges, and not one looked away."
+Piano {piano}. Ogni giudice ha una legge. Ascoltala prima di sguainare l'arma: è scritta sulla porta.,Piano {piano}. Ogni giudice ha una legge. Ascoltala prima di sguainare l'arma: è scritta sulla porta.,Floor {piano}. Every judge has a law. Listen to it before you draw your weapon: it is written on the door.
+"Sei arrivato alla mia bilancia, Scriba. Non pensavo di vederti così presto. Né così spesso.","Sei arrivato alla mia bilancia, Scriba. Non pensavo di vederti così presto. Né così spesso.","You have reached my scale, Scribe. I did not expect to see you so soon. Nor so often."
+"Piano {piano}. Il cuore pesante rende i colpi più duri. Due sale senza colpa, e la bilancia dimentica.","Piano {piano}. Il cuore pesante rende i colpi più duri. Due sale senza colpa, e la bilancia dimentica.","Floor {piano}. A heavy heart makes the blows harder. Two halls without guilt, and the scale forgets."
+"Il custode delle porte para chi lo guarda negli occhi. Giragli attorno, o spezzagli la guardia.","Il custode delle porte para chi lo guarda negli occhi. Giragli attorno, o spezzagli la guardia.","The gatekeeper parries whoever looks him in the eye. Circle around him, or break his guard."
+"Piano {piano}. Il babbuino scrive in ordine, e in ordine esplode. Leggi le tacche come leggeresti un papiro.","Piano {piano}. Il babbuino scrive in ordine, e in ordine esplode. Leggi le tacche come leggeresti un papiro.","Floor {piano}. The baboon writes in order, and in order it explodes. Read the notches as you would read a papyrus."
+Chi è dentro l'anello del giudice deve attraversarlo. Non fuggire: passa.,Chi è dentro l'anello del giudice deve attraversarlo. Non fuggire: passa.,Whoever is inside the judge's ring must cross it. Don't flee: pass through.
+"Piano {piano}. Così vicino alla bilancia. Lei ti ha sentito, Scriba. Ha fame da prima che tu nascessi.","Piano {piano}. Così vicino alla bilancia. Lei ti ha sentito, Scriba. Ha fame da prima che tu nascessi.","Floor {piano}. So close to the scale. She heard you, Scribe. She has been hungry since before you were born."
+Le leggi non si stancano. Tu sì. Per questo i giudici vincono quasi sempre.,Le leggi non si stancano. Tu sì. Per questo i giudici vincono quasi sempre.,The laws never tire. You do. That is why the judges almost always win.
+"Piano {piano}. Un'anima innocente non ti ha fatto nulla. Ricordalo, quando colpisci alla cieca.","Piano {piano}. Un'anima innocente non ti ha fatto nulla. Ricordalo, quando colpisci alla cieca.",Floor {piano}. An innocent soul did nothing to you. Remember that when you strike blindly.
+"Il Tribunale dei Tre non ha fretta. Ha giudicato re e dèi minori, e tutti hanno aspettato il loro turno.","Il Tribunale dei Tre non ha fretta. Ha giudicato re e dèi minori, e tutti hanno aspettato il loro turno.","The Tribunal of Three is in no hurry. It has judged kings and lesser gods, and all of them waited their turn."
+"Solo chi tiene la piuma sanguina. Hai colpito la pietra, Scriba, mentre il fuoco ti guardava.","Solo chi tiene la piuma sanguina. Hai colpito la pietra, Scriba, mentre il fuoco ti guardava.","Only the one holding the feather bleeds. You struck stone, Scribe, while the fire watched you."
+"Piano {piano}. Scegli chi abbattere per primo: il suo trono resterà, e la sua legge con lui.","Piano {piano}. Scegli chi abbattere per primo: il suo trono resterà, e la sua legge con lui.","Floor {piano}. Choose who to bring down first: his throne will remain, and his law with it."
+L'ultimo giudice le conosce tutte. Lascia per ultimo quello che temi di meno.,L'ultimo giudice le conosce tutte. Lascia per ultimo quello che temi di meno.,The last judge knows them all. Leave for last the one you fear the least.
+"Ammit ha mangiato il tuo cuore, Scriba. Ma un cuore senza nome non sazia: ti ha sputato qui.","Ammit ha mangiato il tuo cuore, Scriba. Ma un cuore senza nome non sazia: ti ha sputato qui.","Ammit ate your heart, Scribe. But a heart without a name does not satisfy: she spat you out here."
+La Divoratrice non odia. Pesa e mangia. Stanotte il tuo cuore pesava ancora troppo.,La Divoratrice non odia. Pesa e mangia. Stanotte il tuo cuore pesava ancora troppo.,The Devourer does not hate. She weighs and eats. Tonight your heart still weighed too much.
+"Piano {piano}. La bilancia pende solo per chi non trema. Passale attraverso, all'ultimo istante.","Piano {piano}. La bilancia pende solo per chi non trema. Passale attraverso, all'ultimo istante.","Floor {piano}. The scale tips only for those who do not tremble. Pass through her, at the very last instant."
+"Una era vera e una era menzogna. La menzogna non ha ombra: guarda il pavimento, non lei.","Una era vera e una era menzogna. La menzogna non ha ombra: guarda il pavimento, non lei.","One was true and one was a lie. The lie casts no shadow: look at the floor, not at her."
+"Quando vuole il tuo cuore, resisti. Più è leggero, più breve è la sua fame.","Quando vuole il tuo cuore, resisti. Più è leggero, più breve è la sua fame.","When she wants your heart, endure. The lighter it is, the shorter her hunger."
+"All'inizio la sua corazza non si scalfisce: schiva all'ultimo i suoi colpi grandi e spezza i cuori che sputa, finché la bilancia non pende. Poi colpisci.","All'inizio la sua corazza non si scalfisce: schiva all'ultimo i suoi colpi grandi e spezza i cuori che sputa, finché la bilancia non pende. Poi colpisci.","At first her armour cannot be scratched: dodge her big blows at the last moment and break the hearts she spits out, until the scale tips. Then strike."
+Non è stata una zanna. È stata la legge. Nella Sala anche il pavimento giudica.,Non è stata una zanna. È stata la legge. Nella Sala anche il pavimento giudica.,It wasn't a fang. It was the law. In the Hall even the floor judges.
+"Il trono vuoto ricorda la mossa del suo giudice. Guarda i troni, non solo chi siede.","Il trono vuoto ricorda la mossa del suo giudice. Guarda i troni, non solo chi siede.","The empty throne remembers its judge's move. Watch the thrones, not only those who sit."
+"Il sole è sorto, Akhet. Lo hai riportato tu.","Il sole è sorto, Akhet. Lo hai riportato tu.","The sun has risen, Akhet. You brought it back."
+La bilancia si è fermata in pari. Non succedeva da prima delle piramidi.,La bilancia si è fermata in pari. Non succedeva da prima delle piramidi.,The scale has stopped level. It has not happened since before the pyramids.
 "Am-heh è caduto. Il Divoratore di Milioni ha contato i dannati per mille anni, e stanotte ha perso il conto.","Am-heh è caduto. Il Divoratore di Milioni ha contato i dannati per mille anni, e stanotte ha perso il conto.","Am-heh has fallen. The Devourer of Millions counted the damned for a thousand years, and tonight it lost count."
 "Il suo Sekhem ora scorre in te. Quando sarà colmo, lascia che ti trasformi.","Il suo Sekhem ora scorre in te. Quando sarà colmo, lascia che ti trasformi.","Her Sekhem now flows in you. When it is full, let it transform you."
 "Ma la Prima Ora è solo l'inizio. Ammit, la vera Divoratrice, ti aspetta in fondo alla notte, accanto alla mia bilancia.","Ma la Prima Ora è solo l'inizio. Ammit, la vera Divoratrice, ti aspetta in fondo alla notte, accanto alla mia bilancia.","But the First Hour is only the beginning. Ammit, the true Devourer, awaits you at the bottom of the night, beside my scales."
@@ -1040,6 +1079,14 @@ Un secondo segno è riaffiorato nel cartiglio del tuo re: un cerchio solcato da 
 Sei disceso oltre l'orizzonte. Ora sei nella settima ora: il banco di sabbia di Apopi.,Sei disceso oltre l'orizzonte. Ora sei nella settima ora: il banco di sabbia di Apopi.,You have descended beyond the horizon. Now you are in the seventh hour: the sandbank of Apep.
 "Là il serpente beve il fiume, e la barca di Ra resta in secca. Accade ogni notte, da prima che esistessero le notti.","Là il serpente beve il fiume, e la barca di Ra resta in secca. Accade ogni notte, da prima che esistessero le notti.","There the serpent drinks the river, and the barque of Ra lies aground. It happens every night, since before there were nights."
 "Apopi non ha padre e non ha fine. Non cerca te, Scriba. Cerca qualcosa, e crede che tu sappia dov'è. Vorrei saperlo anch'io.","Apopi non ha padre e non ha fine. Non cerca te, Scriba. Cerca qualcosa, e crede che tu sappia dov'è. Vorrei saperlo anch'io.","Apep has no father and no end. He is not looking for you, Scribe. He is looking for something, and believes you know where it is. I wish I knew too."
+"Sei arrivato alla mia Sala, Scriba. La conosco meglio di chiunque: ci sto da quattromila anni, accanto alla bilancia.","Sei arrivato alla mia Sala, Scriba. La conosco meglio di chiunque: ci sto da quattromila anni, accanto alla bilancia.","You have reached my Hall, Scribe. I know it better than anyone: I have stood here for four thousand years, beside the scale."
+"Lì ogni giudice dice la sua legge, e io peso. Non barare con loro. I giudici non si arrabbiano: annotano. E il tuo cuore, alla fine, porterà tutto quello che hanno annotato.","Lì ogni giudice dice la sua legge, e io peso. Non barare con loro. I giudici non si arrabbiano: annotano. E il tuo cuore, alla fine, porterà tutto quello che hanno annotato.","There every judge speaks his law, and I weigh. Do not cheat them. The judges do not get angry: they take note. And your heart, in the end, will carry everything they noted."
+Ammit aspetta sotto il piatto. Non cercare di ucciderla come hai ucciso gli altri: prima la bilancia deve pendere dalla tua parte.,Ammit aspetta sotto il piatto. Non cercare di ucciderla come hai ucciso gli altri: prima la bilancia deve pendere dalla tua parte.,Ammit waits beneath the pan. Do not try to kill her as you killed the others: first the scale must tip in your favour.
+"Hai sciolto il Tribunale dei Tre. Hept-shet, Set-qesu, Am-khaibit: li ho visti giudicare faraoni. Non li avevo mai visti alzarsi dal trono.","Hai sciolto il Tribunale dei Tre. Hept-shet, Set-qesu, Am-khaibit: li ho visti giudicare faraoni. Non li avevo mai visti alzarsi dal trono.","You dissolved the Tribunal of Three. Hept-shet, Set-qesu, Am-khaibit: I have seen them judge pharaohs. I had never seen them rise from their thrones."
+"Ora resta lei. Ammit non ti odia. Ti ha aspettato. Lo sai, vero, che ti ha aspettato?","Ora resta lei. Ammit non ti odia. Ti ha aspettato. Lo sai, vero, che ti ha aspettato?","Now only she remains. Ammit does not hate you. She waited for you. You know she waited for you, don't you?"
+"Lo hai capito, infine. Lo avevo capito anch'io, da un po'. Un cuore senza nome che porta dentro il nome di un dio: c'era una sola anima, nel Duat, che potesse essere così.","Lo hai capito, infine. Lo avevo capito anch'io, da un po'. Un cuore senza nome che porta dentro il nome di un dio: c'era una sola anima, nel Duat, che potesse essere così.","You understood it, at last. I had understood it too, for a while. A heart without a name carrying the name of a god inside it: there was only one soul in the Duat that could be like that."
+"Bentornato, Akhet. Il sole è sorto, e la bilancia si è fermata in pari. Tua moglie ti ha nascosto per amore; tu ti sei lasciato pesare per coraggio. Ma'at ha deciso che le due cose si equivalgono.","Bentornato, Akhet. Il sole è sorto, e la bilancia si è fermata in pari. Tua moglie ti ha nascosto per amore; tu ti sei lasciato pesare per coraggio. Ma'at ha deciso che le due cose si equivalgono.","Welcome back, Akhet. The sun has risen, and the scale has stopped level. Your wife hid you out of love; you let yourself be weighed out of courage. Ma'at has decided the two are equal."
+"Puoi scendere ancora, se vuoi. La notte torna ogni sera, e qualcuno deve accompagnare la barca. Ma adesso lo farai con il tuo nome.","Puoi scendere ancora, se vuoi. La notte torna ogni sera, e qualcuno deve accompagnare la barca. Ma adesso lo farai con il tuo nome.","You can descend again, if you wish. The night returns every evening, and someone must escort the barque. But now you will do it with your name."
 "Le pareti del Duat sono vecchie, Scriba. Alcune respirano: le senti brontolare, e la polvere cade loro dalla bocca.","Le pareti del Duat sono vecchie, Scriba. Alcune respirano: le senti brontolare, e la polvere cade loro dalla bocca.","The walls of the Duat are old, Scribe. Some of them breathe: you hear them grumble, and dust falls from their mouths."
 "I vivi muravano ciò che amavano: una statua del Ka, un piccolo tesoro. Un muro che respira è un muro che nasconde. E un muro, si sa, cede a chi bussa abbastanza forte.","I vivi muravano ciò che amavano: una statua del Ka, un piccolo tesoro. Un muro che respira è un muro che nasconde. E un muro, si sa, cede a chi bussa abbastanza forte.","The living walled up what they loved: a Ka statue, a small treasure. A wall that breathes is a wall that hides. And a wall, as everyone knows, gives way to whoever knocks hard enough."
 "Una cosa ancora, prima che tu scenda. Ogni arma degli dèi custodisce un'Arte: un colpo che non si ripete a ogni respiro, ma che risponde quando la notte ti si stringe attorno.","Una cosa ancora, prima che tu scenda. Ogni arma degli dèi custodisce un'Arte: un colpo che non si ripete a ogni respiro, ma che risponde quando la notte ti si stringe attorno.","One more thing, before you descend. Every weapon of the gods keeps an Art: a blow that does not repeat with every breath, but answers when the night closes in around you."
@@ -1094,12 +1141,12 @@ Apopi,Apopi,Apep
 Aker,Aker,Aker
 Am-heh,Am-heh,Am-heh
 Guardiano,Guardiano,Guardian
+La Sala,La Sala,The Hall
 Sokar,Sokar,Sokar
 Traghettatore,Traghettatore,Ferryman
 Martello di Ptah,Martello di Ptah,Ptah's Hammer
 Il deserto,Il deserto,The desert
 La discesa,La discesa,The Descent
-La Sala,La Sala,The Hall
 Uscita,Uscita,Exit
 " · sala tranquilla, senza nemici"," · sala tranquilla, senza nemici"," · a quiet hall, no enemies"
 Dono di %s: scegli uno dei suoi poteri,Dono di %s: scegli uno dei suoi poteri,Boon of %s: choose one of their powers
@@ -1107,12 +1154,15 @@ Dono di %s: scegli uno dei suoi poteri,Dono di %s: scegli uno dei suoi poteri,Bo
 Tesoro di Ka: +25 Ka,Tesoro di Ka: +25 Ka,Ka Treasure: +25 Ka
 Lapislazzuli: pietre preziose per i restauri (restano anche se cadi),Lapislazzuli: pietre preziose per i restauri (restano anche se cadi),Lapis lazuli: precious stones for restorations (you keep them even if you fall)
 Acqua del Nilo: recuperi il %d%% della vita,Acqua del Nilo: recuperi il %d%% della vita,Water of the Nile: you recover %d%% of your health
+"L'aula del giudizio: Ammit, la Divoratrice, aspetta sotto la bilancia. È l'ultima porta","L'aula del giudizio: Ammit, la Divoratrice, aspetta sotto la bilancia. È l'ultima porta","The hall of judgment: Ammit, the Devourer, waits beneath the scale. It is the last door"
 Il banco di sabbia: Apopi ha bevuto il fiume e la barca di Ra è arenata. Respingilo,Il banco di sabbia: Apopi ha bevuto il fiume e la barca di Ra è arenata. Respingilo,The sandbank: Apep has drunk the river and the barque of Ra is aground. Drive him back
 "La porta dell'orizzonte: Aker, il leone dalle due teste, custodisce il passaggio del sole","La porta dell'orizzonte: Aker, il leone dalle due teste, custodisce il passaggio del sole","The gate of the horizon: Aker, the two-headed lion, guards the passage of the sun"
 "Cancello della Prima Ora: Am-heh, il Divoratore di Milioni, ti aspetta nel suo lago di fuoco","Cancello della Prima Ora: Am-heh, il Divoratore di Milioni, ti aspetta nel suo lago di fuoco","Gate of the First Hour: Am-heh, the Devourer of Millions, awaits you in its lake of fire"
+"Il Tribunale dei Tre: tre giudici, una sola piuma. Battili per un dono di livello superiore","Il Tribunale dei Tre: tre giudici, una sola piuma. Battili per un dono di livello superiore","The Tribunal of Three: three judges, one feather. Defeat them for a higher-level boon"
 Il torchio di Shezmu: il dio che spreme i dannati custodisce la via. Battilo per un dono di livello superiore,Il torchio di Shezmu: il dio che spreme i dannati custodisce la via. Battilo per un dono di livello superiore,The press of Shezmu: the god who presses the damned guards the way. Beat him for a higher-level boon
 Il tempio di Serket: la dea scorpione custodisce il deserto. Battila per un dono di livello superiore,Il tempio di Serket: la dea scorpione custodisce il deserto. Battila per un dono di livello superiore,The temple of Serket: the scorpion goddess guards the desert. Defeat her for a higher-level boon
 La Porta di mezzo: il Serpente che la custodisce. Battilo per un dono di livello superiore,La Porta di mezzo: il Serpente che la custodisce. Battilo per un dono di livello superiore,The Middle Gate: the Serpent that guards it. Defeat it for a boon of a higher level
+"La porta della dodicesima ora: oltre, la Sala delle Due Verità","La porta della dodicesima ora: oltre, la Sala delle Due Verità","The door of the twelfth hour: beyond, the Hall of the Two Truths"
 "La porta della settima ora: oltre, il Banco di Apopi","La porta della settima ora: oltre, il Banco di Apopi","The door of the seventh hour: beyond, the Sandbank of Apep"
 "La porta della quarta ora: oltre, la terra di Sokar","La porta della quarta ora: oltre, la terra di Sokar","The gate of the fourth hour: beyond it, the land of Sokar"
 "Il Traghettatore, prima della prova: una sala tranquilla per spendere il Ka della discesa","Il Traghettatore, prima della prova: una sala tranquilla per spendere il Ka della discesa","The Ferryman, before the trial: a quiet hall to spend the Ka of the descent"
@@ -1185,6 +1235,11 @@ Il Favore della Sfinge,Il Favore della Sfinge,The Sphinx's Favour
 "«Ti ho portato tre volte, ormai. Alla prima non ti conoscevo. Ora quasi mi dispiace chiederti il Ka. Quasi.»","«Ti ho portato tre volte, ormai. Alla prima non ti conoscevo. Ora quasi mi dispiace chiederti il Ka. Quasi.»","""I have carried you three times now. The first time I did not know you. Now I am almost sorry to ask for your Ka. Almost."""
 "«La luce di Ra passa ancora tra le rocce. Quando la vedi, non restare a guardarla: colpisci. Dura meno di una preghiera.»","«La luce di Ra passa ancora tra le rocce. Quando la vedi, non restare a guardarla: colpisci. Dura meno di una preghiera.»","""The light of Ra still passes between the rocks. When you see it, do not stand there staring: strike. It lasts less than a prayer."""
 «Il torchio di Shezmu cigola fin qui. Ogni cigolio è qualcuno che non ha pagato il passaggio.»,«Il torchio di Shezmu cigola fin qui. Ogni cigolio è qualcuno che non ha pagato il passaggio.»,"""Shezmu's press creaks all the way here. Every creak is someone who did not pay for the passage."""
+«La Sala. Qui non vendo per guadagno: vendo perché è l'ultima volta che qualcuno compra qualcosa da me.»,«La Sala. Qui non vendo per guadagno: vendo perché è l'ultima volta che qualcuno compra qualcosa da me.»,«The Hall. Here I don't sell for profit: I sell because it's the last time anyone will buy anything from me.»
+«Quarantadue giudici. Uno per ogni peccato che un uomo può non aver commesso. La lista è lunga perché gli uomini sono fantasiosi.»,«Quarantadue giudici. Uno per ogni peccato che un uomo può non aver commesso. La lista è lunga perché gli uomini sono fantasiosi.»,«Forty-two judges. One for every sin a man can not have committed. The list is long because men are imaginative.»
+«Ammit ha mangiato più cuori di quante monete io abbia mai contato. E io ne ho contate tante.»,«Ammit ha mangiato più cuori di quante monete io abbia mai contato. E io ne ho contate tante.»,«Ammit has eaten more hearts than I have ever counted coins. And I have counted many.»
+"«Non guardare la bilancia mentre combatti. Guardala dopo. Durante, guarda chi ti vuole morto.»","«Non guardare la bilancia mentre combatti. Guardala dopo. Durante, guarda chi ti vuole morto.»","«Don't look at the scale while you fight. Look at it afterwards. During, look at whoever wants you dead.»"
+"«Il Tribunale dei Tre ha giudicato anche me, una volta. Sono ancora qui, quindi immagina come è andata.»","«Il Tribunale dei Tre ha giudicato anche me, una volta. Sono ancora qui, quindi immagina come è andata.»","«The Tribunal of Three judged me too, once. I'm still here, so you can imagine how it went.»"
 "«Il tuo re aveva paura di questa barca. Anche da vivo, nelle feste del Fiume, saliva sempre per ultimo.»","«Il tuo re aveva paura di questa barca. Anche da vivo, nelle feste del Fiume, saliva sempre per ultimo.»","«Your king was afraid of this boat. Even in life, at the festivals of the River, he always boarded last.»"
 «Non guardarmi così. Io vedo solo il passato. E il tuo è... affollato.»,«Non guardarmi così. Io vedo solo il passato. E il tuo è... affollato.»,«Don't look at me like that. I only see the past. And yours is... crowded.»
 "«Più scendi, meno ti costa la mia merce. Non è generosità. È fretta.»","«Più scendi, meno ti costa la mia merce. Non è generosità. È fretta.»","«The deeper you go, the less my wares cost you. It is not generosity. It is haste.»"
@@ -1208,9 +1263,6 @@ Un tuo dono a caso sale di livello,Un tuo dono a caso sale di livello,"One of yo
 AM-HEH,AM-HEH,AM-HEH
 Il guardiano del Lago di Fuoco,Il guardiano del Lago di Fuoco,Guardian of the Lake of Fire
 "Per il giusto il lago è acqua, per il dannato è fuoco. Resta nell'acqua","Per il giusto il lago è acqua, per il dannato è fuoco. Resta nell'acqua","For the righteous the lake is water, for the damned it is fire. Stay in the water"
-AMMIT,AMMIT,AMMIT
-La Divoratrice,La Divoratrice,The Devourer
-Divora i cuori che non superano il giudizio,Divora i cuori che non superano il giudizio,She devours the hearts that fail the judgement
 IL SERPENTE DELLA PORTA,IL SERPENTE DELLA PORTA,THE SERPENT OF THE GATE
 Guardiano della quinta porta,Guardiano della quinta porta,Guardian of the fifth gate
 Ogni porta del Duat ha il suo guardiano. Attento alle statue del cobra,Ogni porta del Duat ha il suo guardiano. Attento alle statue del cobra,Every gate of the Duat has its guardian. Beware the cobra statues
@@ -1220,6 +1272,12 @@ Non ha un dietro: colpiscilo sui fianchi. Dietro le pietre il raggio non passa,N
 SHEZMU,SHEZMU,SHEZMU
 Il Signore del Torchio,Il Signore del Torchio,The Lord of the Press
 La mannaia torna indietro: non darle le spalle. Dopo la carica contro il muro è stordito,La mannaia torna indietro: non darle le spalle. Dopo la carica contro il muro è stordito,The cleaver comes back: do not turn your back on it. After charging into the wall he is stunned
+IL TRIBUNALE DEI TRE,IL TRIBUNALE DEI TRE,THE TRIBUNAL OF THREE
+"Fuoco, ossa e ombra","Fuoco, ossa e ombra","Fire, bone and shadow"
+"Solo chi tiene la piuma di Ma'at si ferisce. Guarda la piuma, non la spada","Solo chi tiene la piuma di Ma'at si ferisce. Guarda la piuma, non la spada","Only the one holding Ma'at's feather can be hurt. Watch the feather, not the sword"
+AMMIT,AMMIT,AMMIT
+La Divoratrice,La Divoratrice,The Devourer
+"Finché la bilancia non pende dalla tua parte non la ferisci. Schiva all'ultimo, spezza i cuori","Finché la bilancia non pende dalla tua parte non la ferisci. Schiva all'ultimo, spezza i cuori","Until the scale tips in your favour you cannot hurt her. Dodge at the last moment, break the hearts"
 APOPI,APOPI,APEP
 Il serpente del caos,Il serpente del caos,The serpent of chaos
 "Le scaglie non si aprono. Fallo affondare contro un palo di Serket: legato, è tuo","Le scaglie non si aprono. Fallo affondare contro un palo di Serket: legato, è tuo","His scales do not open. Make him lunge into one of Serket's stakes: bound, he is yours"
@@ -1229,15 +1287,24 @@ Colei che fa respirare la gola,Colei che fa respirare la gola,She Who Lets the T
 Discesa ripresa,Discesa ripresa,Descent resumed
 Stanza %d di %d,Stanza %d di %d,Chamber %d of %d
 stanza %s,stanza %s,chamber %s
+La Sala delle Due Verità,La Sala delle Due Verità,The Hall of the Two Truths
+"Quarantadue giudici ti guardano. Ognuno ha una legge, e la bilancia ricorda","Quarantadue giudici ti guardano. Ognuno ha una legge, e la bilancia ricorda","Forty-two judges are watching you. Each has a law, and the scale remembers"
+Le leggi dei giudici,Le leggi dei giudici,The laws of the judges
+"«In ogni sala un giudice dice la sua legge. Infrangila e il tuo cuore peserà: i nemici colpiranno più forte, e Ammit ti aspetta.» — Anubi","«In ogni sala un giudice dice la sua legge. Infrangila e il tuo cuore peserà: i nemici colpiranno più forte, e Ammit ti aspetta.» — Anubi","«In every hall a judge speaks his law. Break it and your heart will grow heavy: the enemies will strike harder, and Ammit is waiting.» — Anubis"
 Il Banco di Apopi,Il Banco di Apopi,The Sandbank of Apep
 "Qui il serpente beve il fiume. L'acqua è nera, e guarda","Qui il serpente beve il fiume. L'acqua è nera, e guarda","Here the serpent drinks the river. The water is black, and it watches"
 La luce di Ra,La luce di Ra,The light of Ra
 «Le scaglie del caos si aprono solo nella luce. Colpisci quando il fascio li tocca.» — Anubi,«Le scaglie del caos si aprono solo nella luce. Colpisci quando il fascio li tocca.» — Anubi,"""The scales of chaos open only in the light. Strike when the beam touches them."" — Anubis"
+Il cuore pesa (%d),Il cuore pesa (%d),The heart grows heavy (%d)
+Il cuore si alleggerisce (%d),Il cuore si alleggerisce (%d),The heart grows lighter (%d)
+Non hai fatto attendere: il cuore si alleggerisce (%d),Non hai fatto attendere: il cuore si alleggerisce (%d),You did not keep anyone waiting: the heart grows lighter (%d)
 Il cuore è leggero: +%d Ka,Il cuore è leggero: +%d Ka,The heart is light: +%d Ka
 Set mantiene la promessa,Set mantiene la promessa,Set keeps his promise
 Una sala tranquilla,Una sala tranquilla,A quiet hall
 Prima della prova: prendi ciò che ti aspetta,Prima della prova: prendi ciò che ti aspetta,Before the trial: take what awaits you
 di fila,di fila,in a row
+"I troni sono vuoti. Oltre, la bilancia","I troni sono vuoti. Oltre, la bilancia","The thrones are empty. Beyond, the scale"
+Il Tribunale è sciolto,Il Tribunale è sciolto,The Tribunal is dissolved
 Il torchio è fermo. Il banco di sabbia è vicino,Il torchio è fermo. Il banco di sabbia è vicino,The press is still. The sandbank is near
 Shezmu è caduto,Shezmu è caduto,Shezmu has fallen
 Il cuore di Sokar è aperto,Il cuore di Sokar è aperto,The heart of Sokar lies open
@@ -1251,6 +1318,8 @@ Scegli una porta: la ricompensa è scritta sopra,Scegli una porta: la ricompensa
 +10 Ka,+10 Ka,+10 Ka
 La quarta ora,La quarta ora,The fourth hour
 La terra di Sokar,La terra di Sokar,The land of Sokar
+La dodicesima ora,La dodicesima ora,The twelfth hour
+Il Lago dei Giusti,Il Lago dei Giusti,The Lake of the Righteous
 La sesta ora,La sesta ora,The sixth hour
 La Grotta di Mehen,La Grotta di Mehen,The Grotto of Mehen
 I tuoi doni (%d)%s,I tuoi doni (%d)%s,Your boons (%d)%s
@@ -1351,6 +1420,7 @@ liv. %d,liv. %d,lv. %d
 %s
 
 "
+"Ammit, la Divoratrice","Ammit, la Divoratrice","Ammit, the Devourer"
 "Apopi, il serpente del caos","Apopi, il serpente del caos","Apep, the serpent of chaos"
 "Aker, il leone dell'orizzonte","Aker, il leone dell'orizzonte","Aker, the lion of the horizon"
 "Am-heh, il Divoratore di Milioni","Am-heh, il Divoratore di Milioni","Am-heh, the Devourer of Millions"
@@ -1358,6 +1428,7 @@ liv. %d,liv. %d,lv. %d
 il Serpente della Porta,il Serpente della Porta,the Serpent of the Gate
 "Serket, la dea scorpione","Serket, la dea scorpione","Serket, the scorpion goddess"
 "Shezmu, il Signore del Torchio","Shezmu, il Signore del Torchio","Shezmu, the Lord of the Press"
+il Tribunale dei Tre,il Tribunale dei Tre,the Tribunal of Three
 una trappola,una trappola,a trap
 Negli ultimi 10 secondi,Negli ultimi 10 secondi,In the last 10 seconds
 Il tuo cuore è stato pesato,Il tuo cuore è stato pesato,Your heart has been weighed
@@ -1367,10 +1438,10 @@ Tocca lo schermo,Tocca lo schermo,Tap the screen
 Premi Start,Premi Start,Press Start
 Premi R,Premi R,Press R
 %s per tornare alla Sala del Giudizio,%s per tornare alla Sala del Giudizio,%s to return to the Hall of Judgement
+"AMMIT, LA DIVORATRICE","AMMIT, LA DIVORATRICE","AMMIT, THE DEVOURER"
 "APOPI, IL SERPENTE DEL CAOS","APOPI, IL SERPENTE DEL CAOS","APEP, THE SERPENT OF CHAOS"
 "AKER, IL LEONE DELL'ORIZZONTE","AKER, IL LEONE DELL'ORIZZONTE","AKER, THE LION OF THE HORIZON"
 "AM-HEH, IL DIVORATORE DI MILIONI","AM-HEH, IL DIVORATORE DI MILIONI","AM-HEH, THE DEVOURER OF MILLIONS"
-"AMMIT, LA DIVORATRICE","AMMIT, LA DIVORATRICE","AMMIT, THE DEVOURER"
 "SHEZMU, IL SIGNORE DEL TORCHIO","SHEZMU, IL SIGNORE DEL TORCHIO","SHEZMU, THE LORD OF THE PRESS"
 "SERKET, LA DEA SCORPIONE","SERKET, LA DEA SCORPIONE","SERKET, THE SCORPION GODDESS"
 L'altare di Set,L'altare di Set,The altar of Set
@@ -1379,18 +1450,23 @@ Il Traghettatore,Il Traghettatore,The Ferryman
 Mahaf: ,Mahaf: ,Mahaf: 
 Dono di Hathor,Dono di Hathor,Gift of Hathor
 L'acqua di Nun,L'acqua di Nun,The water of Nun
+L'acqua dei Giusti,L'acqua dei Giusti,The water of the Righteous
 La fonte della quarta ora,La fonte della quarta ora,The spring of the fourth hour
 recuperi il 25% della vita (una volta sola),recuperi il 25% della vita (una volta sola),restore 25% of your health (once only)
 L'altare di Imhotep,L'altare di Imhotep,Imhotep's altar
 cambia l'amuleto che porti (una volta sola),cambia l'amuleto che porti (una volta sola),change the amulet you wear (once only)
 "Mehen, l'Avvolgente","Mehen, l'Avvolgente","Mehen, the Coiled One"
+"Ma'at, la Giusta","Ma'at, la Giusta","Ma'at, the Just"
 La statua di Sokar,La statua di Sokar,The statue of Sokar
 scambia un dono con un altro dello stesso dio (una volta sola),scambia un dono con un altro dello stesso dio (una volta sola),trade a boon for another from the same god (once only)
+"L'acqua arde, ma brucia solo i colpevoli. Riposa: oltre c'è la bilancia","L'acqua arde, ma brucia solo i colpevoli. Riposa: oltre c'è la bilancia","The water burns, but only the guilty. Rest: beyond lies the scale"
 Il serpente buono veglia. Riposa: oltre c'è quello che non lo è,Il serpente buono veglia. Riposa: oltre c'è quello che non lo è,The good serpent keeps watch. Rest: beyond lies the one who is not
 L'Oasi della quarta ora,L'Oasi della quarta ora,The Oasis of the fourth hour
 "Qui la notte è breve. Riposa, poi Mahaf ti porterà nella sabbia","Qui la notte è breve. Riposa, poi Mahaf ti porterà nella sabbia","Here the night is short. Rest, then Mahaf will carry you into the sand"
+Arde senza bruciarti. Forse il tuo cuore non è così pesante,Arde senza bruciarti. Forse il tuo cuore non è così pesante,It burns without burning you. Perhaps your heart is not so heavy
 "L'acqua di prima del mondo: non ha sapore, ma ti rimette in piedi","L'acqua di prima del mondo: non ha sapore, ma ti rimette in piedi","The water from before the world: it has no taste, but it puts you back on your feet"
 L'acqua ricorda il Nilo: ti rende un poco di ciò che hai perduto,L'acqua ricorda il Nilo: ti rende un poco di ciò che hai perduto,The water remembers the Nile: it gives back a little of what you lost
+Ma'at,Ma'at,Ma'at
 Mehen,Mehen,Mehen
 Nessuno dei tuoi doni può essere scambiato,Nessuno dei tuoi doni può essere scambiato,None of your boons can be traded
 "Quale dono lasci sulla riva? Un altro dello stesso dio salirà con te, allo stesso livello.","Quale dono lasci sulla riva? Un altro dello stesso dio salirà con te, allo stesso livello.","Which boon do you leave on the shore? Another from the same god will come aboard with you, at the same level."
@@ -1422,6 +1498,10 @@ Aker è caduto,Aker è caduto,Aker has fallen
 Il sole tra le montagne trema... e non sorge,Il sole tra le montagne trema... e non sorge,The sun between the mountains trembles... and does not rise
 Apopi è legato,Apopi è legato,Apep is bound
 Non muore: nessuno può ucciderlo. Ma stanotte la barca passa,Non muore: nessuno può ucciderlo. Ma stanotte la barca passa,He does not die: no one can kill him. But tonight the barque passes
+Ammit è caduta,Ammit è caduta,Ammit has fallen
+La bilancia si ferma in pari. Il cuore è più leggero della piuma,La bilancia si ferma in pari. Il cuore è più leggero della piuma,The scale stops level. The heart is lighter than the feather
+Il sole sorge,Il sole sorge,The sun rises
+"Per la prima volta dalla morte del re, la barca di Ra esce dalla notte","Per la prima volta dalla morte del re, la barca di Ra esce dalla notte","For the first time since the king's death, Ra's barque comes out of the night"
 Ka raccolto %d,Ka raccolto %d,Ka gathered %d
  (Peso del Cuore +%d%%), (Peso del Cuore +%d%%), (Weight of the Heart +%d%%)
  + %d del cammino, + %d del cammino, + %d from the path
@@ -1458,6 +1538,8 @@ The First Hour is behind you. The other hours of the night await."
 Ieri e Domani sono caduti, ma il sole non è sorto. La notte continua.","Hai sconfitto Aker!
 Ieri e Domani sono caduti, ma il sole non è sorto. La notte continua.","You defeated Aker!
 Yesterday and Tomorrow have fallen, but the sun has not risen. The night goes on."
+Hai vinto il giudizio!,Hai vinto il giudizio!,You won the judgment!
+"Ammit è caduta e il sole è sorto. Il tuo nome è tornato: sei Akhet, e la notte è finita.","Ammit è caduta e il sole è sorto. Il tuo nome è tornato: sei Akhet, e la notte è finita.","Ammit has fallen and the sun has risen. Your name has returned: you are Akhet, and the night is over."
 Hai respinto Apopi!,Hai respinto Apopi!,You drove back Apep!
 Il serpente è legato fino alla prossima notte. Resta una sola porta: la Sala delle Due Verità.,Il serpente è legato fino alla prossima notte. Resta una sola porta: la Sala delle Due Verità.,The serpent is bound until the next night. Only one door remains: the Hall of Two Truths.
 "%s%s
@@ -1476,7 +1558,6 @@ Press R (or Start, or tap the screen) to return to the Hall of Judgement"
 pronto,pronto,ready
 PRONTO (Q / LT),PRONTO (Q / LT),READY (Q / LT)
 FORMA DIVINA %.1fs,FORMA DIVINA %.1fs,DIVINE FORM %.1fs
-Ammit · colonne: %d,Ammit · colonne: %d,Ammit · pillars: %d
 Stanza %d/%d,Stanza %d/%d,Chamber %d/%d
 Addestramento,Addestramento,Training
 Piuma di Ma'at: -%d%% danni,Piuma di Ma'at: -%d%% danni,Feather of Ma'at: -%d%% damage
@@ -1825,7 +1906,12 @@ Piena,Piena,Flood
 Il colpo finale spinge via i nemici e lascia una pozza grande.,Il colpo finale spinge via i nemici e lascia una pozza grande.,The final strike knocks enemies away and leaves a large pool.
 Volo dell'anima,Volo dell'anima,Flight of the Soul
 Ogni nemico abbattuto: +10% di velocità per 2 secondi (fino a 3 volte).,Ogni nemico abbattuto: +10% di velocità per 2 secondi (fino a 3 volte).,Each enemy slain: +10% speed for 2 seconds (stacks 3 times).
+UN INNOCENTE!,UN INNOCENTE!,AN INNOCENT!
 ROOM,ROOM,ROOM
+"Hept-shet, Abbraccia-Fiamma","Hept-shet, Abbraccia-Fiamma","Hept-shet, Fire-Embracer"
+"Set-qesu, Spezza-Ossa","Set-qesu, Spezza-Ossa","Set-qesu, Bone-Breaker"
+"Am-khaibit, Divoratore d'Ombre","Am-khaibit, Divoratore d'Ombre","Am-khaibit, Shadow-Eater"
+NON HA LA PIUMA,NON HA LA PIUMA,DOESN'T HOLD THE FEATHER
 LA LUCE È INGHIOTTITA,LA LUCE È INGHIOTTITA,THE LIGHT IS SWALLOWED
 ALLE SPALLE,ALLE SPALLE,FROM BEHIND
 "Anubi, il Guardiano","Anubi, il Guardiano","Anubis, the Guardian"
@@ -2025,7 +2111,6 @@ Un patto è sabbia incisa nella pietra.,Un patto è sabbia incisa nella pietra.,
 "Ogni notte respingo il serpente. E tu, cosa respingi?","Ogni notte respingo il serpente. E tu, cosa respingi?","Every night I drive back the serpent. And you, what do you drive back?"
 La pesatura del cuore,La pesatura del cuore,The weighing of the heart
 "Nella Sala delle Due Verità il cuore del morto viene posato su un piatto, la piuma di Ma'at sull'altro. Se il cuore è leggero, il morto attraversa e raggiunge il Campo dei Giunchi. Se è greve di colpe, Ammit lo divora. Quella è la seconda morte. Dalla seconda, non si torna.","Nella Sala delle Due Verità il cuore del morto viene posato su un piatto, la piuma di Ma'at sull'altro. Se il cuore è leggero, il morto attraversa e raggiunge il Campo dei Giunchi. Se è greve di colpe, Ammit lo divora. Quella è la seconda morte. Dalla seconda, non si torna.","In the Hall of Two Truths the heart of the dead is laid on one pan, the feather of Ma'at on the other. If the heart is light, the dead crosses over and reaches the Field of Reeds. If it is heavy with sin, Ammit devours it. That is the second death. From the second, there is no return."
-Ma'at,Ma'at,Ma'at
 "Ma'at è la verità, la giustizia, l'ordine che regge il mondo. È anche una dea, e la sua piuma è la misura di ogni cuore. Il faraone regnava per custodirla. Il suo contrario è isfet: il caos, la menzogna, la fame del serpente.","Ma'at è la verità, la giustizia, l'ordine che regge il mondo. È anche una dea, e la sua piuma è la misura di ogni cuore. Il faraone regnava per custodirla. Il suo contrario è isfet: il caos, la menzogna, la fame del serpente.","Ma'at is truth, justice, the order that holds the world together. She is also a goddess, and her feather is the measure of every heart. The pharaoh reigned to preserve her. Her opposite is isfet: chaos, falsehood, the hunger of the serpent."
 I quarantadue giudici,I quarantadue giudici,The forty-two judges
 "Prima della bilancia, il morto si ferma davanti a quarantadue giudici e a ciascuno dichiara una colpa che non ha commesso. Non ho rubato. Non ho mentito. Non ho fatto piangere nessuno. È la Confessione negativa, il capitolo centoventicinque del Libro.","Prima della bilancia, il morto si ferma davanti a quarantadue giudici e a ciascuno dichiara una colpa che non ha commesso. Non ho rubato. Non ho mentito. Non ho fatto piangere nessuno. È la Confessione negativa, il capitolo centoventicinque del Libro.","Before the scale, the dead stand before forty-two judges and to each declare a sin they did not commit. I have not stolen. I have not lied. I have made no one weep. It is the Negative Confession, chapter one hundred and twenty-five of the Book."
@@ -2052,6 +2137,8 @@ IV · Il nome nascosto,IV · Il nome nascosto,IV · The Hidden Name
 "Nel nono anno il re andò a Iunu, la città del sole, e non volle nessuno con sé. Nemmeno me. Lo scrissi lo stesso: il re visitò il tempio di Ra e offrì mille pani. È quello che si scrive. Ma io so che entrò nella sala dove nessun uomo entra, quella dove i sacerdoti custodiscono la storia di Iside e del nome segreto. So che il buio là dentro odora di cedro e di cera. So che le parole si dicono a bassa voce, perché anche il muro ascolta. Le dico... le disse. Uscì all'alba. Quel giorno il sole sorse, come sempre. Il sole sorse ogni giorno, finché il re visse.","Nel nono anno il re andò a Iunu, la città del sole, e non volle nessuno con sé. Nemmeno me. Lo scrissi lo stesso: il re visitò il tempio di Ra e offrì mille pani. È quello che si scrive. Ma io so che entrò nella sala dove nessun uomo entra, quella dove i sacerdoti custodiscono la storia di Iside e del nome segreto. So che il buio là dentro odora di cedro e di cera. So che le parole si dicono a bassa voce, perché anche il muro ascolta. Le dico... le disse. Uscì all'alba. Quel giorno il sole sorse, come sempre. Il sole sorse ogni giorno, finché il re visse.","In the ninth year the king went to Iunu, the city of the sun, and would have no one with him. Not even me. I wrote it all the same: the king visited the temple of Ra and offered a thousand loaves. That is what one writes. But I know he entered the hall no man enters, the one where the priests keep the story of Isis and the secret name. I know the dark in there smells of cedar and wax. I know the words are spoken softly, because even the wall listens. I speak them... he spoke them. He came out at dawn. That day the sun rose, as always. The sun rose every day, for as long as the king lived."
 V · La mano della regina,V · La mano della regina,V · The queen's hand
 "Quando il re morì, la regina Meritneith non pianse davanti a nessuno. Chiamò gli scalpellini, di notte. Scrissi anche questo, perché uno scriba scrive tutto: che la regina fece togliere il nome del re da ogni pietra, da ogni stele, da ogni rotolo. La corte disse: odio. Io c'ero, e non era odio. Le tremavano le mani. Disse: «Senza nome non c'è pesatura. Senza pesatura la Divoratrice non avrà il suo cuore.» Poi fece portare una tavolozza da scriba, la mia... una tavolozza da scriba, e la posò nel sarcofago, sul petto, dove si posa lo scarabeo del cuore. Si chinò. Disse: «Dormi dietro un altro volto, amore mio, finché il buio non avrà dimenticato il tuo.» Non capii a chi parlasse. Ricordo la sua mano, fredda. Era sulla mia fronte.","Quando il re morì, la regina Meritneith non pianse davanti a nessuno. Chiamò gli scalpellini, di notte. Scrissi anche questo, perché uno scriba scrive tutto: che la regina fece togliere il nome del re da ogni pietra, da ogni stele, da ogni rotolo. La corte disse: odio. Io c'ero, e non era odio. Le tremavano le mani. Disse: «Senza nome non c'è pesatura. Senza pesatura la Divoratrice non avrà il suo cuore.» Poi fece portare una tavolozza da scriba, la mia... una tavolozza da scriba, e la posò nel sarcofago, sul petto, dove si posa lo scarabeo del cuore. Si chinò. Disse: «Dormi dietro un altro volto, amore mio, finché il buio non avrà dimenticato il tuo.» Non capii a chi parlasse. Ricordo la sua mano, fredda. Era sulla mia fronte.","When the king died, Queen Meritneith wept before no one. She summoned the stonecutters, by night. I wrote this down too, because a scribe writes everything: that the queen had the king's name removed from every stone, every stela, every scroll. The court said: hatred. I was there, and it was not hatred. Her hands were shaking. She said: ""Without a name there is no weighing. Without a weighing the Devourer will not have his heart."" Then she had a scribe's palette brought, mine... a scribe's palette, and laid it in the sarcophagus, on the chest, where the heart scarab is placed. She bent down. She said: ""Sleep behind another face, my love, until the dark has forgotten yours."" I did not understand whom she was speaking to. I remember her hand, cold. It was on my forehead."
+VI · Il mio nome,VI · Il mio nome,VI · My name
+"Non ero lo scriba. Lo scriba si chiamava Neferhat, e morì un anno prima di me, di febbre, con il calamo ancora in mano. Fui io a volerlo nella mia tomba, perché mi leggesse il capitolo centoventicinque anche di là. Quando morii, mia moglie prese la sua tavolozza e me la posò sul petto, e tolse il mio nome da ogni pietra perché la bilancia non potesse chiamarmi. Così mi svegliai senza volto, e credetti di essere lui. E il nome segreto di Ra, che da vivo avevo rubato al dio per non morire mai, restò chiuso nel mio cuore, nel buio, con me. Per questo il sole non sorgeva: Ra non poteva rinascere senza il suo nome. Stanotte gliel'ho restituito. Io sono Akhet. Colui che sorge all'orizzonte. E ho accettato, infine, di essere pesato.","Non ero lo scriba. Lo scriba si chiamava Neferhat, e morì un anno prima di me, di febbre, con il calamo ancora in mano. Fui io a volerlo nella mia tomba, perché mi leggesse il capitolo centoventicinque anche di là. Quando morii, mia moglie prese la sua tavolozza e me la posò sul petto, e tolse il mio nome da ogni pietra perché la bilancia non potesse chiamarmi. Così mi svegliai senza volto, e credetti di essere lui. E il nome segreto di Ra, che da vivo avevo rubato al dio per non morire mai, restò chiuso nel mio cuore, nel buio, con me. Per questo il sole non sorgeva: Ra non poteva rinascere senza il suo nome. Stanotte gliel'ho restituito. Io sono Akhet. Colui che sorge all'orizzonte. E ho accettato, infine, di essere pesato.","I was not the scribe. The scribe was called Neferhat, and he died a year before me, of fever, with his reed pen still in his hand. It was I who wanted him in my tomb, so that he would read me chapter one hundred and twenty-five even over there. When I died, my wife took his palette and laid it on my chest, and removed my name from every stone so that the scale could not call me. So I woke without a face, and believed I was him. And the secret name of Ra, which in life I had stolen from the god so as never to die, stayed locked in my heart, in the dark, with me. That is why the sun did not rise: Ra could not be reborn without his name. Tonight I gave it back. I am Akhet. He who rises on the horizon. And I have accepted, at last, to be weighed."
 "Un arco, piccolo scriba? Anche i miei raggi colpiscono da lontano. Le tue frecce porteranno un poco del mio fuoco.","Un arco, piccolo scriba? Anche i miei raggi colpiscono da lontano. Le tue frecce porteranno un poco del mio fuoco.","A bow, little scribe? My rays strike from afar too. Your arrows will carry a little of my fire."
 "Ti nascondi dietro una corda tesa? Io caccio con le zanne. Ma una freccia nel cuore della preda... sì, anche questa è caccia.","Ti nascondi dietro una corda tesa? Io caccio con le zanne. Ma una freccia nel cuore della preda... sì, anche questa è caccia.","You hide behind a drawn string? I hunt with fangs. But an arrow in the heart of the prey... yes, that is hunting too."
 L'arco di Satet. Ne annoto il peso e la tensione: una freccia è un pensiero che vola dritto. Che il tuo non esiti.,L'arco di Satet. Ne annoto il peso e la tensione: una freccia è un pensiero che vola dritto. Che il tuo non esiti.,The bow of Satet. I record its weight and its tension: an arrow is a thought that flies straight. May yours not falter.
@@ -2112,6 +2199,29 @@ Ricordi dello scriba,Ricordi dello scriba,Memories of the scribe
 Il giudizio,Il giudizio,The judgement
 Capitolo %d · %s,Capitolo %d · %s,Chapter %d · %s
 Questo papiro è ancora sigillato.,Questo papiro è ancora sigillato.,This scroll is still sealed.
+«Non ho fatto del male al debole.»,«Non ho fatto del male al debole.»,«I have not harmed the weak.»
+"Hetch-abhu, Denti Bianchi","Hetch-abhu, Denti Bianchi","Hetch-abhu, White Teeth"
+Non colpire le anime bianche,Non colpire le anime bianche,Don't strike the white souls
+«Non ho lasciato che il mio sangue bagnasse la Sala.»,«Non ho lasciato che il mio sangue bagnasse la Sala.»,«I have not let my blood stain the Hall.»
+"Am-senf, Mangiatore di Sangue","Am-senf, Mangiatore di Sangue","Am-senf, Eater of Blood"
+Più di 3 colpi subiti: il cuore pesa,Più di 3 colpi subiti: il cuore pesa,More than 3 hits taken: the heart grows heavy
+«Non ho fatto attendere chi aspettava.»,«Non ho fatto attendere chi aspettava.»,«I have not kept waiting those who waited.»
+"Usekh-nemmet, Dai Lunghi Passi","Usekh-nemmet, Dai Lunghi Passi","Usekh-nemmet, Long-Strider"
+Finisci in tempo: il cuore si alleggerisce,Finisci in tempo: il cuore si alleggerisce,Finish in time: the heart grows lighter
+«Non sono fuggito davanti al dovere.»,«Non sono fuggito davanti al dovere.»,«I have not fled before duty.»
+"Dal sesto scatto, ogni scatto pesa","Dal sesto scatto, ogni scatto pesa","From the sixth dash, every dash weighs"
+«Non ho spento la fiamma che doveva ardere.»,«Non ho spento la fiamma che doveva ardere.»,«I have not put out the flame that had to burn.»
+Tieni i nemici lontani dai bracieri,Tieni i nemici lontani dai bracieri,Keep enemies away from the braziers
+«Non ho calpestato ciò che è sacro.»,«Non ho calpestato ciò che è sacro.»,«I have not trodden on what is sacred.»
+"Fenti, il Naso","Fenti, il Naso","Fenti, the Nose"
+Non fermarti sulle lastre d'oro,Non fermarti sulle lastre d'oro,Don't stand on the golden slabs
+Colpi subiti: %d su %d,Colpi subiti: %d su %d,Hits taken: %d of %d
+Tempo: %d s,Tempo: %d s,Time: %d s
+Tempo scaduto,Tempo scaduto,Time's up
+Scatti: %d su %d,Scatti: %d su %d,Dashes: %d of %d
+La fiamma si spegne,La fiamma si spegne,The flame goes out
+Hai calpestato il sacro,Hai calpestato il sacro,You trod on the sacred
+Peso del cuore: %d,Peso del cuore: %d,Weight of the heart: %d
 prima volta con quest'arma,prima volta con quest'arma,first time with this weapon
 "«Io dimoro nel sepolto. Ciò che discende fin qui non si perde: muta forma, come il seme sotto la sabbia.»","«Io dimoro nel sepolto. Ciò che discende fin qui non si perde: muta forma, come il seme sotto la sabbia.»","«I dwell in what is buried. What descends this far is not lost: it changes form, like the seed beneath the sand.»"
 "«Nella quarta ora il sole attraversa il mio corpo e non vi porta luce. Anche la luce, per rinascere, ha bisogno del buio.»","«Nella quarta ora il sole attraversa il mio corpo e non vi porta luce. Anche la luce, per rinascere, ha bisogno del buio.»","«In the fourth hour the sun passes through my body and brings no light. Even light, to be reborn, has need of darkness.»"
@@ -2131,6 +2241,21 @@ prima volta con quest'arma,prima volta con quest'arma,first time with this weapo
 "«Quel serpente lì è buono. Lo so, è difficile fidarsi. Ma ha tenuto in vita un dio per più notti di quante io ne abbia remate.»","«Quel serpente lì è buono. Lo so, è difficile fidarsi. Ma ha tenuto in vita un dio per più notti di quante io ne abbia remate.»","""That serpent there is a good one. I know, it is hard to trust. But he has kept a god alive for more nights than I have rowed."""
 "«Bevi. È acqua di Nun, quella che c'era prima di tutto. Non ha sapore perché il sapore è venuto dopo.»","«Bevi. È acqua di Nun, quella che c'era prima di tutto. Non ha sapore perché il sapore è venuto dopo.»","""Drink. It is the water of Nun, the one that was there before everything. It has no taste because taste came later."""
 "«Oltre c'è il banco di sabbia. Io ti porto fin dove l'acqua è acqua. Dove diventa nera, la barca la spingi tu.»","«Oltre c'è il banco di sabbia. Io ti porto fin dove l'acqua è acqua. Dove diventa nera, la barca la spingi tu.»","""Beyond lies the sandbank. I take you as far as the water is water. Where it turns black, you push the boat yourself."""
+"«Io sono Ma'at, la misura. Nella Sala ogni giudice ha una legge. Non ti chiedono di essere buono: ti chiedono di essere esatto.»","«Io sono Ma'at, la misura. Nella Sala ogni giudice ha una legge. Non ti chiedono di essere buono: ti chiedono di essere esatto.»","«I am Ma'at, the measure. In the Hall every judge has a law. They don't ask you to be good: they ask you to be exact.»"
+"«Il tuo cuore andrà sulla bilancia, contro la mia piuma. Ogni legge che infrangi è un granello. I granelli si sommano, e i giudici colpiscono più forte chi pesa.»","«Il tuo cuore andrà sulla bilancia, contro la mia piuma. Ogni legge che infrangi è un granello. I granelli si sommano, e i giudici colpiscono più forte chi pesa.»","«Your heart will go on the scale, against my feather. Every law you break is a grain. The grains add up, and the judges strike harder at those who weigh.»"
+«Due sale senza colpa e la bilancia dimentica un granello. Non è perdono. È misura.»,«Due sale senza colpa e la bilancia dimentica un granello. Non è perdono. È misura.»,«Two halls without guilt and the scale forgets a grain. It is not forgiveness. It is measure.»
+"«Il Tribunale dei Tre tiene una sola piuma. Solo chi la regge può essere ferito. Guarda la piuma, non la spada.»","«Il Tribunale dei Tre tiene una sola piuma. Solo chi la regge può essere ferito. Guarda la piuma, non la spada.»","«The Tribunal of Three holds a single feather. Only the one who holds it can be wounded. Watch the feather, not the sword.»"
+"«Ammit non odia nessuno. Mangia ciò che pesa. Finché la bilancia non pende dalla tua parte, i tuoi colpi le scivolano addosso come pioggia sul granito.»","«Ammit non odia nessuno. Mangia ciò che pesa. Finché la bilancia non pende dalla tua parte, i tuoi colpi le scivolano addosso come pioggia sul granito.»","«Ammit hates no one. She eats what weighs. Until the scale tips in your favour, your blows slide off her like rain on granite.»"
+"«Quando Ammit si scaglia, non fuggire lontano: passale attraverso all'ultimo istante. La bilancia ama chi non trema.»","«Quando Ammit si scaglia, non fuggire lontano: passale attraverso all'ultimo istante. La bilancia ama chi non trema.»","«When Ammit lunges, don't flee far: pass through her at the very last instant. The scale loves those who do not tremble.»"
+«Lei sputa i cuori dei dannati sul pavimento e poi li riprende. Spezzali prima: ogni cuore che le togli è un granello sulla tua piuma.»,«Lei sputa i cuori dei dannati sul pavimento e poi li riprende. Spezzali prima: ogni cuore che le togli è un granello sulla tua piuma.»,«She spits the hearts of the damned onto the floor and then takes them back. Break them first: every heart you take from her is a grain on your feather.»
+"«Quando l'acqua nera sale, Ammit si nasconde e divora. Non lasciarle i suoi cuccioli: se li mangia, guarisce.»","«Quando l'acqua nera sale, Ammit si nasconde e divora. Non lasciarle i suoi cuccioli: se li mangia, guarisce.»","«When the black water rises, Ammit hides and devours. Don't leave her cubs to her: if she eats them, she heals.»"
+«Alla fine la vedrai due volte. Una è vera e una è una menzogna. La menzogna non ha ombra.»,«Alla fine la vedrai due volte. Una è vera e una è una menzogna. La menzogna non ha ombra.»,«In the end you will see her twice. One is true and one is a lie. The lie casts no shadow.»
+"«E quando starà per cadere proverà a mangiare il tuo cuore. Resisti. Più il cuore è leggero, più breve sarà la notte.»","«E quando starà per cadere proverà a mangiare il tuo cuore. Resisti. Più il cuore è leggero, più breve sarà la notte.»","«And when she is about to fall she will try to eat your heart. Endure. The lighter the heart, the shorter the night.»"
+«La dodicesima ora. L'ultima. Da qui la mia barca non va oltre: davanti alla Sala si arriva a piedi. Lo hanno fatto tutti. Anche i re.»,«La dodicesima ora. L'ultima. Da qui la mia barca non va oltre: davanti alla Sala si arriva a piedi. Lo hanno fatto tutti. Anche i re.»,«The twelfth hour. The last. From here my boat goes no further: one reaches the Hall on foot. Everyone has. Even kings.»
+«Quest'acqua brucia i colpevoli. Tu ci hai messo le mani e non urli. Interessante.»,«Quest'acqua brucia i colpevoli. Tu ci hai messo le mani e non urli. Interessante.»,«This water burns the guilty. You put your hands in it and you don't scream. Interesting.»
+"«Ti ho portato per tutta la notte, e non mi hai mai detto il tuo nome. Forse non lo sai. Forse lo saprai di là.»","«Ti ho portato per tutta la notte, e non mi hai mai detto il tuo nome. Forse non lo sai. Forse lo saprai di là.»","«I have carried you through the whole night, and you never told me your name. Maybe you don't know it. Maybe you'll know it over there.»"
+"«Quando un re moriva, ero io a portarlo qui. Uno, una volta, salì sulla mia barca senza volto. Mi pagò il doppio perché non facessi domande. Non le feci.»","«Quando un re moriva, ero io a portarlo qui. Uno, una volta, salì sulla mia barca senza volto. Mi pagò il doppio perché non facessi domande. Non le feci.»","«When a king died, I was the one who brought him here. One, once, boarded my boat without a face. He paid me double so I wouldn't ask questions. I didn't ask any.»"
+"«Se vinci, non ci rivedremo. Il sole non ha bisogno di traghettatori. Non dirlo come se fosse una cosa triste.»","«Se vinci, non ci rivedremo. Il sole non ha bisogno di traghettatori. Non dirlo come se fosse una cosa triste.»","«If you win, we won't see each other again. The sun has no need of ferrymen. Don't say it as if it were a sad thing.»"
 "«Qui la mia barca si ferma. Non per stanchezza: anche il Fiume, a quest'ora, trattiene il respiro prima della sabbia.»","«Qui la mia barca si ferma. Non per stanchezza: anche il Fiume, a quest'ora, trattiene il respiro prima della sabbia.»","«Here my barque stops. Not from weariness: even the River, at this hour, holds its breath before the sand.»"
 "«Oltre quella duna l'acqua finisce. La barca la trascineranno, come trascinarono quella di Ra quando il dio era vecchio. Sali quando sei pronto.»","«Oltre quella duna l'acqua finisce. La barca la trascineranno, come trascinarono quella di Ra quando il dio era vecchio. Sali quando sei pronto.»","«Beyond that dune the water ends. They will drag the barque, as they dragged Ra's when the god was old. Board when you are ready.»"
 "«Ho portato re e ladri, scribi e sacerdoti. Ognuno credeva che il viaggio finisse all'altra riva. Nessuno ha mai chiesto dove finisce il Fiume.»","«Ho portato re e ladri, scribi e sacerdoti. Ognuno credeva che il viaggio finisse all'altra riva. Nessuno ha mai chiesto dove finisce il Fiume.»","«I have carried kings and thieves, scribes and priests. Each believed the journey ended at the other shore. No one ever asked where the River ends.»"
@@ -2171,6 +2296,7 @@ Il gatto di Bastet,Il gatto di Bastet,The cat of Bastet
 "Un gatto vive nella Sala: ti segue, si lascia accarezzare e ogni tanto ti porta un po' di Ka davanti al cancello.","Un gatto vive nella Sala: ti segue, si lascia accarezzare e ogni tanto ti porta un po' di Ka davanti al cancello.","A cat lives in the Hall: it follows you, lets you pet it, and now and then brings you a little Ka in front of the gate."
 "I gatti erano sacri a Bastet. Chi ne uccideva uno, anche per sbaglio, rischiava la vita; quando un gatto moriva, la famiglia si radeva le sopracciglia in segno di lutto.","I gatti erano sacri a Bastet. Chi ne uccideva uno, anche per sbaglio, rischiava la vita; quando un gatto moriva, la famiglia si radeva le sopracciglia in segno di lutto.","Cats were sacred to Bastet. Killing one, even by accident, could cost you your life; when a cat died, the family shaved their eyebrows in mourning."
 +%d Lapislazzuli,+%d Lapislazzuli,+%d Lapis lazuli
+Due Verità,Due Verità,Two Truths
 Wernes,Wernes,Wernes
 Esci,Esci,Exit
 Il tempo rallenta,Il tempo rallenta,Time slows down
@@ -2673,6 +2799,11 @@ USA,USA,USE
 ENTRA,ENTRA,ENTER
 PARLA,PARLA,TALK
 Ruota il telefono in orizzontale,Ruota il telefono in orizzontale,Turn your phone sideways
+LA PIUMA,LA PIUMA,THE FEATHER
+Un trono è vuoto,Un trono è vuoto,A throne is empty
+Ma la sua legge resta: il trono colpisce ancora,Ma la sua legge resta: il trono colpisce ancora,But its law remains: the throne still strikes
+L'ultimo giudice,L'ultimo giudice,The last judge
+Tiene la piuma e tutte e tre le leggi,Tiene la piuma e tutte e tre le leggi,He holds the feather and all three laws
 la levetta sinistra,la levetta sinistra,the left stick
 la levetta a sinistra,la levetta a sinistra,the stick on the left
 W A S D (o le frecce),W A S D (o le frecce),W A S D (or the arrows)
@@ -2768,7 +2899,7 @@ Tocca le frecce per cambiare · tocca fuori per chiudere,Tocca le frecce per cam
 Su e giù per scegliere · sinistra e destra per cambiare · Esc / B per chiudere,Su e giù per scegliere · sinistra e destra per cambiare · Esc / B per chiudere,Up and down to choose · left and right to change · Esc / B to close
 MUSICA,MUSICA,MUSIC
 "Kevin MacLeod (incompetech.com), licenza Creative Commons: By Attribution 4.0 — creativecommons.org/licenses/by/4.0","Kevin MacLeod (incompetech.com), licenza Creative Commons: By Attribution 4.0 — creativecommons.org/licenses/by/4.0","Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 — creativecommons.org/licenses/by/4.0"
-"«Volatile Reaction» (Am-heh) · «Curse of the Scarab» (Serket) · «Clash Defiant» e «The Descent» (Aker) · «Tabuk» (la terra di Sokar) · «Drums of the Deep», «Grim Idol» e «Killers» (la caverna di Apopi). Brani accorciati e portati allo stesso volume.","«Volatile Reaction» (Am-heh) · «Curse of the Scarab» (Serket) · «Clash Defiant» e «The Descent» (Aker) · «Tabuk» (la terra di Sokar) · «Drums of the Deep», «Grim Idol» e «Killers» (la caverna di Apopi). Brani accorciati e portati allo stesso volume.","""Volatile Reaction"" (Am-heh) · ""Curse of the Scarab"" (Serket) · ""Clash Defiant"" and ""The Descent"" (Aker) · ""Tabuk"" (the land of Sokar) · ""Drums of the Deep"", ""Grim Idol"" and ""Killers"" (the cavern of Apep). Tracks shortened and levelled to the same volume."
+"«Volatile Reaction» (Am-heh) · «Curse of the Scarab» (Serket) · «Clash Defiant» e «The Descent» (Aker) · «Tabuk» (la terra di Sokar) · «Drums of the Deep», «Grim Idol» e «Killers» (la caverna di Apopi) · «Rites», «Unholy Knight», «Failing Defense», «Crossing the Chasm» e «Ossuary 6 - Air» (la Sala delle Due Verità). Brani accorciati e portati allo stesso volume.","«Volatile Reaction» (Am-heh) · «Curse of the Scarab» (Serket) · «Clash Defiant» e «The Descent» (Aker) · «Tabuk» (la terra di Sokar) · «Drums of the Deep», «Grim Idol» e «Killers» (la caverna di Apopi) · «Rites», «Unholy Knight», «Failing Defense», «Crossing the Chasm» e «Ossuary 6 - Air» (la Sala delle Due Verità). Brani accorciati e portati allo stesso volume.","«Volatile Reaction» (Am-heh) · «Curse of the Scarab» (Serket) · «Clash Defiant» and «The Descent» (Aker) · «Tabuk» (the land of Sokar) · «Drums of the Deep», «Grim Idol» and «Killers» (Apep's cavern) · «Rites», «Unholy Knight», «Failing Defense», «Crossing the Chasm» and «Ossuary 6 - Air» (the Hall of the Two Truths). Tracks shortened and brought to the same volume."
 "«Arabesque» di brainiac256, licenza Creative Commons Attribution 3.0 (i guardiani delle porte).","«Arabesque» di brainiac256, licenza Creative Commons Attribution 3.0 (i guardiani delle porte).","""Arabesque"" by brainiac256, licensed under Creative Commons Attribution 3.0 (the guardians of the gates)."
 "«Desert Mystic» di PolygonDan, «Desert Loop» di iamoneabe, «Frozen Desert» di Dizzy Crow: CC0, da opengameart.org.","«Desert Mystic» di PolygonDan, «Desert Loop» di iamoneabe, «Frozen Desert» di Dizzy Crow: CC0, da opengameart.org.","""Desert Mystic"" by PolygonDan, ""Desert Loop"" by iamoneabe, ""Frozen Desert"" by Dizzy Crow: CC0, from opengameart.org."
 SUONI E CARATTERI,SUONI E CARATTERI,SOUNDS AND FONTS
@@ -2912,6 +3043,11 @@ L'ira di Am-heh,L'ira di Am-heh,Wrath of Am-heh
 Am-heh ha due mosse in più: il doppio balzo e l'anello di fuoco.,Am-heh ha due mosse in più: il doppio balzo e l'anello di fuoco.,Am-heh has two extra moves: the double leap and the ring of fire.
 L'ira di Aker,L'ira di Aker,The Wrath of Aker
 "Ieri e Domani cominciano già infuriati, e quando uno cade la furia del sopravvissuto è doppia.","Ieri e Domani cominciano già infuriati, e quando uno cade la furia del sopravvissuto è doppia.","Yesterday and Tomorrow start out enraged, and when one falls the survivor's fury is doubled."
+Ruggito del Giudizio,Ruggito del Giudizio,Roar of Judgement
+STORDITA,STORDITA,STUNNED
+Divora i cuori che non superano il giudizio,Divora i cuori che non superano il giudizio,She devours the hearts that fail the judgement
+Ammit · colonne: %d,Ammit · colonne: %d,Ammit · pillars: %d
+"«Volatile Reaction» (Am-heh) · «Curse of the Scarab» (Serket) · «Clash Defiant» e «The Descent» (Aker) · «Tabuk» (la terra di Sokar) · «Drums of the Deep», «Grim Idol» e «Killers» (la caverna di Apopi). Brani accorciati e portati allo stesso volume.","«Volatile Reaction» (Am-heh) · «Curse of the Scarab» (Serket) · «Clash Defiant» e «The Descent» (Aker) · «Tabuk» (la terra di Sokar) · «Drums of the Deep», «Grim Idol» e «Killers» (la caverna di Apopi). Brani accorciati e portati allo stesso volume.","""Volatile Reaction"" (Am-heh) · ""Curse of the Scarab"" (Serket) · ""Clash Defiant"" and ""The Descent"" (Aker) · ""Tabuk"" (the land of Sokar) · ""Drums of the Deep"", ""Grim Idol"" and ""Killers"" (the cavern of Apep). Tracks shortened and levelled to the same volume."
 La spazzata della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.,La spazzata della lancia fa il %d%% di danni in più e scaglia i nemici il doppio più lontano.,The spear's sweep deals %d%% more damage and hurls enemies twice as far.
 "Spazzata +%d%%, spinta ×2","Spazzata +%d%%, spinta ×2","Sweep +%d%%, knockback ×2"
 Affondi lunghi e stretti; il terzo è un'ampia spazzata.,Affondi lunghi e stretti; il terzo è un'ampia spazzata.,"Long, narrow thrusts; the third is a wide sweep."
@@ -3187,7 +3323,6 @@ Subisci il 15% di danni in più.,Subisci il 15% di danni in più.,You take 15% m
 -6% velocità,-6% velocità,-6% speed
 +15% danni subiti,+15% danni subiti,+15% damage taken
 Vita,Vita,Health
-"Ammit, la Divoratrice","Ammit, la Divoratrice","Ammit, the Devourer"
 Il Serpente della Porta,Il Serpente della Porta,The Serpent of the Gate
 Ogni porta del Duat ha il suo guardiano,Ogni porta del Duat ha il suo guardiano,Every gate of the Duat has its guardian
 Rosso = sta per colpire. Quando la mummia carica premi %s: durante lo scatto nulla ti tocca. Schivala 2 volte.,Rosso = sta per colpire. Quando la mummia carica premi %s: durante lo scatto nulla ti tocca. Schivala 2 volte.,Red = about to strike. When the mummy charges press %s: nothing touches you while dashing. Dodge it twice.
@@ -3256,7 +3391,6 @@ Acqua del Nilo: recuperi il %d%% della vita. Ultima stanza prima di Ammit,Acqua 
 La via verso Ammit è aperta,La via verso Ammit è aperta,The way to Ammit is open
 Attenzione: la maledizione ti seguirà anche contro Ammit,Attenzione: la maledizione ti seguirà anche contro Ammit,Beware: the curse will follow you against Ammit too
 Ammit ti cede il suo Sekhem,Ammit ti cede il suo Sekhem,Ammit yields her Sekhem to you
-Ammit è caduta,Ammit è caduta,Ammit has fallen
 Il primo cancello del Duat si apre,Il primo cancello del Duat si apre,The first gate of the Duat opens
 "
 Con %s hai già la Lacrima di Ammit: prova un'altra arma, o un Peso del Cuore più alto","
@@ -3556,3 +3690,22 @@ Al primo raggio il loto rinasce.,Al primo raggio il loto rinasce.,At the first r
 Il cobra mira agli occhi.,Il cobra mira agli occhi.,The cobra aims for the eyes.
 Il fiume ruggisce quando sale.,Il fiume ruggisce quando sale.,The river roars as it rises.
 L'anima lascia il corpo e prende il volo.,L'anima lascia il corpo e prende il volo.,The soul leaves the body and takes flight.
+la sentenza di un giudice,la sentenza di un giudice,
+un cucciolo di Ammit,un cucciolo di Ammit,
+un babbuino scriba,un babbuino scriba,
+un geroglifo del babbuino,un geroglifo del babbuino,
+un custode delle porte,un custode delle porte,
+un giudice del Tribunale,un giudice del Tribunale,
+le fiamme di Abbraccia-Fiamma,le fiamme di Abbraccia-Fiamma,
+il balzo di Spezza-Ossa,il balzo di Spezza-Ossa,
+l'onda di Spezza-Ossa,l'onda di Spezza-Ossa,
+il Divoratore d'Ombre alle tue spalle,il Divoratore d'Ombre alle tue spalle,
+il raggio di Abbraccia-Fiamma,il raggio di Abbraccia-Fiamma,
+un trono vuoto,un trono vuoto,
+il balzo di Ammit,il balzo di Ammit,
+il morso di Ammit,il morso di Ammit,
+la carica di Ammit,la carica di Ammit,
+la pestata di Ammit,la pestata di Ammit,
+la zampata di Ammit,la zampata di Ammit,
+Ammit dall'acqua nera,Ammit dall'acqua nera,
+i cuori che piovono,i cuori che piovono,

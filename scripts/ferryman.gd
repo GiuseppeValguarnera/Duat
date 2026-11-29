@@ -48,6 +48,13 @@ const LINES_APEP := [
 	"«La luce di Ra passa ancora tra le rocce. Quando la vedi, non restare a guardarla: colpisci. Dura meno di una preghiera.»",
 	"«Il torchio di Shezmu cigola fin qui. Ogni cigolio è qualcuno che non ha pagato il passaggio.»",
 ]
+const LINES_HALL := [
+	"«La Sala. Qui non vendo per guadagno: vendo perché è l'ultima volta che qualcuno compra qualcosa da me.»",
+	"«Quarantadue giudici. Uno per ogni peccato che un uomo può non aver commesso. La lista è lunga perché gli uomini sono fantasiosi.»",
+	"«Ammit ha mangiato più cuori di quante monete io abbia mai contato. E io ne ho contate tante.»",
+	"«Non guardare la bilancia mentre combatti. Guardala dopo. Durante, guarda chi ti vuole morto.»",
+	"«Il Tribunale dei Tre ha giudicato anche me, una volta. Sono ancora qui, quindi immagina come è andata.»",
+]
 const LINES_WORRIED := [
 	"«Il tuo re aveva paura di questa barca. Anche da vivo, nelle feste del Fiume, saliva sempre per ultimo.»",
 	"«Non guardarmi così. Io vedo solo il passato. E il tuo è... affollato.»",
@@ -69,7 +76,9 @@ static func trust() -> int:
 
 ## Una frase di Mahaf adatta al punto della storia (a volte una di quelle di prima).
 static func line() -> String:
-	if Run.region >= 3 and randf() < 0.5:
+	if Run.region >= 4 and randf() < 0.5:
+		return Lang.t(LINES_HALL.pick_random())
+	if Run.region == 3 and randf() < 0.5:
 		return Lang.t(LINES_APEP.pick_random())
 	if Run.region == 2 and randf() < 0.5:
 		return Lang.t(LINES_SOKAR.pick_random())
@@ -85,7 +94,10 @@ static func _available() -> Array:
 	var pools := [LINES, LINES_CURIOUS, LINES_WORRIED]
 	var out := []
 	# a Sokar le frasi della quarta ora vengono prima: sono quelle che non hai ancora sentito
-	if Run.region >= 3:
+	if Run.region >= 4:
+		for i in range(LINES_HALL.size()):
+			out.append(["mahaf_h_%d" % i, LINES_HALL[i]])
+	if Run.region == 3:
 		for i in range(LINES_APEP.size()):
 			out.append(["mahaf_a_%d" % i, LINES_APEP[i]])
 	if Run.region == 2:

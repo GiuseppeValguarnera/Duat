@@ -42,6 +42,11 @@ Modifiche: ricodificati in Ogg Vorbis (~80 kbps), portati a −16 LUFS, i più l
 | room_r3.ogg | Drums of the Deep (primi 170 s) | stanze del Banco di Apopi |
 | guard_r3.ogg | Grim Idol (primi 176 s) | Shezmu |
 | boss_r3.ogg | Killers (primi 184 s) | Apopi |
+| room_r4.ogg | Rites | stanze della Sala delle Due Verità |
+| guard_r4.ogg | Unholy Knight | il Tribunale dei Tre |
+| boss_r4.ogg | Failing Defense | Ammit, prima e seconda fase |
+| boss_r4b.ogg | Crossing the Chasm (primi 180 s) | Ammit, terza e quarta fase |
+| rest_r4.ogg | Ossuary 6 - Air (primi 180 s) | il Lago dei Giusti (sosta prima della Sala) |
 
 File presi da https://github.com/Sayshal/minstrel-packs-music-01 e https://github.com/dinglegames/dingle-radio
 (che li ridistribuiscono con la stessa licenza).

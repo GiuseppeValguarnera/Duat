@@ -27,6 +27,11 @@ done
 for room in 1 4 8 5 11; do
   DUAT_NOTUT=1 DUAT_START_REGION=3 DUAT_START_ROOM=$room HOME="$HOMEDIR" timeout 60 "$G" --headless --path . --quit-after 900 res://scenes/game.tscn >> "$OUT/run.txt" 2>&1
 done
+# la Sala delle Due Verità (quarta regione): stanze 1, 4, 8, Tribunale (5) e Ammit (11), poi la prova completa
+for room in 1 4 8 5 11; do
+  DUAT_NOTUT=1 DUAT_START_REGION=4 DUAT_START_ROOM=$room HOME="$HOMEDIR" timeout 60 "$G" --headless --path . --quit-after 900 res://scenes/game.tscn >> "$OUT/run.txt" 2>&1
+done
+DUAT_NOTUT=1 HOME="$HOMEDIR" timeout 400 "$G" --headless --fixed-fps 60 --path . --script res://tools/dev/hallsmoke.gd >> "$OUT/run.txt" 2>&1
 # arco e flagello: colpi, attacco caricato e in scatto con tutti i loro doni (tools/dev/weaponsmoke.gd)
 for w in arco flagello khopesh artigli scettro; do
   DUAT_NOTUT=1 DUAT_START_ROOM=2 DUAT_WEAPON=$w HOME="$HOMEDIR" timeout 90 "$G" --headless --path . --script res://tools/dev/weaponsmoke.gd >> "$OUT/run.txt" 2>&1

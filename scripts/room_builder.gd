@@ -124,6 +124,9 @@ func floor_ok(p: Vector2) -> bool:
 ## che prendono il posto di altrettanti spuntoni.
 func place_elements() -> void:
 	var r := Run.room
+	if Run.region >= 4:
+		_place_hall()
+		return
 	if Run.region >= 3:
 		_place_apep(r)
 		return
@@ -156,6 +159,22 @@ func place_elements() -> void:
 ##  - mai trappole sull'entrata o davanti alle porte, e il centro resta libero (floor_ok).
 ## Il Banco di Apopi: pozze fisse di Isfet (2-4), spire di Apopi sotto il pavimento (1-3, dalla
 ## seconda stanza), spuntoni dalla quarta. Niente acqua né fiumi: qui il fiume l'ha bevuto il serpente.
+## La Sala delle Due Verità (blocco 29): niente trappole né pozze. La regola della stanza è la legge del
+## giudice (Maat.Laws): i suoi pezzi (bracieri, lastre d'oro) e, per «debole», le anime innocenti.
+func _place_hall() -> void:
+	if Run.law == "":
+		return
+	var laws := Maat.Laws.new()
+	laws.law = Run.law
+	g.world.add_child(laws)
+	Maat.place(self, Run.law)
+	if Run.law == "debole":
+		for i in range(2 + (1 if Run.room >= 5 else 0)):
+			var soul: Enemy = g.ENEMIES["innocent"].instantiate()
+			soul.position = free_spot()
+			g.world.add_child(soul)
+
+
 func _place_apep(r: int) -> void:
 	var spots: Array = []
 	var kind: String = Run.apep_type

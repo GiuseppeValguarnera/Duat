@@ -18,7 +18,7 @@ static func _pick(lines: Array) -> String:
 ## (morte contro il guardiano), "boss" (contro il boss), "hazard" (uccisi dal terreno della regione),
 ## "win" (il boss della regione battuto). "{piano}" diventa la profondità totale (Run.depth).
 ## Le frasi sono dentro una funzione (non una costante) perché Lang.t le traduca.
-const HAZARD_KILLERS := ["fiume", "buca", "falco", "isfet", "spira", "trappola", "grata", "olio", "piastra"]
+const HAZARD_KILLERS := ["fiume", "buca", "falco", "isfet", "spira", "trappola", "grata", "olio", "piastra", "trono"]
 
 
 static func death_table() -> Dictionary:
@@ -152,6 +152,48 @@ static func death_table() -> Dictionary:
 				Lang.t("Hai attraversato il cuore della notte. Resta una porta sola. La conosci: ci passi davanti ogni volta che torni."),
 			],
 		},
+		4: {
+			"bands": [
+				[1, 3, [
+					Lang.t("La Sala ti ha guardato entrare, e ti ha visto cadere. Quarantadue giudici, e nessuno ha distolto lo sguardo."),
+					Lang.t("Piano {piano}. Ogni giudice ha una legge. Ascoltala prima di sguainare l'arma: è scritta sulla porta."),
+					Lang.t("Sei arrivato alla mia bilancia, Scriba. Non pensavo di vederti così presto. Né così spesso."),
+				]],
+				[4, 6, [
+					Lang.t("Piano {piano}. Il cuore pesante rende i colpi più duri. Due sale senza colpa, e la bilancia dimentica."),
+					Lang.t("Il custode delle porte para chi lo guarda negli occhi. Giragli attorno, o spezzagli la guardia."),
+					Lang.t("Piano {piano}. Il babbuino scrive in ordine, e in ordine esplode. Leggi le tacche come leggeresti un papiro."),
+					Lang.t("Chi è dentro l'anello del giudice deve attraversarlo. Non fuggire: passa."),
+				]],
+				[7, 10, [
+					Lang.t("Piano {piano}. Così vicino alla bilancia. Lei ti ha sentito, Scriba. Ha fame da prima che tu nascessi."),
+					Lang.t("Le leggi non si stancano. Tu sì. Per questo i giudici vincono quasi sempre."),
+					Lang.t("Piano {piano}. Un'anima innocente non ti ha fatto nulla. Ricordalo, quando colpisci alla cieca."),
+				]],
+			],
+			"guardian": [
+				Lang.t("Il Tribunale dei Tre non ha fretta. Ha giudicato re e dèi minori, e tutti hanno aspettato il loro turno."),
+				Lang.t("Solo chi tiene la piuma sanguina. Hai colpito la pietra, Scriba, mentre il fuoco ti guardava."),
+				Lang.t("Piano {piano}. Scegli chi abbattere per primo: il suo trono resterà, e la sua legge con lui."),
+				Lang.t("L'ultimo giudice le conosce tutte. Lascia per ultimo quello che temi di meno."),
+			],
+			"boss": [
+				Lang.t("Ammit ha mangiato il tuo cuore, Scriba. Ma un cuore senza nome non sazia: ti ha sputato qui."),
+				Lang.t("La Divoratrice non odia. Pesa e mangia. Stanotte il tuo cuore pesava ancora troppo."),
+				Lang.t("Piano {piano}. La bilancia pende solo per chi non trema. Passale attraverso, all'ultimo istante."),
+				Lang.t("Una era vera e una era menzogna. La menzogna non ha ombra: guarda il pavimento, non lei."),
+				Lang.t("Quando vuole il tuo cuore, resisti. Più è leggero, più breve è la sua fame."),
+			],
+			"boss_tip": Lang.t("All'inizio la sua corazza non si scalfisce: schiva all'ultimo i suoi colpi grandi e spezza i cuori che sputa, finché la bilancia non pende. Poi colpisci."),
+			"hazard": [
+				Lang.t("Non è stata una zanna. È stata la legge. Nella Sala anche il pavimento giudica."),
+				Lang.t("Il trono vuoto ricorda la mossa del suo giudice. Guarda i troni, non solo chi siede."),
+			],
+			"win": [
+				Lang.t("Il sole è sorto, Akhet. Lo hai riportato tu."),
+				Lang.t("La bilancia si è fermata in pari. Non succedeva da prima delle piramidi."),
+			],
+		},
 	}
 
 
@@ -171,7 +213,7 @@ static func death_line(reg: int, rm: int, killer: String, boss: bool) -> Array:
 		return out
 	if killer in HAZARD_KILLERS and t.has("hazard"):
 		return [_with_depth(_pick(t["hazard"]), reg, rm)]
-	if rm == Run.GUARDIAN_ROOM and (killer.begins_with("serpent") or killer in ["serket", "scorpion", "shezmu", "mannaia", "vaso", "grape"]):
+	if rm == Run.GUARDIAN_ROOM and (killer.begins_with("serpent") or killer.begins_with("giudice") or killer in ["serket", "scorpion", "shezmu", "mannaia", "vaso", "grape", "judge"]):
 		return [_with_depth(_pick(t["guardian"]), reg, rm)]
 	for band in t["bands"]:
 		if rm >= int(band[0]) and rm <= int(band[1]):
@@ -398,6 +440,17 @@ static func story() -> Array:
 			Lang.t("Sei disceso oltre l'orizzonte. Ora sei nella settima ora: il banco di sabbia di Apopi."),
 			Lang.t("Là il serpente beve il fiume, e la barca di Ra resta in secca. Accade ogni notte, da prima che esistessero le notti."),
 			Lang.t("Apopi non ha padre e non ha fine. Non cerca te, Scriba. Cerca qualcosa, e crede che tu sappia dov'è. Vorrei saperlo anch'io.")]},
+		{"id": "hall0", "if": Meta.hall_seen and Meta.devourer_wins == 0, "lines": [
+			Lang.t("Sei arrivato alla mia Sala, Scriba. La conosco meglio di chiunque: ci sto da quattromila anni, accanto alla bilancia."),
+			Lang.t("Lì ogni giudice dice la sua legge, e io peso. Non barare con loro. I giudici non si arrabbiano: annotano. E il tuo cuore, alla fine, porterà tutto quello che hanno annotato."),
+			Lang.t("Ammit aspetta sotto il piatto. Non cercare di ucciderla come hai ucciso gli altri: prima la bilancia deve pendere dalla tua parte.")]},
+		{"id": "hall1", "if": Meta.hall_seen and Meta.tribunal_wins >= 1 and Meta.devourer_wins == 0, "lines": [
+			Lang.t("Hai sciolto il Tribunale dei Tre. Hept-shet, Set-qesu, Am-khaibit: li ho visti giudicare faraoni. Non li avevo mai visti alzarsi dal trono."),
+			Lang.t("Ora resta lei. Ammit non ti odia. Ti ha aspettato. Lo sai, vero, che ti ha aspettato?")]},
+		{"id": "ammit_fin", "if": Meta.devourer_wins >= 1, "lines": [
+			Lang.t("Lo hai capito, infine. Lo avevo capito anch'io, da un po'. Un cuore senza nome che porta dentro il nome di un dio: c'era una sola anima, nel Duat, che potesse essere così."),
+			Lang.t("Bentornato, Akhet. Il sole è sorto, e la bilancia si è fermata in pari. Tua moglie ti ha nascosto per amore; tu ti sei lasciato pesare per coraggio. Ma'at ha deciso che le due cose si equivalgono."),
+			Lang.t("Puoi scendere ancora, se vuoi. La notte torna ogni sera, e qualcuno deve accompagnare la barca. Ma adesso lo farai con il tuo nome.")]},
 		{"id": "serdab0", "if": Meta.serdab_missed >= 1 and Meta.serdab_opened == 0, "lines": [
 			Lang.t("Le pareti del Duat sono vecchie, Scriba. Alcune respirano: le senti brontolare, e la polvere cade loro dalla bocca."),
 			Lang.t("I vivi muravano ciò che amavano: una statua del Ka, un piccolo tesoro. Un muro che respira è un muro che nasconde. E un muro, si sa, cede a chi bussa abbastanza forte.")]},

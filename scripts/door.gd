@@ -68,11 +68,13 @@ func reward_label() -> String:
 		"heal":
 			return Lang.t("Cura")
 		"boss":
+			if Run.region >= 4:
+				return Lang.t("Ammit")
 			return Lang.t("Apopi") if Run.region >= 3 else (Lang.t("Aker") if Run.region == 2 else Lang.t("Am-heh"))
 		"guardian":
 			return Lang.t("Guardiano")
 		"region":
-			return Lang.t("Sokar")
+			return Lang.t("La Sala") if Run.region >= 3 else (Lang.t("Apopi") if Run.region == 2 else Lang.t("Sokar"))
 		"shop":
 			return Lang.t("Traghettatore")
 		"ptah":
@@ -107,18 +109,24 @@ func _base_description() -> String:
 		"heal":
 			return Lang.t("Acqua del Nilo: recuperi il %d%% della vita") % roundi(Run.nile_heal() * 100.0)
 		"boss":
+			if Run.region >= 4:
+				return Lang.t("L'aula del giudizio: Ammit, la Divoratrice, aspetta sotto la bilancia. È l'ultima porta")
 			if Run.region >= 3:
 				return Lang.t("Il banco di sabbia: Apopi ha bevuto il fiume e la barca di Ra è arenata. Respingilo")
 			if Run.region == 2:
 				return Lang.t("La porta dell'orizzonte: Aker, il leone dalle due teste, custodisce il passaggio del sole")
 			return Lang.t("Cancello della Prima Ora: Am-heh, il Divoratore di Milioni, ti aspetta nel suo lago di fuoco")
 		"guardian":
+			if Run.region >= 4:
+				return Lang.t("Il Tribunale dei Tre: tre giudici, una sola piuma. Battili per un dono di livello superiore")
 			if Run.region >= 3:
 				return Lang.t("Il torchio di Shezmu: il dio che spreme i dannati custodisce la via. Battilo per un dono di livello superiore")
 			if Run.region == 2:
 				return Lang.t("Il tempio di Serket: la dea scorpione custodisce il deserto. Battila per un dono di livello superiore")
 			return Lang.t("La Porta di mezzo: il Serpente che la custodisce. Battilo per un dono di livello superiore")
 		"region":
+			if Run.region >= 3:
+				return Lang.t("La porta della dodicesima ora: oltre, la Sala delle Due Verità")
 			if Run.region >= 2:
 				return Lang.t("La porta della settima ora: oltre, il Banco di Apopi")
 			return Lang.t("La porta della quarta ora: oltre, la terra di Sokar")

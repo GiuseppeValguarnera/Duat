@@ -67,7 +67,7 @@ Dopo ogni boss si sblocca un ricordo: un breve racconto delle imprese di Akhet, 
 
 | V | 1ª vittoria su Apopi | La mano della regina | la regina fa cancellare il nome del re per salvarlo dalla pesatura e posa nel sarcofago una tavolozza da scriba | "la mia... una tavolozza da scriba" e la chiusa: "Era sulla mia fronte" |
 
-I ricordi di Sokar e del Banco di Apopi compaiono nei Papiri solo dopo esserci arrivati. Manca l'ultimo, tutto in prima persona (tappa 4).
+I ricordi di Sokar e del Banco di Apopi compaiono nei Papiri solo dopo esserci arrivati. L'ultimo (VI «Il mio nome», tappa 4) è in prima persona: lo scriba era Neferhat, il re è Akhet (blocco 29).
 
 ## Il registro delle voci
 

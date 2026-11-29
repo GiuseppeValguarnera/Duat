@@ -349,7 +349,7 @@ var page_kind := "colpi"
 const CREDITS := [
 	"MUSICA",
 	"Kevin MacLeod (incompetech.com), licenza Creative Commons: By Attribution 4.0 — creativecommons.org/licenses/by/4.0",
-	"«Volatile Reaction» (Am-heh) · «Curse of the Scarab» (Serket) · «Clash Defiant» e «The Descent» (Aker) · «Tabuk» (la terra di Sokar) · «Drums of the Deep», «Grim Idol» e «Killers» (la caverna di Apopi). Brani accorciati e portati allo stesso volume.",
+	"«Volatile Reaction» (Am-heh) · «Curse of the Scarab» (Serket) · «Clash Defiant» e «The Descent» (Aker) · «Tabuk» (la terra di Sokar) · «Drums of the Deep», «Grim Idol» e «Killers» (la caverna di Apopi) · «Rites», «Unholy Knight», «Failing Defense», «Crossing the Chasm» e «Ossuary 6 - Air» (la Sala delle Due Verità). Brani accorciati e portati allo stesso volume.",
 	"«Arabesque» di brainiac256, licenza Creative Commons Attribution 3.0 (i guardiani delle porte).",
 	"«Desert Mystic» di PolygonDan, «Desert Loop» di iamoneabe, «Frozen Desert» di Dizzy Crow: CC0, da opengameart.org.",
 	"SUONI E CARATTERI",

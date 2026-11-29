@@ -688,8 +688,8 @@ func _melee_pick(base_dir: Vector2, reach: float, _from_dash: bool = false):
 
 
 func _melee_ok(e, dir: Vector2, cone: float, lim: float) -> bool:
-	if e == null or not is_instance_valid(e) or e.dead or not e.is_visible_in_tree():
-		return false
+	if e == null or not is_instance_valid(e) or e.dead or not e.is_visible_in_tree() or e.get("innocent") == true:
+		return false                          # (le anime innocenti della Sala non si mirano mai)
 	if "alt" in e and float(e.alt) > 0.55 and String(e.state) != "rise":
 		return false                          # in volo (avvoltoio): la lama non ci arriva, non va mirato
 	var to: Vector2 = e.global_position - global_position
@@ -736,7 +736,7 @@ func _assisted(dir: Vector2, max_dist: float, cone_deg: float = ASSIST_BOW) -> V
 
 
 func _target_ok(e, dir: Vector2, cone: float, max_dist: float) -> bool:
-	if e == null or not is_instance_valid(e) or e.dead or not e.is_visible_in_tree():
+	if e == null or not is_instance_valid(e) or e.dead or not e.is_visible_in_tree() or e.get("innocent") == true:
 		return false
 	var to: Vector2 = e.global_position - global_position
 	var d := to.length()
@@ -757,6 +757,8 @@ func _target_ok(e, dir: Vector2, cone: float, max_dist: float) -> bool:
 func _start_dash(move: Vector2) -> void:
 	dash_dir = move.normalized() if move.length() > 0.15 else facing
 	dash_t = dash_time
+	if Run.in_hall():
+		Maat.on_dash(get_tree())                    # «Non sono fuggito»: la legge conta gli scatti
 	if Run.has("anubi_shroud"):
 		invuln_t = maxf(invuln_t, dash_time + Run.val("anubi_shroud") / 100.0)   # Sudario (blocco 28 C)
 	dash_charges -= 1
@@ -987,7 +989,7 @@ func _hook_target(dir: Vector2):
 	var best_score := INF
 	var cone := deg_to_rad(HOOK["cone"] * (1.4 if Fx.device == "touch" else 1.0))
 	for e in get_tree().get_nodes_in_group("enemies"):
-		if e.dead:
+		if e.dead or e.get("innocent") == true:
 			continue
 		var to: Vector2 = e.global_position - global_position
 		var d := to.length()

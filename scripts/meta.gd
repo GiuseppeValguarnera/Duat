@@ -23,6 +23,9 @@ var serpent_wins := 0                 ## volte che hai battuto il Serpente della
 var sokar_seen := false               ## sei arrivato almeno una volta nella terra di Sokar
 var aker_wins := 0                    ## volte che hai battuto Aker (boss di Sokar)
 var apep_seen := false                ## sei arrivato almeno una volta al Banco di Apopi
+var devourer_wins := 0                 ## volte che hai vinto Ammit, la Divoratrice (il finale, quarta regione)
+var tribunal_wins := 0                 ## volte che hai sciolto il Tribunale dei Tre (guardiano della quarta regione)
+var hall_seen := false                 ## sei arrivato almeno una volta alla Sala delle Due Verità
 var apep_wins := 0                    ## volte che hai respinto Apopi (boss della terza regione)
 var shezmu_wins := 0                  ## volte che hai battuto Shezmu (guardiano della terza regione)
 var serket_wins := 0                  ## volte che hai battuto Serket (guardiana di Sokar)
@@ -102,6 +105,9 @@ func _ready() -> void:
 		sokar_seen = cfg.get_value("storia", "sokar", false)
 		apep_seen = cfg.get_value("storia", "apep", false)
 		apep_wins = cfg.get_value("boss", "apep", 0)
+		devourer_wins = cfg.get_value("boss", "ammit_finale", 0)
+		tribunal_wins = cfg.get_value("boss", "tribunale", 0)
+		hall_seen = cfg.get_value("storia", "sala", false)
 		shezmu_wins = cfg.get_value("boss", "shezmu", 0)
 		intros_seen = cfg.get_value("boss", "presentati", [])
 		neith_seen = cfg.get_value("storia", "neith", [])
@@ -188,6 +194,9 @@ func save() -> void:
 	cfg.set_value("storia", "sokar", sokar_seen)
 	cfg.set_value("storia", "apep", apep_seen)
 	cfg.set_value("boss", "apep", apep_wins)
+	cfg.set_value("boss", "ammit_finale", devourer_wins)
+	cfg.set_value("boss", "tribunale", tribunal_wins)
+	cfg.set_value("storia", "sala", hall_seen)
 	cfg.set_value("boss", "shezmu", shezmu_wins)
 	cfg.set_value("boss", "presentati", intros_seen)
 	cfg.set_value("storia", "neith", neith_seen)

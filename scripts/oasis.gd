@@ -39,6 +39,29 @@ const MAHAF_LINES_2 := [
 ]
 
 
+## Il Lago dei Giusti (la dodicesima ora, prima della Sala delle Due Verità, blocco 29): l'acqua arde ma brucia
+## solo i colpevoli. Qui parla Ma'at, la dea della giustizia: spiega le leggi dei giudici e Ammit.
+const MAAT_LINES := [
+	"«Io sono Ma'at, la misura. Nella Sala ogni giudice ha una legge. Non ti chiedono di essere buono: ti chiedono di essere esatto.»",
+	"«Il tuo cuore andrà sulla bilancia, contro la mia piuma. Ogni legge che infrangi è un granello. I granelli si sommano, e i giudici colpiscono più forte chi pesa.»",
+	"«Due sale senza colpa e la bilancia dimentica un granello. Non è perdono. È misura.»",
+	"«Il Tribunale dei Tre tiene una sola piuma. Solo chi la regge può essere ferito. Guarda la piuma, non la spada.»",
+	"«Ammit non odia nessuno. Mangia ciò che pesa. Finché la bilancia non pende dalla tua parte, i tuoi colpi le scivolano addosso come pioggia sul granito.»",
+	"«Quando Ammit si scaglia, non fuggire lontano: passale attraverso all'ultimo istante. La bilancia ama chi non trema.»",
+	"«Lei sputa i cuori dei dannati sul pavimento e poi li riprende. Spezzali prima: ogni cuore che le togli è un granello sulla tua piuma.»",
+	"«Quando l'acqua nera sale, Ammit si nasconde e divora. Non lasciarle i suoi cuccioli: se li mangia, guarisce.»",
+	"«Alla fine la vedrai due volte. Una è vera e una è una menzogna. La menzogna non ha ombra.»",
+	"«E quando starà per cadere proverà a mangiare il tuo cuore. Resisti. Più il cuore è leggero, più breve sarà la notte.»",
+]
+const MAHAF_LINES_3 := [
+	"«La dodicesima ora. L'ultima. Da qui la mia barca non va oltre: davanti alla Sala si arriva a piedi. Lo hanno fatto tutti. Anche i re.»",
+	"«Quest'acqua brucia i colpevoli. Tu ci hai messo le mani e non urli. Interessante.»",
+	"«Ti ho portato per tutta la notte, e non mi hai mai detto il tuo nome. Forse non lo sai. Forse lo saprai di là.»",
+	"«Quando un re moriva, ero io a portarlo qui. Uno, una volta, salì sulla mia barca senza volto. Mi pagò il doppio perché non facessi domande. Non le feci.»",
+	"«Se vinci, non ci rivedremo. Il sole non ha bisogno di traghettatori. Non dirlo come se fosse una cosa triste.»",
+]
+
+
 ## Mahaf nell'Oasi: non vende, racconta il viaggio. Le prime le dice in ordine, una per discesa
 ## finché non le ha dette tutte, poi a caso.
 const MAHAF_LINES := [
@@ -355,6 +378,7 @@ class Altar extends Node2D:
 ## La statua di Sokar: un uomo mummiforme con la testa di falco, in piedi sul suo piedistallo.
 class Statue extends Node2D:
 	var mehen := false              ## la Grotta di Mehen: non Sokar ma il serpente avvolto attorno al sole
+	var maat := false               ## il Lago dei Giusti: Ma'at seduta con la piuma sul capo
 	var reach := 40.0
 	var used := false
 	var title := ""
@@ -372,6 +396,24 @@ class Statue extends Node2D:
 		var light := Color(0.72, 0.66, 0.56)
 		draw_rect(Rect2(-17.5, 0.5, 35, 9), out)
 		draw_rect(Rect2(-17, 1, 34, 8), stone)
+		if maat:
+			# Ma'at seduta: abito bianco, ali dorate aperte, la piuma di struzzo sul capo
+			var gl := 0.5 + 0.3 * sin(t * 1.2)
+			draw_circle(Vector2(0, -26), 24.0, Color(1.0, 0.9, 0.6, 0.08 * gl))
+			for sx in [-1.0, 1.0]:
+				draw_colored_polygon(PackedVector2Array([Vector2(sx * 4, -26), Vector2(sx * 22, -34), Vector2(sx * 20, -20), Vector2(sx * 6, -14)]), out)
+				draw_colored_polygon(PackedVector2Array([Vector2(sx * 5, -25), Vector2(sx * 20.5, -32.5), Vector2(sx * 18.8, -21), Vector2(sx * 6, -15.5)]), Color(0.9, 0.7, 0.3))
+				for k in range(3):
+					draw_line(Vector2(sx * (8 + k * 4), -28 + k * 1.2), Vector2(sx * (7 + k * 4), -18 + k), Color(0.2, 0.4, 0.75), 1.0)
+			draw_colored_polygon(PackedVector2Array([Vector2(-7, 1), Vector2(-6, -24), Vector2(6, -24), Vector2(7, 1)]), out)
+			draw_colored_polygon(PackedVector2Array([Vector2(-6, 0), Vector2(-5, -23), Vector2(5, -23), Vector2(6, 0)]), Color(0.95, 0.93, 0.86))
+			draw_circle(Vector2(0, -28), 5.0, out)
+			draw_circle(Vector2(0, -28), 4.2, Color(0.75, 0.55, 0.35))
+			draw_rect(Rect2(-4.6, -32, 9.2, 4), Color(0.12, 0.12, 0.3))
+			Maat.feather(self, Vector2(1, -40), 0.8, Color(0.98, 0.97, 0.9))
+			if near:
+				UiStyle.sparkle(self, Vector2(0, -34), 22.0, t, false, position.x * 0.05)
+			return
 		if mehen:
 			# il disco del sole avvolto da tre giri di serpente d'oro: Mehen che custodisce Ra
 			var gm := 0.5 + 0.3 * sin(t * 1.4)

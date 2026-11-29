@@ -312,6 +312,8 @@ func _process(delta: float) -> void:
 			n = 12                 # discesa intera di Sokar con i doni di chi arriva dopo Am-heh
 		if Run.region >= 3:
 			n = {"guardian": 20, "ammit": 24}.get(skip, 17)      # al Banco di Apopi si arriva dopo due regioni
+		if Run.region >= 4:
+			n = {"guardian": 27, "ammit": 31}.get(skip, 24)      # alla Sala si arriva dopo tre regioni
 		var pool := []
 		for id in Boons.ALL:
 			var gd: String = Boons.ALL[id].get("god", "")
@@ -337,7 +339,7 @@ func _process(delta: float) -> void:
 			return
 		if Run.region >= 3:
 			# al Banco si arriva dopo due regioni: fontane, cuori e cure (un giocatore vero ha ~90-100 di vita)
-			Run.max_hp += 25.0 if skip == "guardian" else 30.0
+			Run.max_hp += (25.0 if skip == "guardian" else 30.0) + (20.0 if Run.region >= 4 else 0.0)
 			Run.hp = Run.max_hp
 			g.player.max_hp = Run.max_hp
 			g.player.hp = Run.hp
@@ -704,6 +706,12 @@ func _threat(g, pos: Vector2, enemies: Array) -> Vector2:
 		elif path.ends_with("damned_ba.tscn") and e.state == "fuse" and e.st < 0.4 and d2 < e.blast_radius + 12.0:
 			threat_kind = "damned_ba"
 			return rel2.normalized() if d2 > 0.1 else Vector2.RIGHT
+	var court = get_tree().get_first_node_in_group("tribunal")
+	if court != null:
+		var esc_c: Vector2 = court.bot_escape(pos)          # i troni vuoti del Tribunale
+		if esc_c != Vector2.ZERO:
+			threat_kind = "trono"
+			return esc_c
 	for e in enemies:
 		var rel: Vector2 = pos - e.global_position
 		var d := rel.length()
@@ -970,6 +978,14 @@ func _apply(p, real: float) -> void:
 ## di tutto (tolgono la luce, chiudono le scaglie, fanno nascere serpi); chi ha le scaglie chiuse dopo
 ## (fa il 10% dei danni: si aspetta il fascio di Ra).
 func _target_weight(e) -> float:
+	if e.get("innocent") == true:
+		return 50.0                       # la Sala: le anime innocenti non si toccano
+	if e.is_in_group("ammit_hearts"):
+		return 0.35                       # i cuori sputati da Ammit: un punto di piuma ciascuno
+	if e.is_in_group("judges") and e.get("feather") != true:
+		return 3.5                        # il Tribunale: si colpisce chi ha la piuma
+	if e.get("is_fake") == true:
+		return 6.0                        # la falsa Ammit non ha ombra
 	if e.is_in_group("grapes"):
 		return 0.3                        # i dannati del torchio: abbatterli prima che Shezmu li sprema
 	if e.is_in_group("veils") or e.is_in_group("light_eaters"):

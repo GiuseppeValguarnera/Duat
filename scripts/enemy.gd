@@ -560,7 +560,7 @@ func _release_spirit() -> void:
 	var best = null
 	var best_d := 140.0
 	for e in get_tree().get_nodes_in_group("enemies"):
-		if e == self or e.dead:
+		if e == self or e.dead or e.get("innocent") == true:
 			continue
 		var d := from.distance_to(e.global_position)
 		if d < best_d:

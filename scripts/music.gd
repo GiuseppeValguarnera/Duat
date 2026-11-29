@@ -8,7 +8,8 @@ const TRACKS := ["hub", "room", "elite", "boss", "death"]
 ## Brani caricati solo quando servono (12/11: un tema per ogni boss e uno per ogni regione).
 ## Se un file manca si ripiega sul brano tra parentesi.
 const LAZY := {"boss_amheh": "boss", "boss_serket": "boss", "boss_aker": "boss", "boss_aker2": "elite",
-	"room_sokar": "room", "room_r3": "room", "guard_r3": "boss", "boss_r3": "boss"}
+	"room_sokar": "room", "room_r3": "room", "guard_r3": "boss", "boss_r3": "boss",
+	"room_r4": "room", "guard_r4": "boss", "boss_r4": "boss", "boss_r4b": "boss", "rest_r4": "hub"}
 
 var streams := {}
 var players: Array[AudioStreamPlayer] = []
@@ -61,6 +62,8 @@ func play(track: String) -> void:
 func room_track() -> String:
 	if Run.trial:
 		return "room"
+	if Run.region >= 4:
+		return "room_r4"
 	return "room_sokar" if Run.region == 2 else ("room_r3" if Run.region >= 3 else "room")
 
 

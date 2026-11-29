@@ -809,6 +809,54 @@ Piuma come il resto; nel riepilogo «Ka raccolto N + M del cammino»). Learners 
 - *Regione 4*: solo progetto in `docs/regione4.md` (Sala delle Due Verità, Peso del Cuore e 42 leggi, Tribunale dei Tre,
   Ammit in quattro fasi). **Da approvare col proprietario prima di scrivere codice.**
 
+**Blocco 29 (29/11/2026) – REGIONE 4, la Sala delle Due Verità (la dodicesima ora, il finale)**. Approvata dal
+proprietario («regole tutte sue, anche particolari e difficili», tre guardiani complicati, Ammit «tosta come il boss di
+un souls»). Progetto in `docs/regione4.md`. **Numeri NON misurati coi bot** (solo la prova automatica): da tarare di notte.
+- *Base* (`run.gd`): `HALL_READY`, `max_region()` 4, `in_hall()`/`in_apep()`, `HALL_DAMAGE` 1,75, `HALL_KA` 1,25, `HALL_HP`
+  0,62 (la curva delle regioni qui sarebbe 6,3 → 10,6), élite 20% +2% fino al 35%, ondate ×1,3 (come il Banco). Dopo Apopi
+  la porta «region» (`_apep_defeated` non chiude più la discesa). Molti `region >= 3` di game.gd ora sono `== 3`.
+  `DUAT_START_REGION=4` per le prove. Musica nuova (Kevin MacLeod, CC BY 4.0, dal repo `Sayshal/minstrel-packs-music-01`):
+  `room_r4` Rites, `guard_r4` Unholy Knight, `boss_r4` Failing Defense, `boss_r4b` Crossing the Chasm (fasi 3-4),
+  `rest_r4` Ossuary 6 - Air (sosta); crediti aggiornati.
+- *Sosta*: **il Lago dei Giusti** = stanza `oasis` con `Run.region >= 4` (`Maat.paint_rest`: l'acqua che arde d'oro),
+  statua di **Ma'at** (`Oasis.Statue.maat`, `Oasis.MAAT_LINES` in ordine: leggi, Tribunale, Ammit), Mahaf
+  `Oasis.MAHAF_LINES_3` (id `mahaf_giusti_N`, l'addio), Traghettatore della Sala `ferryman.gd` `LINES_HALL`.
+- *Peso del cuore e leggi* (`scripts/maat.gd`, class_name `Maat`): `Run.heart` 0-10, `Run.add_heart(d, why)` → segnale
+  `heart_changed` (game `_on_heart_changed`: scritta, suono, scossa). Danni subiti ×(1 + 0,04 × peso) in `damage_taken_mult`.
+  Sei leggi a rotazione (`Run.LAWS`, `Run.next_law()`, `DUAT_LAW`), banner all'ingresso col nome del giudice
+  (`Maat.LAW_TEXT`): **debole** (anime innocenti `scripts/innocent.gd`: colpirle +1; la mira assistita, l'Occhio, i rimbalzi,
+  gli spiriti e il Geroglifo le ignorano), **pianto** (più di 3 colpi subiti, via `Run.on_player_hurt`), **attesa**
+  (finisci entro 48 s + 2/stanza: −1), **fuga** (dal sesto scatto, max 2 a stanza, via `player._start_dash`), **fiamma**
+  (`Maat.Brazier`: i nemici entro 46 px la consumano, tu la ravvivi), **soglia** (`Maat.Threshold`: 1 s fermo sopra).
+  Nodo `Maat.Laws` (gruppo `hall_laws`) creato da `room_builder._place_hall`; `finish()` a stanza ripulita: due stanze
+  pulite di fila −1. HUD: `Maat.draw_hud` (bilancia col cuore e la piuma + riga della legge) chiamata da hud_bars.
+  Pavimenti `Maat.paint_hall_floor` (calcare, basalto, corsia a scacchi), pareti chiare e fregio rosso/oro.
+- *Nemici* (`HALL_KINDS`): **Assessore** `assessor` (anello che si stringe verso di lui: fuori sei salvo, dentro lo
+  attraversi con lo scatto), **Cucciolo di Ammit** `ammit_pup` (balzo in linea, gruppo `ammit_pups`), **Babbuino scriba**
+  `scribe` (4 geroglifi con le tacche 1-4 che esplodono in ordine, `Scribe.Glyph`), **Custode delle porte** `arit` (guardia:
+  davanti para e risponde, i pesanti la spezzano; combo di tre; poi scoperto ×1,3; `blocks()` per le frecce).
+- *Guardiano – il Tribunale dei Tre* (`scripts/judge.gd`, `scripts/tribunal.gd` class_name `Tribunal`, arena `tribunal`,
+  `game._start_tribunal`): Hept-shet (raggio, fiamme), Set-qesu (balzo + onda ad anello, spazzata), Am-khaibit (svanisce e
+  riappare alle spalle, tre ombre). Vita 300 × curva ciascuno, una barra (boss_group). **Solo chi tiene la piuma si ferisce**
+  (gli altri l'8%); la piuma passa ogni 9 s o quando chi la tiene perde un terzo della vita. Fasi per giudici vivi: 3 = un
+  attacco alla volta, 2 = il trono del caduto colpisce ogni 7 s e i vivi legano due mosse, 1 = l'ultimo prende la piuma per
+  sempre e tutte le mosse (`fury`). Premio 8-9 lapis, `Meta.tribunal_wins`.
+- *Boss – Ammit, la Divoratrice* (`scripts/ammit.gd` riscritto, scena `ammit.tscn` 3600, arena `judgment`): fase 1 la
+  Pesatura (corazza 15%; punti di piuma con la **schivata perfetta** = scattare dentro un suo colpo grande, o spezzando i
+  **cuori** che sputa, `Ammit.Heart`; 3 punti = 6 s vulnerabile; cuore leggero ≤ 2: 1 punto la prima volta, poi 2), fase 2
+  la Fame (acqua nera `Ammit.BlackWater` che rallenta, tuffo/ombra/eruzione e poi esposta ×1,25, corazza 0,6, cuccioli che
+  divora per guarire, **risposta all'arma** in `_walk`/`_choose`), fase 3 le Due Verità (una falsa senza ombra che non si
+  ferisce, scambio ogni 10 s, metà arena chiara e metà scura, tornano due anime innocenti), fase 4 il Nome (intoccabile,
+  12-22 s di sopravvivenza secondo il peso del cuore, poi **in ginocchio** 8 s a ×2,5; se resiste ci riprova, più breve).
+  La vita non scende sotto la soglia di fase prima del cambio. Vittoria: `_ammit_defeated` (il sole sorge, 16-18 lapis,
+  Lacrime `claim_boss("ammit", 4)`, `Meta.devourer_wins`). **Attenzione**: `Meta.ammit_wins` resta il contatore di Am-heh
+  (nome storico).
+- *Storia*: Ricordo VI «Il mio nome» (prima persona: lo scriba era Neferhat, il re è Akhet; restituisce il nome di Ra),
+  Anubi `hall0`, `hall1`, `ammit_fin` («Bentornato, Akhet»), morte regione 4 in `death_table()`, nomi in `KILLER_NAMES`.
+- *Prove*: `tools/dev/hallsmoke.gd` nel controllo d'avvio (sei leggi, Tribunale nelle tre fasi, Ammit nelle quattro fasi
+  fino alla vittoria). Bot: sanno di anime, cuori, piuma, falsa e troni (`_target_weight`, `Tribunal.bot_escape`), salti
+  `DUAT_START_REGION=4 DUAT_SKIP=guardian|ammit|sokar` (27/31/24 doni). Non conoscono ancora le leggi.
+
 **Prova grossa coi bot (28/11/2026, nessun valore del gioco cambiato)**. Bot: `_target_weight` (dannati, velo, Divoratore,
 uova e nemici con le scaglie chiuse vengono dopo), schivano piastre, torchio e vasi di Shezmu, nei salti col `DUAT_SKIP`
 della regione 3 prendono la vita che avrebbero. `DUAT_NOCHAOS=1` spegne il caos (solo per le prove). **Attenzione**: coi
@@ -846,7 +894,9 @@ moltiplicatore dei danni subiti (Sokar ×1,25), ondate più piene ed élite più
 3. Raccogliere le impressioni su arco e flagello (danni, tiro carico, aggancio del pastorale, mira automatica col mouse)
    e ritarare; aspetti in più per arco e flagello.
 4. Raccogliere le impressioni sulla Sfinge (durezza delle ondate e dei guardiani, enigmi, premi) e ritarare.
-5. **Banco di Apopi e armi nuove** (blocchi 21 e 22: luce di Ra, scaglie, tipi di stanza, Apopi a legature e Shezmu coi dannati NON misurati; i bot vanno istruiti su luce e scaglie prima di misurare, di notte): raccogliere le impressioni (durezza, leggibilità di Shezmu e Apopi, buio), misurare coi
+5. **Sala delle Due Verità** (blocco 29): misura notturna coi bot (Tribunale ~15-20% al primo tentativo con 16-18 doni,
+   Ammit 3-5% con 20+ doni), impressioni del proprietario sulle leggi (stress?) e su Ammit; insegnare le leggi ai bot.
+6. **Banco di Apopi e armi nuove** (blocchi 21 e 22: luce di Ra, scaglie, tipi di stanza, Apopi a legature e Shezmu coi dannati NON misurati; i bot vanno istruiti su luce e scaglie prima di misurare, di notte): raccogliere le impressioni (durezza, leggibilità di Shezmu e Apopi, buio), misurare coi
    bot, ritarare; confermare il nome della regina; battute degli dèi per artigli e scettro; poi la tappa 4 (Ammit, il finale).
 6. **Arte dell'arma ed evoluzioni** (blocco 23): impressioni del proprietario (ricarica 9 s giusta? AoE troppo forte o
    debole? costi delle evoluzioni), insegnare l'Arte ai bot, poi misurare.

@@ -1,6 +1,7 @@
 # Regione 4 – La Sala delle Due Verità (proposta, 29/11/2026)
 
-Stato: **solo progetto**, da discutere col proprietario prima di scrivere il codice.
+Stato: **approvato e costruito nel blocco 29** (29/11/2026). Numeri ancora da tarare coi bot. Differenze dal progetto:
+il cuore si alleggerisce anche rispettando «attesa»; le leggi sono sei; Ammit in fase 4 dà 12-22 s secondo il peso del cuore.
 Richiesta: «quasi un inferno, ma divertente»; il guardiano difficile quasi quanto Apopi; il boss finale
 «veramente tosto», almeno tre fasi, tanta tattica. Si arriva alla fine dopo un po' di tentativi.
 
